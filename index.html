@@ -217,6 +217,11 @@ section[id]{scroll-margin-top:calc(var(--ph,41px) + 56px)}
 @media(max-width:900px){.cover{grid-template-columns:minmax(0,1fr);min-height:0}.cover .r{display:flex!important;padding-top:0}.start{margin:0}}
 .dd{display:flex;align-items:center}
 @media(min-width:901px){.s380 .l{width:43cqw;font-size:1.04cqw}}
+nav.top a.on{background:var(--navy);color:#fff}
+nav.top .sub a.on{background:var(--card);color:var(--navy);font-weight:700}
+.totop{position:fixed;right:20px;bottom:20px;z-index:1300;width:48px;height:48px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(20,24,43,.3);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{background:#2c4176}
 </style>
 </head>
 <body>
@@ -427,6 +432,7 @@ section[id]{scroll-margin-top:calc(var(--ph,41px) + 56px)}
   </div>
 </footer>
 <div class="tip" id="tip"></div>
+<button class="totop" id="totop" aria-label="Наверх">↑</button>
 
 <script src="leaflet.js"></script>
 <script>
@@ -462,6 +468,15 @@ const hideTip=()=>tip.style.display='none';
 let BAL={},ZG=null,map=null,DATA={};
 
 /* статичные блоки */
+$('totop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+{const PARTS=[['vvedenie','vvedenie'],['razdel-1','razdel-1'],['razdel-2','razdel-2'],['karta','razdel-2'],['knigi','razdel-2'],['balans','razdel-2'],['razdel-3','razdel-3'],['uzly','razdel-3'],['razdel-4','razdel-4'],['rayony','razdel-4']];
+ const navA=[...document.querySelectorAll('nav.top a')];
+ let tk=0;const spy=()=>{tk=0;const y=scrollY+innerHeight*.35;let cur=null,sub=null;
+   for(const [id,part] of PARTS){const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top+scrollY<=y){cur=part;sub=id}}
+   navA.forEach(a=>{const h=a.getAttribute('href').slice(1);a.classList.toggle('on',h===cur||(h===sub&&h!==cur))});
+   const w=document.querySelector('nav.top .wrap'),act=[...w.querySelectorAll('a.on')].filter(a=>a.offsetParent).pop();if(act&&w.scrollWidth>w.clientWidth){const l=act.offsetLeft-w.clientWidth/2+act.offsetWidth/2;if(Math.abs(w.scrollLeft-l)>40)w.scrollTo({left:l,behavior:'smooth'})}
+   $('totop').classList.toggle('show',scrollY>600)};
+ addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(spy)},{passive:true});addEventListener('load',spy);setTimeout(spy,300);}
 $('hs').onsubmit=e=>{e.preventDefault();location.hash='karta';const v=$('hq').value.trim();if(v){q.value=v;q.dispatchEvent(new Event('input'))}setTimeout(()=>{$('karta').scrollIntoView();v?q.focus():0},50)};
 const setPH=()=>document.documentElement.style.setProperty('--ph',$('prelim').offsetHeight+'px');setPH();addEventListener('resize',setPH);
 $('tasks').innerHTML=TASKS.map(([h,p],i)=>`<li><b>0${i+1}</b><div><h3>${h}</h3><p style="margin:0">${p}</p></div></li>`).join('');
