@@ -222,6 +222,7 @@ nav.top .sub a.on{background:var(--card);color:var(--navy);font-weight:700}
 .totop{position:fixed;right:20px;bottom:20px;z-index:1300;width:48px;height:48px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:22px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(20,24,43,.3);opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s}
 .totop.show{opacity:1;pointer-events:auto;transform:none}
 .totop:hover{background:#2c4176}
+.leaflet-control-attribution{font-size:10px!important;background:rgba(255,255,255,.7)!important}
 </style>
 </head>
 <body>
@@ -428,7 +429,6 @@ nav.top .sub a.on{background:var(--card);color:var(--navy);font-weight:700}
   <div class="wrap">
     <p><b>Дизайн-код Сургута</b> · г. Сургут, ХМАО · 2026 · Предварительная версия для ознакомления.</p>
     <p>Разработчик: Проектная группа 8.</p>
-    <p>Карта: здания, адреса, улицы, вода и леса — © участники OpenStreetMap; год постройки и серия домов — «Реформа ЖКХ»; микрорайоны — Единый документ территориального планирования и градостроительного зонирования.</p>
   </div>
 </footer>
 <div class="tip" id="tip"></div>
@@ -577,8 +577,8 @@ const get=n=>fetch(n).then(r=>{if(!r.ok)throw new Error(n);return r.json()});
 let marker=null,zoneLayer=null,hl=null;
 const files=['frame','zones','border','water','rivers','forest','streets','city','mkr','districts','cores','nodes','balance','labels','wlabels','prio'];
 let loaded=0;const prog=()=>{loaded++;$('hint').textContent=loaded<files.length+1?`Загрузка… ${loaded}/${files.length+1}`:'Нажмите на здание или участок'};
-map=L.map('map',{zoomControl:false,attributionControl:false,preferCanvas:true,maxZoom:18,zoomSnap:.25,wheelPxPerZoomLevel:90,maxBoundsViscosity:1});
-L.control.zoom({position:'bottomright'}).addTo(map);
+map=L.map('map',{zoomControl:false,attributionControl:true,preferCanvas:true,maxZoom:18,zoomSnap:.25,wheelPxPerZoomLevel:90,maxBoundsViscosity:1});
+L.control.zoom({position:'bottomright'}).addTo(map);map.attributionControl.setPrefix(false).addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>');
 const rend=L.canvas({padding:.3});
 [['base',300],['zones',340],['roads',360],['lines',380],['bld',390],['labels',420],['top',430]].forEach(([n,z])=>map.createPane(n).style.zIndex=z);
 map.getPane('labels').style.pointerEvents='none';
@@ -610,8 +610,8 @@ Promise.all(files.map(n=>get(n+'.json').then(j=>{DATA[n]=j;prog();return j}))).t
 
 /* карты разделов 3 и 4 */
 function baseMap(id){
-  const m=L.map(id,{zoomControl:false,attributionControl:false,preferCanvas:true,maxZoom:17,zoomSnap:.25,wheelPxPerZoomLevel:90,maxBoundsViscosity:1});
-  L.control.zoom({position:'bottomright'}).addTo(m);
+  const m=L.map(id,{zoomControl:false,attributionControl:true,preferCanvas:true,maxZoom:17,zoomSnap:.25,wheelPxPerZoomLevel:90,maxBoundsViscosity:1});
+  L.control.zoom({position:'bottomright'}).addTo(m);m.attributionControl.setPrefix(false).addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>');
   const r=L.canvas({padding:.3});
   [['base',300],['roads',360],['lines',380],['top',400],['labels',420]].forEach(([n,z])=>m.createPane(n).style.zIndex=z);
   m.getPane('labels').style.pointerEvents='none';
