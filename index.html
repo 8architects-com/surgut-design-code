@@ -135,13 +135,27 @@ ul.reg{margin:6px 0 0;padding-left:18px;font-size:15px}
 .tasks h3{font-size:17px;margin-bottom:4px}
 /* проблемы */
 .probs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin-top:26px}
-.prob{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start}
-.prob img{border-radius:10px;aspect-ratio:228/150;object-fit:cover;width:100%}
+.prob{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;border-top:1px solid var(--line);padding-top:16px}
+.prob .pn{font-size:22px;font-weight:700;color:var(--navy);line-height:1.1}
 .prob h3{font-size:16.5px;margin-bottom:6px}
 .prob p{font-size:15px;margin:0}
 /* образ */
-.image{background:linear-gradient(#21335D 0,#3b4d79 40%,#dfe6f1 100%);color:#fff}
-.image .pic{margin-top:26px;border-radius:16px;overflow:hidden}
+.image{background:linear-gradient(#21335D 0,#34467a 30%,#7d89a8 62%,#c5c9d4 82%,#c5c9d4 100%);color:#fff;padding-bottom:0;position:relative;overflow:hidden}
+.image:before{content:"СУРГУТ";position:absolute;left:-2vw;top:-2vw;font-size:22vw;font-weight:800;line-height:1;letter-spacing:-.02em;color:#fff;opacity:.06;pointer-events:none;white-space:nowrap}
+.image .wrap{position:relative}
+.image .pic{margin:10px calc(-1 * max(5vw,16px)) 0;-webkit-mask-image:linear-gradient(transparent 0,#000 14%,#000 88%,transparent 100%);mask-image:linear-gradient(transparent 0,#000 14%,#000 88%,transparent 100%)}
+.image .pic img{display:block;width:100%;height:auto}
+.image + .band{background:linear-gradient(#c5c9d4,#fff 120px)}
+.pillars h3:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#fff;margin-right:10px;vertical-align:1px}
+.divider{background:var(--navy);color:#fff;padding:clamp(40px,6vw,84px) max(5vw,16px);position:relative;overflow:hidden}
+.divider:after{content:"";position:absolute;right:0;top:0;bottom:0;width:32%;background:linear-gradient(#D9D9D9,var(--navy));clip-path:polygon(100% 0,100% 100%,0 100%);opacity:.55}
+.divider .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;position:relative;z-index:1}
+.divider .num{font-size:clamp(64px,9vw,120px);font-weight:300;line-height:.85;min-width:.6em}
+.divider h2{font-size:clamp(30px,4.2vw,52px);text-transform:uppercase;letter-spacing:.01em;margin:0 0 14px}
+.divider p{font-size:18px;max-width:60ch;opacity:.92;margin:0 0 8px}
+.divider p.k{font-style:italic;opacity:.75}
+.divider .chips span{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);color:#fff}
+.cover .go{display:inline-block;margin-top:18px;background:#fff;color:var(--navy);font-weight:700;text-decoration:none;padding:12px 18px;border-radius:10px}
 .pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:26px}
 .pillars h3{font-size:17px;margin-bottom:6px}
 .pillars p{font-size:14.5px;opacity:.92}
@@ -160,7 +174,7 @@ footer{background:var(--navy);color:#cfd6ee;font-size:14px}
 footer b{color:#fff}
 @media(max-width:1100px){.books{grid-template-columns:repeat(3,minmax(0,1fr))}.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);height:auto}.mapwrap{height:64vh;min-height:420px}aside{border-left:0;border-top:1px solid var(--line)}.balgrid,.layers,.chal,.legal,.three,.probs,.maphead .wrap,.rule{grid-template-columns:minmax(0,1fr)}.chal .ph{position:static}.cover{grid-template-columns:minmax(0,1fr)}.cover .r{display:none}}
-@media(max-width:600px){.books{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rows .r{grid-template-columns:minmax(0,1fr)}.hint{display:none}.prob{grid-template-columns:minmax(0,1fr)}.pillars{grid-template-columns:minmax(0,1fr)}.sec{grid-template-columns:minmax(0,1fr)}.vol{min-height:0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:block;border:0;padding:3px 0;width:auto}.stack td:first-child{font-weight:600}.search{right:14px;top:64px}.stamp{left:14px;right:14px;max-width:none;top:10px}}
+@media(max-width:600px){.books{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rows .r{grid-template-columns:minmax(0,1fr)}.hint{display:none}.prob{grid-template-columns:34px minmax(0,1fr)}.pillars{grid-template-columns:minmax(0,1fr)}.sec{grid-template-columns:minmax(0,1fr)}.vol{min-height:0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:block;border:0;padding:3px 0;width:auto}.stack td:first-child{font-weight:600}.search{right:14px;top:64px}.stamp{left:14px;right:14px;max-width:none;top:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 html{scroll-behavior:smooth;scroll-padding-top:60px}
 </style>
@@ -171,74 +185,14 @@ html{scroll-behavior:smooth;scroll-padding-top:60px}
   <div class="l">
     <h1>Дизайн<br>код<br>Сургута</h1>
     <p class="sub">Дизайн-код Сургута — это документ, который позволяет сформировать собственное архитектурное лицо Сургута</p>
+    <a class="go" href="#karta">Схема зонирования →</a>
     <div class="meta"><span>г. Сургут, ХМАО</span><span>2026</span></div>
   </div>
   <div class="r" aria-hidden="true"></div>
 </header>
-<nav class="top" aria-label="Разделы"><div class="wrap"><a href="#karta">Схема зонирования</a><a href="#knigi">Книги</a><a href="#balans">Баланс застройки</a><a href="#kak">Как читать</a><a href="#vyzov">Ключевой вызов</a><a href="#problemy">Проблемы</a><a href="#obraz">Новый образ Сургута</a><a href="#status">Правовой статус</a></div></nav>
+<nav class="top" aria-label="Разделы"><div class="wrap"><a href="#vvedenie">Введение</a><a href="#razdel-1">1. Новый образ Сургута</a><a href="#razdel-2">2. Правила</a><a href="#karta">Схема зонирования</a><a href="#knigi">Книги</a><a href="#balans">Баланс застройки</a><a href="#razdel-3">3. Приоритетные территории</a><a href="#razdel-4">4. Исторические районы</a></div></nav>
 
-<section id="karta">
-  <div class="maphead"><div class="wrap">
-    <div><div class="kicker">Раздел 2. Правила для внешнего облика городской среды</div><h2>Схема зонирования</h2></div>
-    <p style="margin:0">На схеме зонирования найдите зону, к которой относится территория проектирования и откройте <b>одноименную книгу</b> — в ней будут собраны все обязательные требования. Книги других зон читать не нужно.</p>
-  </div></div>
-  <div class="app">
-    <div class="mapwrap">
-      <div id="map" role="application" aria-label="Схема зонирования"></div>
-      <div class="search">
-        <input id="q" type="search" autocomplete="off" placeholder="Адрес или микрорайон" aria-label="Поиск адреса" aria-controls="sugg">
-        <ul class="sugg" id="sugg" role="listbox"></ul>
-      </div>
-      <div class="stamp">Предварительная версия для ознакомления. Границы зон могут уточняться.</div>
-      <div class="hint" id="hint">Загрузка…</div>
-    </div>
-    <aside id="panel" aria-live="polite"></aside>
-  </div>
-</section>
-
-<section class="band" id="knigi">
-  <div class="wrap">
-    <div class="kicker">Обязательные для всех правила. Главный раздел дизайн-кода</div>
-    <h2>Правила для внешнего облика городской среды</h2>
-    <p class="lead">Раздел содержит описание зонирования и 5 книг с правилами разработки проектов для каждой зоны. Раздел дает решения по внешнему облику зданий, информационных и рекламных конструкций, освещению и благоустройству.</p>
-    <div class="books" id="books"></div>
-    <div class="rule">
-      <div><b>Что регламентирует каждая книга</b><ul><li>Внешний облик зданий</li><li>Информационные и рекламные конструкции</li><li>Архитектурно-художественная подсветка</li><li>Благоустройство и элементы городской среды</li></ul></div>
-      <div><p style="margin-top:0">В начале раздела найдите зону, к которой относится территория проектирования и откройте одноименную книгу — в ней будут собраны все обязательные требования. Книги других зон читать не нужно!</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="balans" style="background:var(--card)">
-  <div class="wrap">
-    <h2>Баланс застройки по зонам</h2>
-    <p class="lead">Границы зон опираются на генеральный план и правила землепользования и застройки Сургута, а также на то, какая застройка в городе есть сейчас.</p>
-    <div class="balgrid">
-      <div><div class="rows" id="rows"></div><div class="leg" id="leg"></div></div>
-      <div>
-        <div class="tabs" id="tabs" role="group" aria-label="Зона"></div>
-        <div class="fig"><svg id="ring" role="img" aria-label="Баланс застройки зоны"></svg></div>
-        <div id="ringtxt"></div>
-      </div>
-    </div>
-    <p class="note" style="max-width:80ch">Для каждого микрорайона определили, какой тип застройки занимает в нём больше всего земли: советские многоквартирные дома, новые многоквартирные дома, частные дома или производство и склады. По этому типу микрорайон и отнесли к зоне. Если двух типов было примерно поровну, микрорайон разделили на части, и каждая часть получила свою зону.</p>
-  </div>
-</section>
-
-<section class="band" id="kak">
-  <div class="wrap">
-    <div class="kicker">Введение</div>
-    <h2>Что регулирует дизайн-код</h2>
-    <p class="lead">Дизайн-код рассматривает город в трех слоях. Для каждого слоя определен свой подход: от обязательных правил и требований, гарантирующих общее качество городской среды, до рекомендаций, позволяющих сформировать уникальный образ города, выросшего из ведомственных поселков.</p>
-    <div class="layers">
-      <div class="layer"><img src="img/layer1.png" alt="Схема зон" loading="lazy"><h3>1 слой. Зоны</h3><p class="acc">Правила и требования что и как проектировать</p><p>Весь город поделён на пять зон по типу застройки: реконструкция жилых кварталов, новое строительство, промзоны, частный сектор и речной фасад. Для каждой зоны свои общие правила.</p></div>
-      <div class="layer"><img src="img/layer2.png" alt="Схема приоритетных территорий" loading="lazy"><h3>2 слой. Приоритетные территории</h3><p class="acc">Перечень мест, где город должен выглядеть лучше всего</p><p>Въезды в город, главные улицы и семь городских узлов. Это места, которые видит каждый житель и гость. Дизайн-код предлагает конкретные варианты преобразования для этих территорий и примеры применения требований.</p></div>
-      <div class="layer"><img src="img/layer3.png" alt="Схема исторических районов" loading="lazy"><h3>3 слой. Исторические районы</h3><p class="acc">Рекомендации, как сделать районы узнаваемыми</p><p>Восемь районов со своим характером и историей. Дизайн-код дает рекомендации: что в районе беречь и как продолжать его облик, чтобы новое не стёрло то, за что его любят. В каждом районе выделено ядро — территория, где проекты должны транслировать уникальный образ места.</p></div>
-    </div>
-    <h2 style="margin-top:56px">Структура документа. Как читать дизайн-код</h2>
-    <div class="struct" id="struct"></div>
-  </div>
-</section>
+<section class="divider" id="vvedenie"><div class="wrap"><div><h2>Введение</h2><p>Цели, правовой статус, территориальные границы действия, основные принципы и порядок работы с документом.</p></div></div></section>
 
 <section class="band" id="vyzov" style="background:var(--card)">
   <div class="wrap chal">
@@ -257,34 +211,6 @@ html{scroll-behavior:smooth;scroll-padding-top:60px}
   <div class="wrap">
     <h2>Ключевые проблемы городской среды, которые решает дизайн-код</h2>
     <div class="probs" id="probs"></div>
-  </div>
-</section>
-
-<section class="band image" id="obraz">
-  <div class="wrap">
-    <div class="kicker" style="color:#c7d0ea">Раздел 1. Новый образ Сургута</div>
-    <h2>Сургут — город энергии и возможностей</h2>
-    <p class="lead" style="opacity:.95">Сургут — крупнейший промышленный, энергетический и деловой центр Югры, один из ключевых городов российского Севера. Его развитие определяют высокая экономическая активность, постоянное обновление городской среды и приток новых жителей. Сильная экономика и рост города формируют запрос на качественную, целостную и узнаваемую среду.</p>
-    <div class="pillars">
-      <div><h3>Нефтяная столица Югры</h3><p>Сургут — город, выросший на энергии освоения Севера и до сих пор сохраняющий значение одного из главных центров нефтегазового комплекса. Промышленность, энергетика и крупный бизнес формируют масштаб города.</p></div>
-      <div><h3>Транспортно-пересадочный узел</h3><p>Сургут — город на пересечении автомобильных, железнодорожных, воздушных и речных путей, связывающих Югру и северные территории Западной Сибири с другими регионами страны.</p></div>
-      <div><h3>Город роста и возможностей</h3><p>Сургут привлекает молодых специалистов и продолжает расти благодаря миграции. Высокая покупательная способность жителей формирует запрос на качественную городскую среду и единый узнаваемый образ.</p></div>
-      <div><h3>Северный город для жизни</h3><p>Суровый климат определяет требования к городской среде, а природа становится важной частью культуры и идентичности жителей. Контраст северного холода и человеческого тепла проявляется в открытости, взаимной поддержке сургутян.</p></div>
-    </div>
-    <div class="pic"><img src="img/image.jpg" alt="Иллюстрация: символы Сургута — ГРЭС, Памятник Основателям, Югорский мост, Свято-Троицкий собор и другие" loading="lazy"></div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <h2>Образ Сургута — три слоя единой городской идентичности</h2>
-    <p class="lead">Многообразие исторических, природных и культурных особенностей формирует многослойный образ Сургута. На основе исследования выделены три ключевых взаимосвязанных слоя, которые легли в основу визуального языка дизайн-кода.</p>
-    <p class="lead">Единые принципы оформления обеспечивают визуальную связность городской среды, а локальные акценты сохраняют исторические особенности, раскрывают уникальность и идентичность отдельных районов.</p>
-    <div class="three">
-      <div style="background:var(--red)"><h3>Город энергии и возможностей</h3><p class="s">Слой «ядро идентичности» — главный образ</p><p>Сургут — город, созданный трудом первопроходцев, нефтяников, энергетиков и строителей. Дух созидания продолжает определять его характер: стремление к развитию, объединению, открытость инновациям и возможности для реализации человеческого потенциала.</p></div>
-      <div style="background:var(--navy)"><h3>Северная природа</h3><p class="s">Слой «контекст» — выступает фоном</p><p>Северная природа формирует особый характер Сургута и повседневную жизнь горожан. Снег, продолжительная зима, реки и хвойные леса определяют природную цветовую палитру города, подходы к озеленению, выбору материалов и организации освещения.</p></div>
-      <div style="background:var(--olive)"><h3>Историческая память</h3><p class="s">Слой «ценностная основа» — локальные истории</p><p>История Сургута объединяет несколько эпох: от древнего сибирского города до современного промышленного центра. Культурное наследие, память поколений и самобытность исторически сложившихся районов сохраняют связь с прошлым и делают городской образ многослойным.</p></div>
-    </div>
   </div>
 </section>
 
@@ -321,6 +247,102 @@ html{scroll-behavior:smooth;scroll-padding-top:60px}
     </div>
   </div>
 </section>
+
+<section class="band" id="kak">
+  <div class="wrap">
+        <h2>Что регулирует дизайн-код</h2>
+    <p class="lead">Дизайн-код рассматривает город в трех слоях. Для каждого слоя определен свой подход: от обязательных правил и требований, гарантирующих общее качество городской среды, до рекомендаций, позволяющих сформировать уникальный образ города, выросшего из ведомственных поселков.</p>
+    <div class="layers">
+      <div class="layer"><img src="img/layer1.png" alt="Схема зон" loading="lazy"><h3>1 слой. Зоны</h3><p class="acc">Правила и требования что и как проектировать</p><p>Весь город поделён на пять зон по типу застройки: реконструкция жилых кварталов, новое строительство, промзоны, частный сектор и речной фасад. Для каждой зоны свои общие правила.</p></div>
+      <div class="layer"><img src="img/layer2.png" alt="Схема приоритетных территорий" loading="lazy"><h3>2 слой. Приоритетные территории</h3><p class="acc">Перечень мест, где город должен выглядеть лучше всего</p><p>Въезды в город, главные улицы и семь городских узлов. Это места, которые видит каждый житель и гость. Дизайн-код предлагает конкретные варианты преобразования для этих территорий и примеры применения требований.</p></div>
+      <div class="layer"><img src="img/layer3.png" alt="Схема исторических районов" loading="lazy"><h3>3 слой. Исторические районы</h3><p class="acc">Рекомендации, как сделать районы узнаваемыми</p><p>Восемь районов со своим характером и историей. Дизайн-код дает рекомендации: что в районе беречь и как продолжать его облик, чтобы новое не стёрло то, за что его любят. В каждом районе выделено ядро — территория, где проекты должны транслировать уникальный образ места.</p></div>
+    </div>
+    <h2 style="margin-top:56px">Структура документа. Как читать дизайн-код</h2>
+    <div class="struct" id="struct"></div>
+  </div>
+</section>
+
+<section class="divider" id="razdel-1"><div class="wrap"><div class="num">1</div><div><h2>Новый образ Сургута</h2><p>Итоги анализа и элементы локальной идентичности: исторический контекст, культурные символы, цветовая палитра города.</p></div></div></section>
+
+<section class="band image" id="obraz">
+  <div class="wrap">
+        <h2>Сургут — город энергии и возможностей</h2>
+    <p class="lead" style="opacity:.95">Сургут — крупнейший промышленный, энергетический и деловой центр Югры, один из ключевых городов российского Севера. Его развитие определяют высокая экономическая активность, постоянное обновление городской среды и приток новых жителей. Сильная экономика и рост города формируют запрос на качественную, целостную и узнаваемую среду.</p>
+    <div class="pillars">
+      <div><h3>Нефтяная столица Югры</h3><p>Сургут — город, выросший на энергии освоения Севера и до сих пор сохраняющий значение одного из главных центров нефтегазового комплекса. Промышленность, энергетика и крупный бизнес формируют масштаб города.</p></div>
+      <div><h3>Транспортно-пересадочный узел</h3><p>Сургут — город на пересечении автомобильных, железнодорожных, воздушных и речных путей, связывающих Югру и северные территории Западной Сибири с другими регионами страны.</p></div>
+      <div><h3>Город роста и возможностей</h3><p>Сургут привлекает молодых специалистов и продолжает расти благодаря миграции. Высокая покупательная способность жителей формирует запрос на качественную городскую среду и единый узнаваемый образ.</p></div>
+      <div><h3>Северный город для жизни</h3><p>Суровый климат определяет требования к городской среде, а природа становится важной частью культуры и идентичности жителей. Контраст северного холода и человеческого тепла проявляется в открытости, взаимной поддержке сургутян.</p></div>
+    </div>
+    <div class="pic"><img src="img/image.jpg" alt="Иллюстрация: символы Сургута — ГРЭС, Памятник Основателям, Югорский мост, Свято-Троицкий собор и другие" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Образ Сургута — три слоя единой городской идентичности</h2>
+    <p class="lead">Многообразие исторических, природных и культурных особенностей формирует многослойный образ Сургута. На основе исследования выделены три ключевых взаимосвязанных слоя, которые легли в основу визуального языка дизайн-кода.</p>
+    <p class="lead">Единые принципы оформления обеспечивают визуальную связность городской среды, а локальные акценты сохраняют исторические особенности, раскрывают уникальность и идентичность отдельных районов.</p>
+    <div class="three">
+      <div style="background:var(--red)"><h3>Город энергии и возможностей</h3><p class="s">Слой «ядро идентичности» — главный образ</p><p>Сургут — город, созданный трудом первопроходцев, нефтяников, энергетиков и строителей. Дух созидания продолжает определять его характер: стремление к развитию, объединению, открытость инновациям и возможности для реализации человеческого потенциала.</p></div>
+      <div style="background:var(--navy)"><h3>Северная природа</h3><p class="s">Слой «контекст» — выступает фоном</p><p>Северная природа формирует особый характер Сургута и повседневную жизнь горожан. Снег, продолжительная зима, реки и хвойные леса определяют природную цветовую палитру города, подходы к озеленению, выбору материалов и организации освещения.</p></div>
+      <div style="background:var(--olive)"><h3>Историческая память</h3><p class="s">Слой «ценностная основа» — локальные истории</p><p>История Сургута объединяет несколько эпох: от древнего сибирского города до современного промышленного центра. Культурное наследие, память поколений и самобытность исторически сложившихся районов сохраняют связь с прошлым и делают городской образ многослойным.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="divider" id="razdel-2"><div class="wrap"><div class="num">2</div><div><h2>Правила для внешнего облика городской среды</h2><p>Обязательные для всех правила. Главный раздел дизайн-кода</p></div></div></section>
+
+<section id="karta">
+  <div class="maphead"><div class="wrap">
+    <div><div class="kicker">Как пользоваться разделом</div><h2>Схема зонирования</h2></div>
+    <p style="margin:0">На схеме зонирования найдите зону, к которой относится территория проектирования и откройте <b>одноименную книгу</b> — в ней будут собраны все обязательные требования. Книги других зон читать не нужно.</p>
+  </div></div>
+  <div class="app">
+    <div class="mapwrap">
+      <div id="map" role="application" aria-label="Схема зонирования"></div>
+      <div class="search">
+        <input id="q" type="search" autocomplete="off" placeholder="Адрес или микрорайон" aria-label="Поиск адреса" aria-controls="sugg">
+        <ul class="sugg" id="sugg" role="listbox"></ul>
+      </div>
+      <div class="stamp">Предварительная версия для ознакомления. Границы зон могут уточняться.</div>
+      <div class="hint" id="hint">Загрузка…</div>
+    </div>
+    <aside id="panel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section class="band" id="knigi">
+  <div class="wrap">
+    <h2>Книги раздела 2</h2>
+    <p class="lead">Раздел содержит описание зонирования и 5 книг с правилами разработки проектов для каждой зоны. Раздел дает решения по внешнему облику зданий, информационных и рекламных конструкций, освещению и благоустройству.</p>
+    <div class="books" id="books"></div>
+    <div class="rule">
+      <div><b>Что регламентирует каждая книга</b><ul><li>Внешний облик зданий</li><li>Информационные и рекламные конструкции</li><li>Архитектурно-художественная подсветка</li><li>Благоустройство и элементы городской среды</li></ul></div>
+      <div><p style="margin-top:0">В начале раздела найдите зону, к которой относится территория проектирования и откройте одноименную книгу — в ней будут собраны все обязательные требования. Книги других зон читать не нужно!</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="balans" style="background:var(--card)">
+  <div class="wrap">
+    <h2>Баланс застройки по зонам</h2>
+    <p class="lead">Границы зон опираются на генеральный план и правила землепользования и застройки Сургута, а также на то, какая застройка в городе есть сейчас.</p>
+    <div class="balgrid">
+      <div><div class="rows" id="rows"></div><div class="leg" id="leg"></div></div>
+      <div>
+        <div class="tabs" id="tabs" role="group" aria-label="Зона"></div>
+        <div class="fig"><svg id="ring" role="img" aria-label="Баланс застройки зоны"></svg></div>
+        <div id="ringtxt"></div>
+      </div>
+    </div>
+    <p class="note" style="max-width:80ch">Для каждого микрорайона определили, какой тип застройки занимает в нём больше всего земли: советские многоквартирные дома, новые многоквартирные дома, частные дома или производство и склады. По этому типу микрорайон и отнесли к зоне. Если двух типов было примерно поровну, микрорайон разделили на части, и каждая часть получила свою зону.</p>
+  </div>
+</section>
+
+<section class="divider" id="razdel-3"><div class="wrap"><div class="num">3</div><div><h2>Приоритетные территории</h2><p class="k">Справочная информация</p><p id="r3t"></p><div class="chips" id="r3c"></div></div></div></section>
+
+<section class="divider" id="razdel-4"><div class="wrap"><div class="num">4</div><div><h2>Рекомендации для исторических районов</h2><p class="k">Рекомендации</p><p id="r4t"></p><div class="chips" id="r4c"></div></div></div></section>
 
 <footer class="band">
   <div class="wrap">
@@ -365,9 +387,10 @@ let BAL={},ZG=null,map=null,DATA={};
 
 /* статичные блоки */
 $('tasks').innerHTML=TASKS.map(([h,p],i)=>`<li><b>0${i+1}</b><div><h3>${h}</h3><p style="margin:0">${p}</p></div></li>`).join('');
-$('probs').innerHTML=PROBS.map(([h,p],i)=>`<div class="prob"><img src="img/p${i+1}.jpg" alt="" loading="lazy"><div><h3>${h}</h3><p>${p}</p></div></div>`).join('');
+$('probs').innerHTML=PROBS.map(([h,p],i)=>`<div class="prob"><b class="pn">${String(i+1).padStart(2,"0")}</b><div><h3>${h}</h3><p>${p}</p></div></div>`).join('');
 $('struct').innerHTML=SECS.map(([n,t,k,d,ch])=>`<div class="sec"><div class="vol"><b>${n}</b>${t}</div><div><em>${k}</em><p>${d}</p>${ch.length?`<div class="chips">${ch.map(c=>`<span>${c}</span>`).join('')}</div>`:''}</div></div>`).join('')+
  `<div class="sec"><div class="vol" style="background:linear-gradient(#cfd3de,#8790a8)"><b>П</b>Приложения</div><div><em>Справочная расширенная информация</em><div class="chips"><span>Приложение 1. Как разрабатывался дизайн-код</span><span>Приложение 2. Каталоги</span></div></div></div>`;
+$('r3t').textContent=R3;$('r4t').textContent=R4;$('r3c').innerHTML=SECS[2][4].map(c=>`<span>${c}</span>`).join('');$('r4c').innerHTML=SECS[3][4].map(c=>`<span>${c}</span>`).join('');
 $('books').innerHTML=Object.entries(Z).map(([n,z])=>`<button class="book" data-z="${n}"><img src="${bookImg(n)}" alt=""><span class="n" style="color:${z.c}">Книга ${n}</span><h3 style="color:${z.c}">${z.t}</h3><p>${z.s}</p><span class="ha"><b style="color:${z.c}">${z.pct}%</b><span>${z.dl}</span></span></button>`).join('');
 document.querySelectorAll('.book').forEach(b=>b.onclick=()=>{location.hash='zona-2-'+b.dataset.z.slice(2)});
 
@@ -480,7 +503,7 @@ Promise.all(files.map(n=>get(n+'.json').then(j=>{DATA[n]=j;prog();return j}))).t
   L.geoJSON(DATA.city,{pane:'lines',renderer:rend,interactive:false,style:{color:'#333',weight:1.2,dashArray:'6 4'}}).addTo(map);
   fitLimits();
   map.fitBounds(L.geoJSON(DATA.border).getBounds(),{padding:[10,10]});
-  map.on('click',e=>pick(e.latlng));
+  map.on('click',e=>{const b=bldAt(e.latlng);b?pickB(b):pick(e.latlng)});
   map.on('moveend',labels);addEventListener('resize',fitLimits);
   labels();route();
   return get('buildings.json');
@@ -516,9 +539,10 @@ function showCells(){
   const on=map.getZoom()>=14.5,b=map.getBounds().pad(.2),need={};
   if(on){for(let y=Math.floor(b.getSouth()/CS);y<=Math.floor(b.getNorth()/CS);y++)for(let x=Math.floor(b.getWest()/CS);x<=Math.floor(b.getEast()/CS);x++)need[y+':'+x]=1}
   for(const k in shown)if(!need[k]){shown[k].remove();delete shown[k]}
-  for(const k in need)if(!shown[k]&&CELLS[k]){const g=L.layerGroup(CELLS[k].map(o=>{const z=Z[o.p.z];const pl=L.polygon(o.ll,{pane:'bld',renderer:rend,color:z.c,weight:.6,fillColor:z.c,fillOpacity:.55});pl.on('click',e=>{L.DomEvent.stop(e);pickB(o)});return pl}));g.addTo(map);shown[k]=g}
+  for(const k in need)if(!shown[k]&&CELLS[k]){const g=L.layerGroup(CELLS[k].map(o=>{const z=Z[o.p.z];const pl=L.polygon(o.ll,{pane:'bld',renderer:rend,color:z.c,weight:.6,fillColor:z.c,fillOpacity:.55,interactive:false});return pl}));g.addTo(map);shown[k]=g}
 }
 function hilite(ll){if(hl)hl.remove();hl=L.polygon(ll,{pane:'top',renderer:rend,color:'#14182b',weight:3,fill:false,interactive:false}).addTo(map)}
+function bldAt(L0){if(map.getZoom()<14.5)return null;const cy=Math.floor(L0.lat/CS),cx=Math.floor(L0.lng/CS),pt=[L0.lat,L0.lng];for(let y=cy-1;y<=cy+1;y++)for(let x=cx-1;x<=cx+1;x++)for(const o of CELLS[y+':'+x]||[])if(pip(pt,o.ll))return o;return null}
 function pickB(o){hilite(o.ll);if(marker)marker.remove();marker=null;showPlace([o.c[1],o.c[0]],o.p,o.p.a||o.p.nm||'')}
 function pick(ll){if(hl)hl.remove();hl=null;if(marker)marker.remove();marker=L.circleMarker(ll,{pane:'top',radius:8,color:'#14182b',weight:3,fillColor:'#fff',fillOpacity:1}).addTo(map);showPlace([ll.lng,ll.lat],null,'')}
 
