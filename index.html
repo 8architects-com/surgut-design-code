@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дизайн-код Сургута</title>
+<meta name="description" content="Дизайн-код Сургута: схема зонирования, книги правил по зонам, баланс застройки. Предварительная версия для ознакомления.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="leaflet.css">
+<style>
+/* VOICE: спокойный городской справочник; все тексты — из альбома дизайн-кода
+   IDEA: обложка альбома (тёмно-синий блок, серая полоса, градиентный треугольник) + схема зонирования
+   PICTURE: большая карта зон с домами, подписями улиц и поиском адреса; карточка «ваша книга»
+   COLOUR and TYPE: тёмно-синий #21335D альбома, цвета зон дизайнеров; Inter, как в альбоме
+   LAYOUT: обложка → карта → книги → баланс → как читать → ключевой вызов → проблемы → образ → правовой статус */
+:root{color-scheme:light;--bg:#fff;--ink:#14182b;--mut:#5d6377;--line:#e4e6ee;--card:#f4f5f8;--navy:#21335D;--land:#F3F1EC;--red:#A6192E;--olive:#8B7A3A;--warn:#B3261E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3vw,38px);font-weight:700}
+h3{font-weight:700}
+p{margin:.45em 0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.kicker{font-size:14px;color:var(--mut);margin-bottom:10px}
+.lead{font-size:18px;max-width:62ch}
+.prelim{background:#FCEDEA;color:var(--warn);border-bottom:1px solid #F3C9C2;padding:10px max(5vw,16px);font-size:15px;font-weight:600;text-align:center}
+.stamp{position:absolute;z-index:650;right:14px;top:14px;background:var(--warn);color:#fff;font-size:13px;font-weight:700;line-height:1.25;padding:9px 12px;border-radius:10px;max-width:220px;box-shadow:0 6px 18px rgba(120,20,20,.25)}
+/* обложка */
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);min-height:280px;background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.cover .l{padding:28px max(5vw,16px) 30px;display:flex;flex-direction:column;gap:18px}
+.cover h1{font-size:clamp(34px,4.6vw,60px);font-weight:500;line-height:1;letter-spacing:0;text-transform:uppercase}
+.cover .sub{font-size:clamp(16px,1.6vw,19px);font-weight:600;max-width:34em}
+.cover .meta{display:flex;gap:48px;font-size:15px;opacity:.9;margin-top:auto}
+.cover .r{position:relative;background:#fff}
+.cover .r:before{content:"";position:absolute;left:0;top:0;bottom:0;width:38%;background:#B5B5B5}
+.cover .r:after{content:"";position:absolute;inset:0;background:linear-gradient(#D9D9D9,var(--navy));clip-path:polygon(100% 12%,100% 100%,0 100%)}
+nav.top{position:sticky;top:0;z-index:1100;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px max(5vw,16px)}
+nav.top a{flex:none;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;color:var(--ink)}
+nav.top a:hover{background:var(--card)}
+/* карта */
+.maphead{padding:28px max(5vw,16px) 18px}
+.maphead .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:min(80vh,780px);min-height:540px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.mapwrap{position:relative;min-height:0}
+#map{background:var(--land);height:100%}
+.leaflet-container{font:inherit;background:var(--land)}
+.search{position:absolute;z-index:700;top:14px;left:14px;right:250px;max-width:480px}
+.search input{width:100%;font:inherit;font-size:17px;padding:14px 16px 14px 46px;border-radius:12px;border:1px solid var(--line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none' stroke='%237a8099' stroke-width='2'%3E%3Ccircle cx='8.5' cy='8.5' r='6'/%3E%3Cpath d='M13 13l5 5'/%3E%3C/svg%3E") 15px 50% no-repeat;color:var(--ink);box-shadow:0 6px 24px rgba(20,30,60,.18)}
+.search input:focus{outline:3px solid #7d8fd6;outline-offset:1px}
+.sugg{list-style:none;margin:6px 0 0;padding:6px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(20,30,60,.2);max-height:46vh;overflow:auto}
+.sugg:empty{display:none}
+.sugg li{padding:10px 12px;border-radius:8px;cursor:pointer;display:flex;gap:10px;align-items:center}
+.sugg li[aria-selected=true],.sugg li:hover{background:var(--card)}
+.sugg small{color:var(--mut);margin-left:auto;white-space:nowrap}
+.dot{width:12px;height:12px;border-radius:3px;flex:none;display:inline-block}
+.hint{position:absolute;z-index:600;left:14px;bottom:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--mut)}
+.lbl{white-space:nowrap;font-size:11px;font-weight:600;color:#4a4f63;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 4px #fff;pointer-events:none;line-height:1}
+.lbl.c1{font-size:12px;color:#2c3142}
+.lbl.w{font-style:italic;color:#3c7aa8;font-weight:500;font-size:12px}
+.lbl.n{color:var(--navy);font-weight:700;font-size:11.5px}
+aside{overflow:auto;padding:22px 22px 28px;border-left:1px solid var(--line);background:#fff}
+.zbtn{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:0;border-radius:12px;padding:10px 14px;margin:8px 0;cursor:pointer;min-height:44px}
+.zbtn:hover,.zbtn:focus-visible{outline:2px solid var(--navy)}
+.zbtn b{font-size:13px;font-weight:700;display:block}
+.zbtn img{width:30px;flex:none}
+.res{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.res .top{padding:16px 18px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;background:var(--card)}
+.res .top small{font-weight:700;font-size:15px}
+.res .top h3{font-size:21px;font-weight:700;margin-top:2px}
+.res .body{padding:14px 18px 18px}
+.addr{font-weight:700;font-size:17px}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.facts span{background:var(--card);border-radius:99px;padding:4px 10px;font-size:14px}
+.also{border-top:1px solid var(--line);margin-top:12px;padding-top:12px;font-size:15px}
+.also h4{margin:0 0 6px;font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--navy);color:#fff;border-radius:6px;padding:2px 8px;margin-right:6px}
+ul.reg{margin:6px 0 0;padding-left:18px;font-size:15px}
+.back{font:inherit;font-size:14px;background:none;border:0;color:var(--mut);cursor:pointer;padding:10px 0;min-height:44px}
+.mini{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:8px 0 4px}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin-top:14px}
+.legend span{display:flex;gap:6px;align-items:center}
+.legend i{display:inline-block;width:20px;height:0;border-top:2px solid}
+/* книги */
+.books{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:26px}
+.book{border-radius:16px;padding:18px 16px 16px;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.book:hover,.book:focus-visible{outline:2px solid var(--navy)}
+.book img{width:64px;margin-bottom:12px}
+.book .n{font-size:20px;font-weight:700}
+.book h3{font-size:18px;margin:2px 0 8px}
+.book p{font-size:14.5px;line-height:1.45;color:#333}
+.book .ha{margin-top:auto;padding-top:12px}
+.book .ha b{font-size:30px;display:block;line-height:1}
+.book .ha span{font-size:13.5px;color:var(--mut)}
+.rule{background:var(--card);border-radius:16px;padding:18px 22px;margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.rule ul{margin:6px 0 0;padding-left:18px}
+/* баланс */
+.balgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:26px;align-items:start}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:9px 14px;cursor:pointer;min-height:44px;display:flex;gap:8px;align-items:center}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.rows .r{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px;align-items:center;margin:10px 0;cursor:pointer}
+.rows .r .bar{display:flex;height:34px;border-radius:8px;overflow:hidden}
+.rows .r .bar i{display:block;height:100%}
+.rows .r.dim{opacity:.45}
+.rows .r b{font-size:15px}
+.leg{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:16px;font-size:14px}
+.leg span{display:flex;gap:6px;align-items:center}
+.tip{position:fixed;z-index:2000;pointer-events:none;background:var(--ink);color:#fff;font-size:14px;padding:7px 10px;border-radius:8px;display:none;max-width:260px}
+/* как читать */
+.layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.layer img{background:#fff;border-radius:12px;margin-bottom:12px;aspect-ratio:270/220;object-fit:contain;width:100%;border:1px solid var(--line)}
+.layer h3{font-size:22px}
+.layer .acc{color:#7B2FBF;font-weight:700;margin:6px 0}
+.struct{margin-top:26px;display:grid;gap:14px}
+.sec{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;background:var(--card);border-radius:16px;padding:18px}
+.vol{background:linear-gradient(#a7aec4,var(--navy));color:#fff;border-radius:4px 10px 10px 4px;padding:10px;font-weight:700;font-size:12px;line-height:1.15;min-height:130px;display:flex;flex-direction:column;justify-content:space-between;text-transform:uppercase;box-shadow:inset 6px 0 0 rgba(0,0,0,.15)}
+.vol b{font-size:26px}
+.sec em{color:var(--mut);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:13.5px}
+/* вызов */
+.chal{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.chal .ph{border-radius:16px;overflow:hidden;position:sticky;top:70px}
+.chal .ph img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5}
+.tasks{list-style:none;padding:0;margin:22px 0 0}
+.tasks li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.tasks li>b{font-size:30px;color:var(--navy);line-height:1}
+.tasks h3{font-size:17px;margin-bottom:4px}
+/* проблемы */
+.probs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin-top:26px}
+.prob{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:start}
+.prob img{border-radius:10px;aspect-ratio:228/150;object-fit:cover;width:100%}
+.prob h3{font-size:16.5px;margin-bottom:6px}
+.prob p{font-size:15px;margin:0}
+/* образ */
+.image{background:linear-gradient(#21335D 0,#3b4d79 40%,#dfe6f1 100%);color:#fff}
+.image .pic{margin-top:26px;border-radius:16px;overflow:hidden}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:26px}
+.pillars h3{font-size:17px;margin-bottom:6px}
+.pillars p{font-size:14.5px;opacity:.92}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+.three div{border-radius:16px;padding:20px;color:#fff}
+.three h3{font-size:24px}
+.three .s{font-weight:700;margin:6px 0 10px;opacity:.95}
+.three p{font-size:15px}
+/* правовой статус */
+.legal{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+table{border-collapse:collapse;width:100%;margin-top:14px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{font-size:13px;color:var(--mut);font-weight:500;font-style:italic}
+td:first-child{width:44%}
+footer{background:var(--navy);color:#cfd6ee;font-size:14px}
+footer b{color:#fff}
+@media(max-width:1100px){.books{grid-template-columns:repeat(3,minmax(0,1fr))}.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);height:auto}.mapwrap{height:64vh;min-height:420px}aside{border-left:0;border-top:1px solid var(--line)}.balgrid,.layers,.chal,.legal,.three,.probs,.maphead .wrap,.rule{grid-template-columns:minmax(0,1fr)}.chal .ph{position:static}.cover{grid-template-columns:minmax(0,1fr)}.cover .r{display:none}}
+@media(max-width:600px){.books{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rows .r{grid-template-columns:minmax(0,1fr)}.hint{display:none}.prob{grid-template-columns:minmax(0,1fr)}.pillars{grid-template-columns:minmax(0,1fr)}.sec{grid-template-columns:minmax(0,1fr)}.vol{min-height:0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:block;border:0;padding:3px 0;width:auto}.stack td:first-child{font-weight:600}.search{right:14px;top:64px}.stamp{left:14px;right:14px;max-width:none;top:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+</style>
+</head>
+<body>
+<div class="prelim">Предварительная версия для ознакомления. Это не окончательная редакция дизайн-кода.</div>
+<header class="cover">
+  <div class="l">
+    <h1>Дизайн<br>код<br>Сургута</h1>
+    <p class="sub">Дизайн-код Сургута — это документ, который позволяет сформировать собственное архитектурное лицо Сургута</p>
+    <div class="meta"><span>г. Сургут, ХМАО</span><span>2026</span></div>
+  </div>
+  <div class="r" aria-hidden="true"></div>
+</header>
+<nav class="top" aria-label="Разделы"><div class="wrap"><a href="#karta">Схема зонирования</a><a href="#knigi">Книги</a><a href="#balans">Баланс застройки</a><a href="#kak">Как читать</a><a href="#vyzov">Ключевой вызов</a><a href="#problemy">Проблемы</a><a href="#obraz">Новый образ Сургута</a><a href="#status">Правовой статус</a></div></nav>
+
+<section id="karta">
+  <div class="maphead"><div class="wrap">
+    <div><div class="kicker">Раздел 2. Правила для внешнего облика городской среды</div><h2>Схема зонирования</h2></div>
+    <p style="margin:0">На схеме зонирования найдите зону, к которой относится территория проектирования и откройте <b>одноименную книгу</b> — в ней будут собраны все обязательные требования. Книги других зон читать не нужно.</p>
+  </div></div>
+  <div class="app">
+    <div class="mapwrap">
+      <div id="map" role="application" aria-label="Схема зонирования"></div>
+      <div class="search">
+        <input id="q" type="search" autocomplete="off" placeholder="Адрес или микрорайон" aria-label="Поиск адреса" aria-controls="sugg">
+        <ul class="sugg" id="sugg" role="listbox"></ul>
+      </div>
+      <div class="stamp">Предварительная версия для ознакомления. Границы зон могут уточняться.</div>
+      <div class="hint" id="hint">Загрузка…</div>
+    </div>
+    <aside id="panel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<section class="band" id="knigi">
+  <div class="wrap">
+    <div class="kicker">Обязательные для всех правила. Главный раздел дизайн-кода</div>
+    <h2>Правила для внешнего облика городской среды</h2>
+    <p class="lead">Раздел содержит описание зонирования и 5 книг с правилами разработки проектов для каждой зоны. Раздел дает решения по внешнему облику зданий, информационных и рекламных конструкций, освещению и благоустройству.</p>
+    <div class="books" id="books"></div>
+    <div class="rule">
+      <div><b>Что регламентирует каждая книга</b><ul><li>Внешний облик зданий</li><li>Информационные и рекламные конструкции</li><li>Архитектурно-художественная подсветка</li><li>Благоустройство и элементы городской среды</li></ul></div>
+      <div><p style="margin-top:0">В начале раздела найдите зону, к которой относится территория проектирования и откройте одноименную книгу — в ней будут собраны все обязательные требования. Книги других зон читать не нужно!</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="balans" style="background:var(--card)">
+  <div class="wrap">
+    <h2>Баланс застройки по зонам</h2>
+    <p class="lead">Границы зон опираются на генеральный план и правила землепользования и застройки Сургута, а также на то, какая застройка в городе есть сейчас.</p>
+    <div class="balgrid">
+      <div><div class="rows" id="rows"></div><div class="leg" id="leg"></div></div>
+      <div>
+        <div class="tabs" id="tabs" role="group" aria-label="Зона"></div>
+        <div class="fig"><svg id="ring" role="img" aria-label="Баланс застройки зоны"></svg></div>
+        <div id="ringtxt"></div>
+      </div>
+    </div>
+    <p class="note" style="max-width:80ch">Для каждого микрорайона определили, какой тип застройки занимает в нём больше всего земли: советские многоквартирные дома, новые многоквартирные дома, частные дома или производство и склады. По этому типу микрорайон и отнесли к зоне. Если двух типов было примерно поровну, микрорайон разделили на части, и каждая часть получила свою зону.</p>
+  </div>
+</section>
+
+<section class="band" id="kak">
+  <div class="wrap">
+    <div class="kicker">Введение</div>
+    <h2>Что регулирует дизайн-код</h2>
+    <p class="lead">Дизайн-код рассматривает город в трех слоях. Для каждого слоя определен свой подход: от обязательных правил и требований, гарантирующих общее качество городской среды, до рекомендаций, позволяющих сформировать уникальный образ города, выросшего из ведомственных поселков.</p>
+    <div class="layers">
+      <div class="layer"><img src="img/layer1.png" alt="Схема зон" loading="lazy"><h3>1 слой. Зоны</h3><p class="acc">Правила и требования что и как проектировать</p><p>Весь город поделён на пять зон по типу застройки: реконструкция жилых кварталов, новое строительство, промзоны, частный сектор и речной фасад. Для каждой зоны свои общие правила.</p></div>
+      <div class="layer"><img src="img/layer2.png" alt="Схема приоритетных территорий" loading="lazy"><h3>2 слой. Приоритетные территории</h3><p class="acc">Перечень мест, где город должен выглядеть лучше всего</p><p>Въезды в город, главные улицы и семь городских узлов. Это места, которые видит каждый житель и гость. Дизайн-код предлагает конкретные варианты преобразования для этих территорий и примеры применения требований.</p></div>
+      <div class="layer"><img src="img/layer3.png" alt="Схема исторических районов" loading="lazy"><h3>3 слой. Исторические районы</h3><p class="acc">Рекомендации, как сделать районы узнаваемыми</p><p>Восемь районов со своим характером и историей. Дизайн-код дает рекомендации: что в районе беречь и как продолжать его облик, чтобы новое не стёрло то, за что его любят. В каждом районе выделено ядро — территория, где проекты должны транслировать уникальный образ места.</p></div>
+    </div>
+    <h2 style="margin-top:56px">Структура документа. Как читать дизайн-код</h2>
+    <div class="struct" id="struct"></div>
+  </div>
+</section>
+
+<section class="band" id="vyzov" style="background:var(--card)">
+  <div class="wrap chal">
+    <div>
+      <h2>Ключевой вызов дизайн-кода</h2>
+      <p class="lead" style="font-weight:600;margin-top:18px">Дизайн-код Сургута — это документ, который позволяет сформировать собственное архитектурное лицо Сургута</p>
+      <p class="lead">Это не только набор правил, но и инструмент, который помогает поддерживать современный образ быстроразвивающегося северного центра, историческую и локальную идентичность Сургута и повседневный комфорт.</p>
+      <h3 style="margin-top:26px;font-size:19px">Задачи документа:</h3>
+      <ol class="tasks" id="tasks"></ol>
+    </div>
+    <div class="ph"><img src="img/city.jpg" alt="Вечерний Сургут с высоты" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band" id="problemy">
+  <div class="wrap">
+    <h2>Ключевые проблемы городской среды, которые решает дизайн-код</h2>
+    <div class="probs" id="probs"></div>
+  </div>
+</section>
+
+<section class="band image" id="obraz">
+  <div class="wrap">
+    <div class="kicker" style="color:#c7d0ea">Раздел 1. Новый образ Сургута</div>
+    <h2>Сургут — город энергии и возможностей</h2>
+    <p class="lead" style="opacity:.95">Сургут — крупнейший промышленный, энергетический и деловой центр Югры, один из ключевых городов российского Севера. Его развитие определяют высокая экономическая активность, постоянное обновление городской среды и приток новых жителей. Сильная экономика и рост города формируют запрос на качественную, целостную и узнаваемую среду.</p>
+    <div class="pillars">
+      <div><h3>Нефтяная столица Югры</h3><p>Сургут — город, выросший на энергии освоения Севера и до сих пор сохраняющий значение одного из главных центров нефтегазового комплекса. Промышленность, энергетика и крупный бизнес формируют масштаб города.</p></div>
+      <div><h3>Транспортно-пересадочный узел</h3><p>Сургут — город на пересечении автомобильных, железнодорожных, воздушных и речных путей, связывающих Югру и северные территории Западной Сибири с другими регионами страны.</p></div>
+      <div><h3>Город роста и возможностей</h3><p>Сургут привлекает молодых специалистов и продолжает расти благодаря миграции. Высокая покупательная способность жителей формирует запрос на качественную городскую среду и единый узнаваемый образ.</p></div>
+      <div><h3>Северный город для жизни</h3><p>Суровый климат определяет требования к городской среде, а природа становится важной частью культуры и идентичности жителей. Контраст северного холода и человеческого тепла проявляется в открытости, взаимной поддержке сургутян.</p></div>
+    </div>
+    <div class="pic"><img src="img/image.jpg" alt="Иллюстрация: символы Сургута — ГРЭС, Памятник Основателям, Югорский мост, Свято-Троицкий собор и другие" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Образ Сургута — три слоя единой городской идентичности</h2>
+    <p class="lead">Многообразие исторических, природных и культурных особенностей формирует многослойный образ Сургута. На основе исследования выделены три ключевых взаимосвязанных слоя, которые легли в основу визуального языка дизайн-кода.</p>
+    <p class="lead">Единые принципы оформления обеспечивают визуальную связность городской среды, а локальные акценты сохраняют исторические особенности, раскрывают уникальность и идентичность отдельных районов.</p>
+    <div class="three">
+      <div style="background:var(--red)"><h3>Город энергии и возможностей</h3><p class="s">Слой «ядро идентичности» — главный образ</p><p>Сургут — город, созданный трудом первопроходцев, нефтяников, энергетиков и строителей. Дух созидания продолжает определять его характер: стремление к развитию, объединению, открытость инновациям и возможности для реализации человеческого потенциала.</p></div>
+      <div style="background:var(--navy)"><h3>Северная природа</h3><p class="s">Слой «контекст» — выступает фоном</p><p>Северная природа формирует особый характер Сургута и повседневную жизнь горожан. Снег, продолжительная зима, реки и хвойные леса определяют природную цветовую палитру города, подходы к озеленению, выбору материалов и организации освещения.</p></div>
+      <div style="background:var(--olive)"><h3>Историческая память</h3><p class="s">Слой «ценностная основа» — локальные истории</p><p>История Сургута объединяет несколько эпох: от древнего сибирского города до современного промышленного центра. Культурное наследие, память поколений и самобытность исторически сложившихся районов сохраняют связь с прошлым и делают городской образ многослойным.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="status" style="background:var(--card)">
+  <div class="wrap">
+    <h2>Правовой статус дизайн-кода</h2>
+    <div class="legal" style="margin-top:22px">
+      <div>
+        <h3 style="font-size:19px">Как требования и рекомендации дизайн-кода вступают в силу</h3>
+        <p>Дизайн-код Сургута — иллюстрированный альбом требований и рекомендаций для внешнего облика городской среды. Требования дизайн-кода становятся обязательными в пределах, установленных муниципальными актами:</p>
+        <table class="stack"><thead><tr><th>Документ</th><th>Предмет, который он регулирует</th></tr></thead><tbody>
+          <tr><td>Правила благоустройства, № 206-VI ДГ</td><td>Благоустройство и оформление вывесок</td></tr>
+          <tr><td>Единый документ территориального планирования и градостроительного зонирования, № 703-VII ДГ</td><td>Требования к архитектурно-градостроительному облику объектов капитального строительства</td></tr>
+          <tr><td>Требования к рекламным конструкциям, № 4687</td><td>Размещение и оформление рекламных конструкций</td></tr>
+          <tr><td>Концепция освещения, № 5747</td><td>Архитектурная подсветка и праздничное световое оформление</td></tr>
+        </tbody></table>
+        <h3 style="font-size:19px;margin-top:34px">Зона действия дизайн-кода</h3>
+        <p>Дизайн-код охватывает всю территорию городской застройки Сургута, включая производственные зоны.</p>
+        <p>Документ не регламентирует территории садоводческих некоммерческих товариществ (СНТ).</p>
+        <p>По мере расширения городской застройки границы действия дизайн-кода могут быть увеличены.</p>
+      </div>
+      <div>
+        <h3 style="font-size:19px">Для кого этот документ</h3>
+        <p>Он предназначен для всех, кто заказывает, разрабатывает, согласовывает и реализует проекты, влияющие на облик города.</p>
+        <table class="stack"><thead><tr><th>Для кого</th><th>Зачем нужен</th></tr></thead><tbody>
+          <tr><td>Собственники зданий, помещений и участков, управляющие организации</td><td>Планировать обновление фасадов, входов и прилегающих территорий.</td></tr>
+          <tr><td>Девелоперы</td><td>Готовить задания на проектирование новых зданий и благоустройство участков.</td></tr>
+          <tr><td>Предприниматели и владельцы информационных и рекламных конструкций</td><td>Сверять оформление, размеры и размещение вывесок и рекламы с требованиями.</td></tr>
+          <tr><td>Архитекторы, дизайнеры и другие проектировщики</td><td>Применять требования и рекомендации в частных и муниципальных проектах.</td></tr>
+          <tr><td>Специалисты администрации</td><td>Готовить муниципальные задания, консультировать заявителей и рассматривать проектные решения.</td></tr>
+          <tr><td>Жители</td><td>Понимать, какие решения подходят для их двора, улицы или района, и опираться на документ при обсуждении изменений.</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <p><b>Дизайн-код Сургута</b> · г. Сургут, ХМАО · 2026 · Предварительная версия для ознакомления.</p>
+    <p>Карта: здания, адреса, улицы, вода и леса — © участники OpenStreetMap; год постройки и серия домов — «Реформа ЖКХ»; микрорайоны — Единый документ территориального планирования и градостроительного зонирования.</p>
+  </div>
+</footer>
+<div class="tip" id="tip"></div>
+
+<script src="leaflet.js"></script>
+<script>
+{
+const Z={
+ '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советские МКД до 2000 г.',pct:52},
+ '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'новые МКД с 2000 г.',pct:30},
+ '2.3':{t:'Производственно-складская зона',s:'Промышленные и коммунальные территории.',c:'#6E6E6E',f:'#DADADA',dom:'ind',dl:'производство, склады',pct:75},
+ '2.4':{t:'Зона индивидуальной жилой застройки',s:'Частные дома и садовые участки.',c:'#034038',f:'#DCEFE0',dom:'izs',dl:'ИЖС',pct:67},
+ '2.5':{t:'Зона речного фасада',s:'Застройка вдоль Оби, которую видно с воды. Особые требования к силуэту, высотности и защите от ветра.',c:'#6894B8',f:'#DDF2FF',dom:'soc',dl:'общественные, торговля',pct:32}
+};
+const K=[['old','Советские МКД (до 2000)','#D6A84B'],['new','Новые МКД (с 2000)','#F46643'],['izs','ИЖС, сады, дачи','#034038'],['ind','Производство, склады','#6E6E6E'],['soc','Общественные, торговля','#E59BB5'],['gar','Гаражи, стоянки','#B5B5B5'],['oth','Прочее','#DCDCDC']];
+const KC=Object.fromEntries(K.map(k=>[k[0],k[2]])),KN=Object.fromEntries(K.map(k=>[k[0],k[1]]));
+const REG=['Внешний облик зданий','Информационные и рекламные конструкции','Архитектурно-художественная подсветка','Благоустройство и элементы городской среды'];
+const MAIN=['проспект Ленина','проспект Мира','Комсомольский проспект','Пролетарский проспект','Университетская улица','улица 30 лет Победы'];
+const ENTR=['Тюменский тракт','Нефтеюганское шоссе','Нижневартовское шоссе','Аэрофлотская улица','улица Грибоедова'];
+const R3='Раздел содержит перечень приоритетных территорий (ключевых улиц и узлов) с иллюстрациями конкретных решений по приведению облика городской среды в соответствие с дизайн-кодом.';
+const R4='Раздел содержит перечень исторических районов и дополнительные рекомендации для разработки проектов в них.';
+const TASKS=[['Обновить архитектурный облик города','Преодолеть монотонность массовой застройки, повысить качество фасадов, материалов, цветовых решений и первых этажей. Сделать обновление существующих зданий последовательным, а не случайным.'],['Объединить город в целостный образ','Связать отдельные районы, улицы, архитектурные доминанты и общественные пространства общей системой визуальных и пространственных решений.'],['Сформировать выразительные городские центры и акценты','Выделить значимые здания, градостроительные узлы, общественные центры и въездные направления. Создать узнаваемые городские панорамы.'],['Раскрыть индивидуальность районов','Выявить архитектурные, исторические и культурные особенности районов Нефтяников, Геологов, Энергетиков, Чёрного Мыса и других сложившихся территорий. Проявить их характер в городской среде.'],['Дать понятный алгоритм проектирования','Синхронизировать существующие правила и рекомендации, оформить их в простые иллюстрированные инструкции.']];
+const PROBS=[['Несогласованное изменение фасадов и утрата архитектурной целостности застройки','Стихийное изменение фасадов и разнородная колористика нарушают целостность застройки. При утеплении и ремонте зданий нередко утрачиваются характерные архитектурные детали и мозаики советского периода.'],['Пространственная разобщённость и слабая выраженность городских центров','Места концентрации общественных функций недостаточно выделяются в городской застройке и не формируют узнаваемые общественные пространства, ориентиры и связи между районами'],['Визуальный шум вывесок и рекламы','Разнородные вывески, избыточная реклама и несогласованное оформление первых этажей нарушают целостность фасадов и визуальный порядок улиц.'],['Недостаток устойчивого озеленения и преобладание сезонного цветочного декора','Недостаток устойчивых многоярусных посадок, ограниченный ассортимент растений и преобладание сезонного цветочного декора над многолетними композициями приводят к высоким затратам на содержание и визуальной перегруженности отдельных пространств.'],['Недостаточная адаптация среды к климату','Климатическая адаптация городской среды обеспечена неравномерно: не везде предусмотрены защищённые места пребывания, морозостойкие материалы и круглогодичные сценарии использования пространств.'],['Хаотичное освещение улиц и зданий','Недостаточная освещённость отдельных маршрутов сочетается с хаотичной декоративной подсветкой. Нет согласованного светового образа города.'],['Слабая проявленность локальной идентичности','Утрата исторических объектов, недостаточная узнаваемость визуальных особенностей районов, культурных и архитектурных деталей и ориентиров. Такой подход к обновлению среды создает риск утраты особенности районов города.'],['Разнородность элементов инфраструктуры','Ограждения, инженерные сооружения и элементы инфраструктуры отличаются разнородным оформлением и не учитывают окружающую застройку. Отсутствие единых подходов к их размещению и внешнему виду создаёт визуальный шум и нарушает целостность городской среды.'],['Разрывы пешеходных маршрутов и низкое качество благоустройства','Недостаточная связность и комфорт пешеходных пространств: разрывы маршрутов, неудобные переходы, проблемы покрытий и безбарьерности снижают доступность общественных пространств.'],['Разнородное оформление первых этажей','Встроенные коммерческие помещения часто оформляются независимо от архитектуры здания. Разнородные входные группы, витрины, козырьки и отделочные материалы нарушают целостность фасадов и формируют неупорядоченный облик улиц.']];
+const NODES=['пр. Мира — ул. Маяковского','пр. Мира — ул. Островского','пр. Ленина — ул. Магистральная','пр. Ленина — ул. Островского','пр. Мира — ул. 30 лет Победы','пр. Ленина — ул. Университетская','Черный мыс'];
+const DISTR=['Нефтяников','Строителей','Энергетиков','Геологов','Железнодорожников','Старый Сургут','Новый Сургут','Черный мыс'];
+const SECS=[['1','Новый образ Сургута','Справочная информация. Для тех, кто хочет понимать логику правил','Раздел задает подход к определению правил для внешнего облика городской среды. Здесь собрана информация о смыслах, заложенных в образную систему города, цветовые палитры и архитектурный код',[]],
+ ['2','Правила для внешнего облика городской среды','Обязательные для всех правила. Главный раздел дизайн-кода','Раздел содержит описание зонирования и 5 книг с правилами разработки проектов для каждой зоны. Раздел дает решения по внешнему облику зданий, информационных и рекламных конструкций, освещению и благоустройству.',Object.entries(Z).map(([n,z])=>'Зона '+n.slice(2)+'. '+z.t)],
+ ['3','Приоритетные территории','Справочная информация',R3,NODES.map((n,i)=>'Узел '+(i+1)+'. '+n)],
+ ['4','Рекомендации для исторических районов','Рекомендации',R4,DISTR.map((n,i)=>'Район '+(i+1)+'. '+n)]];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const bookImg=n=>`img/book${n.slice(2)}.png`;
+const tip=$('tip');
+const showTip=(e,h)=>{tip.innerHTML=h;tip.style.display='block';tip.style.left=Math.min(e.clientX+14,innerWidth-270)+'px';tip.style.top=(e.clientY+14)+'px'};
+const hideTip=()=>tip.style.display='none';
+let BAL={},ZG=null,map=null,DATA={};
+
+/* статичные блоки */
+$('tasks').innerHTML=TASKS.map(([h,p],i)=>`<li><b>0${i+1}</b><div><h3>${h}</h3><p style="margin:0">${p}</p></div></li>`).join('');
+$('probs').innerHTML=PROBS.map(([h,p],i)=>`<div class="prob"><img src="img/p${i+1}.jpg" alt="" loading="lazy"><div><h3>${h}</h3><p>${p}</p></div></div>`).join('');
+$('struct').innerHTML=SECS.map(([n,t,k,d,ch])=>`<div class="sec"><div class="vol"><b>${n}</b>${t}</div><div><em>${k}</em><p>${d}</p>${ch.length?`<div class="chips">${ch.map(c=>`<span>${c}</span>`).join('')}</div>`:''}</div></div>`).join('')+
+ `<div class="sec"><div class="vol" style="background:linear-gradient(#cfd3de,#8790a8)"><b>П</b>Приложения</div><div><em>Справочная расширенная информация</em><div class="chips"><span>Приложение 1. Как разрабатывался дизайн-код</span><span>Приложение 2. Каталоги</span></div></div></div>`;
+$('books').innerHTML=Object.entries(Z).map(([n,z])=>`<button class="book" data-z="${n}"><img src="${bookImg(n)}" alt=""><span class="n" style="color:${z.c}">Книга ${n}</span><h3 style="color:${z.c}">${z.t}</h3><p>${z.s}</p><span class="ha"><b style="color:${z.c}">${z.pct}%</b><span>${z.dl}</span></span></button>`).join('');
+document.querySelectorAll('.book').forEach(b=>b.onclick=()=>{location.hash='zona-2-'+b.dataset.z.slice(2)});
+
+/* баланс */
+let curZ='2.1';
+function pct(z){const b=BAL[z],t=Object.values(b).reduce((a,v)=>a+v,0);return K.map(([k])=>[k,b[k]/t*100,b[k]])}
+function order(z){const p=pct(z),d=Z[z].dom;return [p.find(x=>x[0]===d),...p.filter(x=>x[0]!==d).sort((a,b)=>b[1]-a[1])]}
+function rows(){
+  $('rows').innerHTML=Object.keys(Z).map(z=>`<div class="r${z===curZ?'':' dim'}" data-z="${z}"><b>Книга ${z}</b><div class="bar">${order(z).map(([k,p,ha])=>`<i style="width:${p}%;background:${KC[k]}" data-t="${esc(KN[k])}: ${Math.round(p)}% · ${Math.round(ha)} га"></i>`).join('')}</div></div>`).join('');
+  $('rows').querySelectorAll('.r').forEach(r=>r.onclick=()=>{curZ=r.dataset.z;drawAll()});
+  $('rows').querySelectorAll('i').forEach(i=>{i.onmousemove=e=>showTip(e,esc(i.dataset.t));i.onmouseleave=hideTip});
+}
+$('leg').innerHTML=K.map(([k,n,c])=>`<span><i class="dot" style="background:${c}"></i>${n}</span>`).join('');
+function tabs(){$('tabs').innerHTML=Object.keys(Z).map(z=>`<button aria-pressed="${z===curZ}" data-z="${z}"><i class="dot" style="background:${Z[z].c}"></i>${z}</button>`).join('');$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{curZ=b.dataset.z;drawAll()})}
+const ring=$('ring');
+function drawRing(){
+  if(!BAL[curZ])return;
+  const W=ring.clientWidth,H=ring.clientHeight,cx=W/2,cy=H/2,R=Math.min(W,H)/2-6,r=R*.62;
+  let a0=-Math.PI/2,s='';
+  const P=(rr,a)=>`${(cx+rr*Math.cos(a)).toFixed(1)} ${(cy+rr*Math.sin(a)).toFixed(1)}`;
+  for(const [k,p,ha] of order(curZ)){
+    if(p<=0)continue;const a1=a0+p/100*2*Math.PI-0.004,lg=a1-a0>Math.PI?1:0;
+    s+=`<path d="M${P(R,a0)}A${R} ${R} 0 ${lg} 1 ${P(R,a1)}L${P(r,a1)}A${r} ${r} 0 ${lg} 0 ${P(r,a0)}Z" fill="${KC[k]}" data-t="${esc(KN[k])}: ${Math.round(p)}% · ${Math.round(ha)} га"/>`;
+    a0=a1+0.004;
+  }
+  const z=Z[curZ];
+  s+=`<text x="${cx}" y="${cy+R*.12}" text-anchor="middle" font-size="${Math.round(R*.42)}" font-weight="800" fill="${z.dom==='soc'?'#C9668A':z.c}">${z.pct}%</text><text x="${cx}" y="${cy+R*.34}" text-anchor="middle" font-size="13" fill="#5d6377">${esc(z.dl)}</text>`;
+  ring.innerHTML=s;
+  ring.querySelectorAll('path').forEach(p=>{p.onmousemove=e=>showTip(e,esc(p.dataset.t));p.onmouseleave=hideTip});
+  $('ringtxt').innerHTML=`<p style="margin-top:12px"><b style="color:${z.c}">Книга ${curZ}. ${z.t}</b><br>${z.s}</p>`;
+}
+const ro=new ResizeObserver(drawRing);ro.observe(ring);
+function drawAll(){rows();tabs();drawRing()}
+
+/* геометрия */
+function pip(pt,ring){let x=pt[0],y=pt[1],c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
+function inGeom(pt,g){const polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];return polys.some(p=>pip(pt,p[0])&&!p.slice(1).some(h=>pip(pt,h)))}
+function find(fc,pt){return fc?fc.features.find(f=>inGeom(pt,f.geometry)):null}
+
+/* панель */
+const panel=$('panel');
+const regList=`<p style="font-size:15px;margin-top:10px"><b>Что регламентирует каждая книга</b></p><ul class="reg">${REG.map(r=>`<li>${r}</li>`).join('')}</ul>`;
+function home(){
+  panel.innerHTML=`<h3 style="font-size:22px;margin-bottom:6px">Как пользоваться разделом</h3><p style="font-size:15px;color:var(--mut)">На схеме зонирования найдите зону, к которой относится территория проектирования и откройте одноименную книгу.</p>`+
+  Object.entries(Z).map(([n,z])=>`<button class="zbtn" data-z="${n}"><img src="${bookImg(n)}" alt=""><span><b style="color:${z.c}">Книга ${n}</b>${z.t}</span></button>`).join('')+
+  `<div class="legend"><span><i style="border-color:#171C59"></i>Граница действия дизайн-кода</span><span><i style="border-color:#333;border-top-style:dashed"></i>Граница города Сургут</span><span><i style="border-color:#555;border-top-style:dotted"></i>Исторические районы</span><span><i style="border-color:#21335D;border-top-width:3px"></i>Городские узлы</span></div>`;
+  panel.querySelectorAll('.zbtn').forEach(b=>b.onclick=()=>{location.hash='zona-2-'+b.dataset.z.slice(2)});
+}
+function mini(bal){if(!bal)return'';const e=K.filter(([k])=>bal[k]>0);return `<div class="mini">${e.map(([k,,c])=>`<i style="width:${bal[k]}%;background:${c}"></i>`).join('')}</div><div class="note" style="margin-top:0">${e.sort((a,b)=>bal[b[0]]-bal[a[0]]).slice(0,3).map(([k])=>`${esc(KN[k])} ${bal[k]}%`).join(' · ')}</div>`}
+function backBtn(){$('bk').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);reset();home();if(marker){marker.remove();marker=null}if(hl){hl.remove();hl=null}}}
+const head=(n,z)=>`<div class="top"><img src="${bookImg(n)}" alt=""><div><small style="color:${z.c}">Книга ${n}</small><h3 style="color:${z.c}">${z.t}</h3></div></div>`;
+function showPlace(pt,p,label){
+  p=p||{};
+  const zf=find(ZG,pt),zn=p.z||(zf&&zf.properties.z);
+  if(!zn){
+    panel.innerHTML=`<button class="back" id="bk">← Все зоны</button><div class="res"><div class="body"><h3 style="font-size:20px;margin-bottom:8px">Зона действия дизайн-кода</h3><p>Дизайн-код охватывает всю территорию городской застройки Сургута, включая производственные зоны.</p><p>Документ не регламентирует территории садоводческих некоммерческих товариществ (СНТ).</p><p>По мере расширения городской застройки границы действия дизайн-кода могут быть увеличены.</p></div></div>`;
+    backBtn();return;
+  }
+  const z=Z[zn];
+  const df=find(DATA.districts,pt),cf=find(DATA.cores,pt),nf=find(DATA.nodes,pt),mk=find(DATA.mkr,pt);
+  const st=p.a?p.a.replace(/,\s*[^,]*$/,''):'';
+  const main=MAIN.includes(st),ent=ENTR.includes(st);
+  const facts=[];
+  if(p.y)facts.push(`${Math.round(p.y)} г. постройки`);
+  if(p.f)facts.push(`${Math.round(p.f)} эт.`);
+  if(p.s&&p.s!=='Серия не указана')facts.push(`серия ${esc(p.s)}`);
+  if(mk)facts.push(`мкр ${esc(mk.properties.n)}`);
+  let also='';
+  if(nf||main||ent){
+    const what=nf?`<b>Узел ${nf.properties.i}. ${esc(nf.properties.n)}</b><br>Городские узлы. Семь городских мест притяжения`:main?`<b>Главные улицы</b><br>Здесь проходит повседневная жизнь города, поэтому здесь самые внимательные решения по фасадам, витринам и благоустройству.`:`<b>Въезды в город</b><br>Первое, что видит гость, поэтому они должны быть представительными.`;
+    also+=`<div class="also"><h4><span class="tag">Раздел 3</span>Приоритетные территории</h4><p>${what}</p><p style="color:var(--mut)">${R3}</p></div>`;
+  }
+  if(df)also+=`<div class="also"><h4><span class="tag">Раздел 4</span>Район ${df.properties.i}. ${esc(df.properties.n)}</h4>${cf?`<p><b>Ядро района.</b> В каждом районе выделено ядро — территория, где проекты должны транслировать уникальный образ места.</p>`:''}<p style="color:var(--mut)">${R4}</p></div>`;
+  panel.innerHTML=`<button class="back" id="bk">← Все зоны</button>
+  <div class="res">${head(zn,z)}
+  <div class="body">${label?`<div class="addr">${esc(label)}</div>`:''}${facts.length?`<div class="facts">${facts.map(f=>`<span>${f}</span>`).join('')}</div>`:''}
+  <p style="font-size:15px">${z.s}</p>${regList}${also}
+  ${mk&&mk.properties.bal?`<div class="also"><h4>Баланс застройки микрорайона ${esc(mk.properties.n)}</h4>${mini(JSON.parse(mk.properties.bal))}</div>`:''}
+  </div></div>`;
+  backBtn();
+}
+home();
+
+/* карта */
+const get=n=>fetch(n).then(r=>{if(!r.ok)throw new Error(n);return r.json()});
+let marker=null,zoneLayer=null,hl=null;
+const files=['frame','zones','border','water','rivers','forest','streets','city','mkr','districts','cores','nodes','balance','labels','wlabels'];
+let loaded=0;const prog=()=>{loaded++;$('hint').textContent=loaded<files.length+1?`Загрузка… ${loaded}/${files.length+1}`:'Нажмите на здание или участок'};
+map=L.map('map',{zoomControl:false,attributionControl:false,preferCanvas:true,maxZoom:18,zoomSnap:.25,wheelPxPerZoomLevel:90,maxBoundsViscosity:1});
+L.control.zoom({position:'bottomright'}).addTo(map);
+const rend=L.canvas({padding:.3});
+[['base',300],['zones',340],['roads',360],['lines',380],['bld',390],['labels',420],['top',430]].forEach(([n,z])=>map.createPane(n).style.zIndex=z);
+map.getPane('labels').style.pointerEvents='none';
+let FB=null;
+function fitLimits(){if(!FB)return;const mz=map.getBoundsZoom(FB,true);map.setMinZoom(Math.max(10,Math.ceil(mz*4)/4));if(map.getZoom()<map.getMinZoom())map.setZoom(map.getMinZoom())}
+
+Promise.all(files.map(n=>get(n+'.json').then(j=>{DATA[n]=j;prog();return j}))).then(()=>{
+  BAL=DATA.balance;drawAll();ZG=DATA.zones;
+  const f=DATA.frame;FB=L.latLngBounds([f[1],f[0]],[f[3],f[2]]);
+  map.setMaxBounds(FB);
+  L.geoJSON(DATA.forest,{pane:'base',renderer:rend,interactive:false,style:{stroke:false,fillColor:'#DCE6D3',fillOpacity:1}}).addTo(map);
+  L.geoJSON(DATA.water,{pane:'base',renderer:rend,interactive:false,style:{stroke:false,fillColor:'#C4DDEE',fillOpacity:1}}).addTo(map);
+  L.geoJSON(DATA.rivers,{pane:'base',renderer:rend,interactive:false,style:{color:'#C4DDEE',weight:1.6}}).addTo(map);
+  zoneLayer=L.geoJSON(ZG,{pane:'zones',renderer:rend,interactive:false,style:f=>({color:Z[f.properties.z].c,weight:1.2,fillColor:Z[f.properties.z].f,fillOpacity:.88})}).addTo(map);
+  const sw={1:3.2,2:1.8,3:.8};
+  L.geoJSON(DATA.streets,{pane:'roads',renderer:rend,interactive:false,style:f=>({color:'#fff',weight:sw[f.properties.c],opacity:.95})}).addTo(map);
+  L.geoJSON(DATA.districts,{pane:'lines',renderer:rend,interactive:false,style:{color:'#555',weight:1,dashArray:'2 3',fill:false}}).addTo(map);
+  L.geoJSON(DATA.nodes,{pane:'lines',renderer:rend,interactive:false,style:{color:'#21335D',weight:2.2,fillColor:'#21335D',fillOpacity:.08}}).addTo(map);
+  L.geoJSON(DATA.border,{pane:'lines',renderer:rend,interactive:false,style:{color:'#171C59',weight:2,fill:false}}).addTo(map);
+  L.geoJSON(DATA.city,{pane:'lines',renderer:rend,interactive:false,style:{color:'#333',weight:1.2,dashArray:'6 4'}}).addTo(map);
+  fitLimits();
+  map.fitBounds(L.geoJSON(DATA.border).getBounds(),{padding:[10,10]});
+  map.on('click',e=>pick(e.latlng));
+  map.on('moveend',labels);addEventListener('resize',fitLimits);
+  labels();route();
+  return get('buildings.json');
+}).then(b=>{prog();buildBld(b)}).catch(err=>{$('hint').textContent='Не удалось загрузить данные карты. Обновите страницу.';console.error(err)});
+
+/* подписи улиц, воды и узлов, без наложений */
+const labelLayer=L.layerGroup().addTo(map);
+function labels(){
+  labelLayer.clearLayers();if(!DATA.labels)return;
+  const z=map.getZoom(),b=map.getBounds().pad(.05),placed=[];
+  const fits=(x,y,w,h)=>{for(const p of placed)if(Math.abs(p[0]-x)*2<p[2]+w&&Math.abs(p[1]-y)*2<p[3]+h)return false;placed.push([x,y,w,h]);return true};
+  const add=(ll,txt,cls,ang,w,h)=>{const pt=map.latLngToContainerPoint(ll);const r=Math.abs(ang)*Math.PI/180,bw=w*Math.cos(r)+h*Math.sin(r),bh=w*Math.sin(r)+h*Math.cos(r);
+    if(!fits(pt.x,pt.y,bw+6,bh+6))return;
+    labelLayer.addLayer(L.marker(ll,{pane:'labels',interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="lbl ${cls}" style="position:absolute;transform:translate(-50%,-50%) rotate(${ang}deg)">${esc(txt)}</div>`})}))};
+  if(DATA.nodes&&z>=12.5)for(const f of DATA.nodes.features){const c=L.geoJSON(f).getBounds().getCenter();if(b.contains(c))add(c,'Узел '+f.properties.i,'n',0,50,12)}
+  for(const [n,y,x] of DATA.wlabels){const ll=L.latLng(y,x);if((z>=12||n==='Обь')&&b.contains(ll))add(ll,n,'w',0,n.length*6.6,13)}
+  const lv=z>=15.5?3:z>=14?2:z>=12.5?1:0;
+  for(const c of [1,2,3]){if(c>lv)break;for(const [n,cc,y,x,a] of DATA.labels){if(cc!==c)continue;const ll=L.latLng(y,x);if(b.contains(ll))add(ll,n,c===1?'c1':'',a,n.length*(c===1?6.8:6.2),12)}}
+}
+
+/* здания */
+const CELLS={},CS=0.01;let ADDR=[];const SEEN=new Set();
+function buildBld(raw){
+  for(const [d,p] of raw){const ll=[];let y=d[0],x=d[1];ll.push([y/1e5,x/1e5]);for(let i=2;i<d.length;i+=2){y+=d[i];x+=d[i+1];ll.push([y/1e5,x/1e5])}
+    let cy=0,cx=0;ll.forEach(q=>{cy+=q[0];cx+=q[1]});cy/=ll.length;cx/=ll.length;
+    const o={ll,p,c:[cy,cx]};const key=Math.floor(cy/CS)+':'+Math.floor(cx/CS);(CELLS[key]=CELLS[key]||[]).push(o);
+    if(p.a&&!SEEN.has(p.a)){SEEN.add(p.a);ADDR.push({o,lab:p.a,n:norm(p.a)})}}
+  for(const m of DATA.mkr.features){const g=L.geoJSON(m).getBounds().getCenter();ADDR.push({mk:m,lab:'микрорайон '+m.properties.n,n:norm('мкр '+m.properties.n),c:[g.lat,g.lng]})}
+  map.on('moveend',showCells);showCells();
+}
+const shown={};
+function showCells(){
+  const on=map.getZoom()>=14.5,b=map.getBounds().pad(.2),need={};
+  if(on){for(let y=Math.floor(b.getSouth()/CS);y<=Math.floor(b.getNorth()/CS);y++)for(let x=Math.floor(b.getWest()/CS);x<=Math.floor(b.getEast()/CS);x++)need[y+':'+x]=1}
+  for(const k in shown)if(!need[k]){shown[k].remove();delete shown[k]}
+  for(const k in need)if(!shown[k]&&CELLS[k]){const g=L.layerGroup(CELLS[k].map(o=>{const z=Z[o.p.z];const pl=L.polygon(o.ll,{pane:'bld',renderer:rend,color:z.c,weight:.6,fillColor:z.c,fillOpacity:.55});pl.on('click',e=>{L.DomEvent.stop(e);pickB(o)});return pl}));g.addTo(map);shown[k]=g}
+}
+function hilite(ll){if(hl)hl.remove();hl=L.polygon(ll,{pane:'top',renderer:rend,color:'#14182b',weight:3,fill:false,interactive:false}).addTo(map)}
+function pickB(o){hilite(o.ll);if(marker)marker.remove();marker=null;showPlace([o.c[1],o.c[0]],o.p,o.p.a||o.p.nm||'')}
+function pick(ll){if(hl)hl.remove();hl=null;if(marker)marker.remove();marker=L.circleMarker(ll,{pane:'top',radius:8,color:'#14182b',weight:3,fillColor:'#fff',fillOpacity:1}).addTo(map);showPlace([ll.lng,ll.lat],null,'')}
+
+/* поиск */
+const STOP=new Set('улица ул проспект пр-кт пр просп шоссе ш тракт бульвар б-р переулок пер проезд площадь пл дом д мкр микрорайон г сургут'.split(' '));
+function norm(s){return s.toLowerCase().replace(/ё/g,'е').split(/[\s.,]+/).filter(w=>w&&!STOP.has(w)).join(' ')}
+const q=$('q'),sg=$('sugg');let hits=[],sel=-1;
+q.addEventListener('input',()=>{
+  const t=norm(q.value);sel=-1;
+  if(t.length<2||!ADDR.length){sg.innerHTML='';hits=[];return}
+  const parts=t.split(' ');
+  hits=ADDR.filter(a=>parts.every(p=>a.n.split(' ').some(w=>w.startsWith(p))||(/\d/.test(p)&&a.n.includes(p)))).sort((a,b)=>(a.mk?0:1)-(b.mk?0:1)||a.lab.length-b.lab.length).slice(0,8);
+  sg.innerHTML=hits.length?hits.map((h,i)=>{const z=h.mk?null:Z[h.o.p.z];return `<li role="option" data-i="${i}" aria-selected="false"><i class="dot" style="background:${z?z.c:'#21335D'}"></i>${esc(h.lab)}<small>${z?'книга '+h.o.p.z:'микрорайон'}</small></li>`}).join(''):'<li style="cursor:default;color:var(--mut)">Адрес не найден. Нажмите на здание на карте.</li>';
+  sg.querySelectorAll('li[data-i]').forEach(li=>li.onclick=()=>go(hits[+li.dataset.i]));
+});
+q.addEventListener('keydown',e=>{
+  const li=sg.querySelectorAll('li[data-i]');if(!li.length)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+li.length)%li.length;li.forEach((x,i)=>x.setAttribute('aria-selected',i===sel))}
+  if(e.key==='Enter'){e.preventDefault();go(hits[Math.max(sel,0)])}
+  if(e.key==='Escape')sg.innerHTML='';
+});
+function go(h){
+  if(!h)return;sg.innerHTML='';q.value=h.lab;q.blur();
+  if(h.mk){map.fitBounds(L.geoJSON(h.mk).getBounds(),{padding:[30,30]});if(hl)hl.remove();hl=L.geoJSON(h.mk,{pane:'top',renderer:rend,style:{color:'#14182b',weight:3,fill:false},interactive:false}).addTo(map);if(marker){marker.remove();marker=null}showPlace([h.c[1],h.c[0]],null,'Микрорайон '+h.mk.properties.n)}
+  else{map.setView(h.o.c,17);pickB(h.o)}
+  if(innerWidth<900)panel.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* #zona-2-1 … #zona-2-5 — ссылки (QR) на книгу */
+function reset(){if(zoneLayer)zoneLayer.eachLayer(l=>l.setStyle({fillOpacity:.88,weight:1.2}))}
+function route(){
+  const m=location.hash.match(/^#zona-2-([1-5])$/);if(!m||!zoneLayer)return;
+  const n='2.'+m[1];curZ=n;drawAll();
+  $('karta').scrollIntoView({block:'start'});
+  zoneLayer.eachLayer(l=>{const on=l.feature.properties.z===n;l.setStyle({fillOpacity:on?.95:.25,weight:on?2.5:.8});if(on)map.fitBounds(l.getBounds(),{padding:[20,20]})});
+  const z=Z[n];
+  panel.innerHTML=`<button class="back" id="bk">← Все зоны</button><div class="res">${head(n,z)}<div class="body"><p>${z.s}</p><p style="font-size:34px;font-weight:800;margin:10px 0 0;line-height:1;color:${z.c}">${z.pct}%</p><p class="note" style="margin-top:2px">${z.dl}</p>${regList}</div></div>`;
+  backBtn();
+}
+addEventListener('hashchange',()=>{if(/^#zona-/.test(location.hash))route()});
+}
+</script>
+</body>
+</html>
