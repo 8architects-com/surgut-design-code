@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Дизайн-код Сургута</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.svg?v=fox" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=fox" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=fox">
 <meta name="description" content="Дизайн-код Сургута: схема зонирования, книги правил по зонам, баланс застройки. Предварительная версия для ознакомления.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -226,10 +226,10 @@ nav.top .sub a.on{background:var(--card);color:var(--navy);font-weight:700}
 .totop.show{opacity:1;pointer-events:auto;transform:none}
 .totop:hover{background:#2c4176}
 .leaflet-control-attribution{font-size:10px!important;background:rgba(255,255,255,.7)!important}
-.fox{z-index:2;position:absolute;bottom:-9px;left:0;width:74px;height:42px;color:#fff;animation:foxwalk 26s linear infinite;pointer-events:none}
-.fox svg{width:100%;height:100%;display:block;animation:foxstep .5s ease-in-out infinite alternate}
-@keyframes foxwalk{0%{left:calc(100% - 110px);transform:scaleX(1)}47%{left:30px;transform:scaleX(1)}50%{left:30px;transform:scaleX(-1)}97%{left:calc(100% - 110px);transform:scaleX(-1)}100%{left:calc(100% - 110px);transform:scaleX(1)}}
-@keyframes foxstep{from{transform:translateY(0)}to{transform:translateY(-2px)}}
+.fox{z-index:2;position:absolute;bottom:-9px;left:0;width:74px;height:42px;color:#fff;animation:foxwalk 30s linear infinite;pointer-events:none}
+.fox svg{width:100%;height:100%;display:block;transform:scaleX(-1);animation:foxstep .5s ease-in-out infinite alternate}
+@keyframes foxwalk{0%{left:-90px;opacity:0}4%{opacity:1}94%{opacity:1}100%{left:calc(100% + 10px);opacity:0}}
+@keyframes foxstep{from{transform:scaleX(-1) translateY(0)}to{transform:scaleX(-1) translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.fox,.fox svg{animation:none}.fox{left:auto;right:40px}}
 .cover .r{display:none!important}
 .menubtn{align-self:flex-start;display:inline-flex;align-items:center;gap:14px;font:inherit;font-size:20px;font-weight:700;background:#fff;color:var(--navy);border:0;border-radius:12px;padding:16px 26px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .15s}
@@ -237,12 +237,12 @@ nav.top .sub a.on{background:var(--card);color:var(--navy);font-weight:700}
 .bars{display:grid;gap:4px}.bars i{display:block;width:22px;height:2.5px;background:currentColor;border-radius:2px}
 .menu{position:fixed;inset:0;z-index:2000;background:rgba(20,28,55,.97);color:#fff;display:flex;align-items:center;justify-content:center;padding:40px 20px;overflow:auto}
 .menu[hidden]{display:none}
-.mlist{display:grid;gap:6px;max-width:720px;width:100%}
-.mlist>a{display:flex;gap:18px;align-items:baseline;color:#fff;text-decoration:none;font-size:clamp(22px,3vw,34px);font-weight:700;padding:10px 14px;border-radius:12px}
+.mlist{display:grid;gap:2px;max-width:520px;width:100%}
+.mlist>a{display:flex;gap:14px;align-items:baseline;color:#fff;text-decoration:none;font-size:20px;font-weight:700;padding:10px 14px;border-radius:12px}
 .mlist>a i{font-style:normal;font-weight:300;opacity:.7;min-width:.8em}
 .mlist a:hover,.mlist a:focus-visible{background:rgba(255,255,255,.1);outline:none}
-.msub{display:grid;gap:2px;margin:-2px 0 8px 48px}
-.msub a{color:#cfd6ea;text-decoration:none;font-size:18px;padding:6px 14px;border-radius:10px}
+.msub{display:grid;gap:0;margin:-4px 0 6px 38px}
+.msub a{color:#cfd6ea;text-decoration:none;font-size:15px;padding:5px 14px;border-radius:10px}
 .mclose{position:fixed;top:18px;right:22px;font:inherit;font-size:40px;line-height:1;background:none;border:0;color:#fff;cursor:pointer;width:56px;height:56px;border-radius:50%}
 .mclose:hover{background:rgba(255,255,255,.1)}
 </style>
