@@ -234,7 +234,7 @@ nav.top .sub a.on{background:var(--card);color:var(--navy);font-weight:700}
 .cover .r{display:none!important}
 .menubtn{align-self:flex-start;display:inline-flex;align-items:center;gap:14px;font:inherit;font-size:20px;font-weight:700;background:#fff;color:var(--navy);border:0;border-radius:12px;padding:16px 26px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25);transition:transform .15s}
 .menubtn:hover{transform:translateY(-2px)}
-.bars{display:grid;gap:4px}.bars i{display:block;width:22px;height:2.5px;background:currentColor;border-radius:2px}
+.bars{display:block;flex:none}
 .menu{position:fixed;inset:0;z-index:2000;background:rgba(20,28,55,.97);color:#fff;display:flex;align-items:center;justify-content:center;padding:40px 20px;overflow:auto}
 .menu[hidden]{display:none}
 .mlist{display:grid;gap:2px;max-width:520px;width:100%}
@@ -253,7 +253,7 @@ nav.top .sub a.on{background:var(--card);color:var(--navy);font-weight:700}
   <div class="l">
     <h1>Дизайн<br>код<br>Сургута</h1>
     <p class="sub">Дизайн-код Сургута — это документ, который позволяет сформировать собственное архитектурное лицо Сургута</p>
-    <button class="menubtn" id="menubtn" aria-haspopup="dialog"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Меню</button>
+    <button class="menubtn" id="menubtn" aria-haspopup="dialog"><svg class="bars" aria-hidden="true" width="22" height="16" viewBox="0 0 22 16" shape-rendering="crispEdges"><rect y="0" width="22" height="2" fill="currentColor"/><rect y="7" width="22" height="2" fill="currentColor"/><rect y="14" width="22" height="2" fill="currentColor"/></svg>Меню</button>
     <div class="meta"><span>г. Сургут, ХМАО</span><span>2026</span><span>Проектная группа 8</span></div>
   </div>
   <div class="r"></div>
