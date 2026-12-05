@@ -242,11 +242,11 @@ nav.top .sub a.on{background:var(--card);color:var(--navy);font-weight:700}
       <p>На схеме зонирования найдите зону, к которой относится территория проектирования и откройте одноименную книгу.</p>
       <form class="hs" id="hs" role="search"><input id="hq" type="search" placeholder="Адрес или микрорайон" aria-label="Адрес или микрорайон"><button>Найти на схеме →</button></form>
       <div class="tiles">
-        <a href="#vvedenie"><b>Введение</b><span>Цели, правовой статус, порядок работы с документом</span></a>
-        <a href="#razdel-1"><b><i>1</i>Новый образ Сургута</b><span>Справочная информация. Для тех, кто хочет понимать логику правил</span></a>
-        <a href="#razdel-2" class="main"><b><i>2</i>Правила для внешнего облика городской среды</b><span>Обязательные для всех правила. Главный раздел дизайн-кода</span></a>
-        <a href="#razdel-3"><b><i>3</i>Приоритетные территории</b><span>Справочная информация</span></a>
-        <a href="#razdel-4"><b><i>4</i>Рекомендации для исторических районов</b><span>Рекомендации</span></a>
+        <a href="#vvedenie"><b>Введение</b></a>
+        <a href="#razdel-1"><b><i>1</i>Новый образ Сургута</b></a>
+        <a href="#razdel-2" class="main"><b><i>2</i>Правила для внешнего облика городской среды</b></a>
+        <a href="#razdel-3"><b><i>3</i>Приоритетные территории</b></a>
+        <a href="#razdel-4"><b><i>4</i>Рекомендации для исторических районов</b></a>
       </div>
     </div>
   </div>
@@ -345,11 +345,11 @@ nav.top .sub a.on{background:var(--card);color:var(--navy);font-weight:700}
   </div>
 </section>
 
-<section class="divider" id="razdel-2"><div class="wrap"><div class="num">2</div><div><h2>Правила для внешнего облика городской среды</h2><p>Обязательные для всех правила. Главный раздел дизайн-кода</p></div></div></section>
+<section class="divider" id="razdel-2"><div class="wrap"><div class="num">2</div><div><h2>Правила для внешнего облика городской среды</h2></div></div></section>
 
 <section id="karta">
   <div class="maphead"><div class="wrap">
-    <div><div class="kicker">Как пользоваться разделом</div><h2>Схема зонирования</h2></div>
+    <div><h2>Схема зонирования</h2></div>
     <p style="margin:0">На схеме зонирования найдите зону, к которой относится территория проектирования и откройте <b>одноименную книгу</b> — в ней будут собраны все обязательные требования. Книги других зон читать не нужно.</p>
   </div></div>
   <div class="app">
@@ -359,7 +359,6 @@ nav.top .sub a.on{background:var(--card);color:var(--navy);font-weight:700}
         <input id="q" type="search" autocomplete="off" placeholder="Адрес или микрорайон" aria-label="Поиск адреса" aria-controls="sugg">
         <ul class="sugg" id="sugg" role="listbox"></ul>
       </div>
-      <div class="stamp">Предварительная версия для ознакомления. Границы зон могут уточняться.</div>
       <div class="hint" id="hint">Загрузка…</div>
     </div>
     <aside id="panel" aria-live="polite"></aside>
@@ -394,34 +393,32 @@ nav.top .sub a.on{background:var(--card);color:var(--navy);font-weight:700}
   </div>
 </section>
 
-<section class="divider" id="razdel-3"><div class="wrap"><div class="num">3</div><div><h2>Приоритетные территории</h2><p class="k">Справочная информация</p><p id="r3t"></p></div></div></section>
+<section class="divider" id="razdel-3"><div class="wrap"><div class="num">3</div><div><h2>Приоритетные территории</h2><p id="r3t"></p></div></div></section>
 
 <section id="uzly">
   <div class="maphead"><div class="wrap">
-    <div><div class="kicker">Раздел 3. Приоритетные территории</div><h2>Схема приоритетных территорий</h2></div>
+    <div><h2>Схема приоритетных территорий</h2></div>
     <p style="margin:0" id="p3t"></p>
   </div></div>
   <div class="app">
     <div class="mapwrap">
       <div id="map3" class="mmap" role="application" aria-label="Схема приоритетных территорий"></div>
-      <div class="stamp">Предварительная версия для ознакомления.</div>
       <div class="hint">Нажмите на узел или улицу</div>
     </div>
     <aside id="p3" aria-live="polite"></aside>
   </div>
 </section>
 
-<section class="divider" id="razdel-4"><div class="wrap"><div class="num">4</div><div><h2>Рекомендации для исторических районов</h2><p class="k">Рекомендации</p><p id="r4t"></p></div></div></section>
+<section class="divider" id="razdel-4"><div class="wrap"><div class="num">4</div><div><h2>Рекомендации для исторических районов</h2><p id="r4t"></p></div></div></section>
 
 <section id="rayony">
   <div class="maphead"><div class="wrap">
-    <div><div class="kicker">Раздел 4. Рекомендации для исторических районов</div><h2>Схема исторических районов</h2></div>
+    <div><h2>Схема исторических районов</h2></div>
     <p style="margin:0" id="p4t"></p>
   </div></div>
   <div class="app">
     <div class="mapwrap">
       <div id="map4" class="mmap" role="application" aria-label="Схема исторических районов"></div>
-      <div class="stamp">Предварительная версия для ознакомления.</div>
       <div class="hint">Нажмите на район</div>
     </div>
     <aside id="p4" aria-live="polite"></aside>
@@ -484,8 +481,8 @@ $('hs').onsubmit=e=>{e.preventDefault();location.hash='karta';const v=$('hq').va
 const setPH=()=>document.documentElement.style.setProperty('--ph',$('prelim').offsetHeight+'px');setPH();addEventListener('resize',setPH);
 $('tasks').innerHTML=TASKS.map(([h,p],i)=>`<li><b>0${i+1}</b><div><h3>${h}</h3><p style="margin:0">${p}</p></div></li>`).join('');
 $('probs').innerHTML=PROBS.map(([h,p],i)=>`<div class="prob"><b class="pn">${String(i+1).padStart(2,"0")}</b><div><h3>${h}</h3><p>${p}</p></div></div>`).join('');
-$('struct').innerHTML=SECS.map(([n,t,k,d,ch])=>`<div class="sec"><div class="vol"><b>${n}</b>${t}</div><div><em>${k}</em><p>${d}</p>${ch.length?`<div class="chips">${ch.map(c=>`<span>${c}</span>`).join('')}</div>`:''}</div></div>`).join('')+
- `<div class="sec"><div class="vol" style="background:linear-gradient(#cfd3de,#8790a8)"><b>П</b>Приложения</div><div><em>Справочная расширенная информация</em><div class="chips"><span>Приложение 1. Как разрабатывался дизайн-код</span><span>Приложение 2. Каталоги</span></div></div></div>`;
+$('struct').innerHTML=SECS.map(([n,t,k,d,ch])=>`<div class="sec"><div class="vol"><b>${n}</b>${t}</div><div>${k.includes('.')?`<em>${k}</em>`:''}<p>${d}</p>${ch.length?`<div class="chips">${ch.map(c=>`<span>${c}</span>`).join('')}</div>`:''}</div></div>`).join('')+
+ `<div class="sec"><div class="vol" style="background:linear-gradient(#cfd3de,#8790a8)"><b>П</b>Приложения</div><div><div class="chips"><span>Приложение 1. Как разрабатывался дизайн-код</span><span>Приложение 2. Каталоги</span></div></div></div>`;
 $('r3t').textContent=R3;$('r4t').textContent=R4;
 $('books').innerHTML=Object.entries(Z).map(([n,z])=>`<button class="book" data-z="${n}"><img src="${bookImg(n)}" alt=""><span class="n" style="color:${z.c}">Книга ${n}</span><h3 style="color:${z.c}">${z.t}</h3><p>${z.s}</p><span class="ha"><b style="color:${z.c}">${z.pct}%</b><span>${z.dl}</span></span></button>`).join('');
 document.querySelectorAll('.book').forEach(b=>b.onclick=()=>{location.hash='zona-2-'+b.dataset.z.slice(2)});
@@ -557,9 +554,9 @@ function showPlace(pt,p,label){
   let also='';
   if(nf||main||ent){
     const what=nf?`<b>Узел ${nf.properties.i}. ${esc(nf.properties.n)}</b><br>Городские узлы. Семь городских мест притяжения`:main?`<b>Главные улицы</b><br>Здесь проходит повседневная жизнь города, поэтому здесь самые внимательные решения по фасадам, витринам и благоустройству.`:`<b>Въезды в город</b><br>Первое, что видит гость, поэтому они должны быть представительными.`;
-    also+=`<div class="also"><h4><span class="tag">Раздел 3</span>Приоритетные территории</h4><p>${what}</p><p style="color:var(--mut)">${R3}</p></div>`;
+    also+=`<div class="also"><h4><span class="tag">Раздел 3</span>Приоритетные территории</h4><p>${what}</p></div>`;
   }
-  if(df)also+=`<div class="also"><h4><span class="tag">Раздел 4</span>Район ${df.properties.i}. ${esc(df.properties.n)}</h4>${cf?`<p><b>Ядро района.</b> В каждом районе выделено ядро — территория, где проекты должны транслировать уникальный образ места.</p>`:''}<p style="color:var(--mut)">${R4}</p></div>`;
+  if(df)also+=`<div class="also"><h4><span class="tag">Раздел 4</span>Район ${df.properties.i}. ${esc(df.properties.n)}</h4>${cf?`<p><b>Ядро района.</b> В каждом районе выделено ядро — территория, где проекты должны транслировать уникальный образ места.</p>`:''}</div>`;
   panel.innerHTML=`<button class="back" id="bk">← Все зоны</button>
   <div class="res">${head(zn,z)}
   <div class="body">${label?`<div class="addr">${esc(label)}</div>`:''}${facts.length?`<div class="facts">${facts.map(f=>`<span>${f}</span>`).join('')}</div>`:''}
@@ -652,7 +649,7 @@ function miniMaps(){
    const pickI=o=>{if(hl)hl.remove();
      hl=L.geoJSON(o.l.toGeoJSON(),{pane:'top',renderer:r,interactive:false,style:{color:'#F46643',weight:o.k==='n'?3.5:7,opacity:.95,fill:false}}).addTo(m);
      m.flyToBounds(o.l.getBounds(),{padding:[60,60],maxZoom:o.k==='n'?15.5:14,duration:.6});
-     P.innerHTML=`<button class="back" id="bk3">← Все приоритетные территории</button><div class="res"><div class="top" style="grid-template-columns:minmax(0,1fr)"><div><small style="color:#21335D">${GRP[o.k]}</small><h3 style="color:#21335D">${esc(o.name)}</h3></div></div><div class="body"><p>${TXT[o.k]}</p><p style="color:var(--mut)">${R3}</p></div></div>`;
+     P.innerHTML=`<button class="back" id="bk3">← Все приоритетные территории</button><div class="res"><div class="top" style="grid-template-columns:minmax(0,1fr)"><div><h3 style="color:#21335D">${esc(o.name)}</h3></div></div><div class="body"><p>${TXT[o.k]}</p></div></div>`;
      $('bk3').onclick=()=>{if(hl){hl.remove();hl=null}list();home()}};
    m.on('click',e=>{const pt=[e.latlng.lng,e.latlng.lat];let best=null,bd=14;
      for(const o of items){if(o.k==='n'){if(inGeom(pt,o.l.feature.geometry)){best=o;break}}else{const d=lineDist(m,o.l,e.latlng);if(d<bd){bd=d;best=o}}}
@@ -678,7 +675,7 @@ function miniMaps(){
      hl=L.geoJSON(o.l.toGeoJSON(),{pane:'top',renderer:r,interactive:false,style:{color:'#14182b',weight:3.5,fill:false}}).addTo(m);
      m.flyToBounds(o.l.getBounds(),{padding:[40,40],duration:.6});
      const core=DATA.cores.features.some(c=>c.properties.n&&c.properties.n.replace('ё','е')===o.n.replace('ё','е'));
-     P.innerHTML=`<button class="back" id="bk4">← Все районы</button><div class="res"><div class="top" style="grid-template-columns:42px minmax(0,1fr)"><span class="ic" style="width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px;background:${col(o.i)}">${o.i}</span><div><small style="color:${col(o.i)}">Раздел 4. Исторический район</small><h3>${esc(o.n)}</h3></div></div><div class="body">${core?`<p><b>Ядро района.</b> В каждом районе выделено ядро — территория, где проекты должны транслировать уникальный образ места.</p>`:''}<p style="color:var(--mut)">${R4}</p></div></div>`;
+     P.innerHTML=`<button class="back" id="bk4">← Все районы</button><div class="res"><div class="top" style="grid-template-columns:42px minmax(0,1fr)"><span class="ic" style="width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px;background:${col(o.i)}">${o.i}</span><div><h3>${esc(o.n)}</h3></div></div><div class="body">${core?`<p><b>Ядро района.</b> В каждом районе выделено ядро — территория, где проекты должны транслировать уникальный образ места.</p>`:''}</div></div>`;
      $('bk4').onclick=()=>{if(hl){hl.remove();hl=null}list();home()}};
    m.on('click',e=>{const pt=[e.latlng.lng,e.latlng.lat];const o=items.find(o=>inGeom(pt,o.l.feature.geometry));if(o)pickI(o)});
    list();
