@@ -130,9 +130,10 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 
 .yr{display:grid;gap:4px;margin:0 0 6px}.yr b{font-size:13px;color:var(--ink)}
 .yrr{position:relative;height:22px}.yrr input{position:absolute;left:0;right:0;width:100%;top:0;margin:0;height:22px;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
-.yrr::before{content:'';position:absolute;left:0;right:0;top:9px;height:4px;border-radius:2px;background:#D9D2E6}
-.yrr input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:18px;height:18px;border-radius:50%;background:#7849A8;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer;position:relative;z-index:2}
-.yrr input::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;border-radius:50%;background:#7849A8;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer}
+.yrr::before{content:'';position:absolute;left:9px;right:9px;top:7px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--yg))}
+.yre{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.yrr input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid #21335D;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer;position:relative;z-index:2}
+.yrr input::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #21335D;box-shadow:0 1px 4px rgba(0,0,0,.3);cursor:pointer}
 .yrr input::-moz-range-track{background:none}
 
 .cmf{position:absolute;z-index:6;width:300px;background:#fff;border-radius:14px;box-shadow:0 14px 40px rgba(20,30,60,.28);padding:14px;font-size:14px}
@@ -197,7 +198,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='0612q';
+const R='';const V='0612r';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советские МКД до 2000 г.',pct:52},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'новые МКД с 2000 г.',pct:30},
@@ -305,6 +306,7 @@ const MODX=['улица Лермонтова, 7/1']; // вручную: точн
 const MOD0=['any',['has','mx'],['has','gb'],['all',['in',['coalesce',['get','s'],''],['literal',['И-164 (Ленпроект)','112 (Ленпроект)','1-467','1-464','125','121','86','111-я серия','85','97']]],['<',['coalesce',['get','y'],0],2010]],['all',['has','y'],['>=',['get','y'],1960],['<=',['get','y'],1996],['>=',['coalesce',['get','f'],0],4],['!=',['coalesce',['get','s'],''],'Деревянные и временные']]];
 let MODS=null;const MOD=()=>MODS?['all',MOD0,['in',['get','mc'],['literal',[...MODS]]]]:MOD0;
 const GB=[{n:1,t:'Кинотеатр «Аврора»',y:'1985',pt:[73.378957,61.257866],ad:'проспект Ленина, 47'},{n:2,t:'ДК «Энергетик» (ныне филармония)',y:'1986',a:'улица Энгельса, 18'},{n:3,t:'Кинотеатр «Рубин»',y:'1970',a:'Набережный проспект, 56'},{n:5,t:'Сургутский горком',y:'1983–1985',a:'улица Энгельса, 8'},{n:6,t:'Центр культуры «Камертон»',y:'1990',nm:'Камертон'},{n:7,t:'ЗапСибЗНИИЭП (ныне корпус СурГУ)',y:'проект 1981–1990',a:'улица Энергетиков, 20'},{n:15,t:'Мозаичные панно на домах по пр. Мира',y:'1980-е',a:'улица Островского, 16'},{n:15,t:'Мозаичные панно на домах по пр. Мира',y:'1980-е',a:'проспект Мира, 31'},{n:15,t:'Мозаичные панно на домах по пр. Мира',y:'1980-е',a:'проспект Мира, 33'},{n:16,t:'Мозаика на здании музыкального колледжа',y:'~1970–1980-е',nm:'Сургутский музыкальный колледж'},{n:17,t:'Мозаика на здании политехнического колледжа',y:'~1970–1980-е',a:'улица 30 лет Победы, 26'}];
+const YG=[[1950,'#440154'],[1965,'#3B528B'],[1980,'#21918C'],[1995,'#5EC962'],[2010,'#FDE725']];
 let YR=[1950,2025],YMIN=1950,YMAX=2025;
 const YB=[[0, "до 1970", "#E6D3F0"], [1970, "1970-е", "#C5A3DD"], [1980, "1980-е", "#9E72C6"], [1990, "1990-е", "#7849A8"], [2000, "2000-е", "#4F2C82"], [2010, "2010-е и позже", "#2A1450"]];
 const FL={s:v=>'серия '+v,y:v=>v+' г. постройки'};
@@ -313,14 +315,14 @@ function buildModF(){const f=$('modf');const L={gb:'Знаковые объек�
  f.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();const v=b.dataset.v,on=b.getAttribute('aria-pressed')==='true';if(on)MODS.delete(v);else MODS.add(v);b.setAttribute('aria-pressed',!on);paint()})}
 function yrCount(){let n=new Set();for(const y in CNT.y)if(+y>=YR[0]&&+y<=YR[1])CNT.y[y].forEach(a=>n.add(a));return n.size}
 function yrText(){const t=$('yrt');if(t)t.textContent=(YR[0]===YR[1]?YR[0]+' г.':YR[0]+'–'+YR[1])+' · '+yrCount()+' дом.'}
-function initYR(){const a=$('yr0'),b=$('yr1');if(!a)return;[a,b].forEach(i=>{i.min=YMIN;i.max=YMAX;i.step=1});a.value=YR[0];b.value=YR[1];
+function initYR(){const a=$('yr0'),b=$('yr1');if(!a)return;$('yleg').style.setProperty('--yg',YG.map(([y,c])=>c+' '+Math.max(0,Math.min(100,(y-YMIN)/(YMAX-YMIN||1)*100)).toFixed(1)+'%').join(','));[a,b].forEach(i=>{i.min=YMIN;i.max=YMAX;i.step=1});a.value=YR[0];b.value=YR[1];$('yrmin').textContent=YMIN;$('yrmax').textContent=YMAX;
  const on=e=>{let x=+a.value,y=+b.value;if(x>y){if(e.target===a)x=y;else y=x;a.value=x;b.value=y}YR=[x,y];yrText();paint()};a.oninput=on;b.oninput=on;yrText()}
 function cnt(k,v){return (CNT[k][v]||new Set()).size}
 function setSer(f){selS=f;const c=$('serchip');if(f){c.innerHTML=`<span>${esc(FL[f.k](f.v))} · ${cnt(f.k,f.v)} дом.</span><button aria-label="Сбросить подсветку">×</button>`;c.hidden=false;c.querySelector('button').onclick=()=>setSer(null)}else c.hidden=true;
   card.querySelectorAll('.ser').forEach(b=>{const on=!!f&&f.k===b.dataset.k&&String(f.v)===b.dataset.v;b.setAttribute('aria-pressed',on);b.textContent=FL[b.dataset.k](b.dataset.v)+(on?` · ${cnt(b.dataset.k,b.dataset.v)} дом.`:'')});paint()}
 function bldColor(){
   if(ML.mod&&!selS)return ['case',MOD(),'#7849A8',GREY];
-  if(ML.year&&!selS)return ['case',['all',['has','y'],['>=',['get','y'],YR[0]],['<',['get','y'],YR[1]+1]],['step',['get','y'],...YB.flatMap((b,i)=>i?[b[0],b[2]]:[b[2]])],GREY];
+  if(ML.year&&!selS)return ['case',['all',['has','y'],['>=',['get','y'],YR[0]],['<',['get','y'],YR[1]+1]],['interpolate',['linear'],['get','y'],...YG.flat()],GREY];
   if(selS)return selS.k==='y'?['case',['==',['to-number',['coalesce',['get','y'],0]],+selS.v],'#21335D',GREY]:['case',['==',['get','s'],selS.v],'#21335D',GREY];
   let c=ON.z?['match',['get','z'],...Object.entries(Z).flatMap(([n,z])=>[n,(!curZ||curZ===n)?z.c:GREY]),GREY]:GREY;
   if(ON.r&&!ON.z)c=['match',['coalesce',['get','d'],''],...P4.flatMap(o=>[o.n,col(o.i)]),GREY];
@@ -474,7 +476,7 @@ function route(){const h=location.hash;let m=h.match(/^#zona-2-([1-5])$/);
 addEventListener('hashchange',()=>{if(mapReady)route();else{const m=location.hash.match(/^#zona-2-([1-5])$/);if(m){curZ='2.'+m[1];renderZ()}}});
 {const b=$('mlb'),pn=$('mlp');b.onclick=()=>{const o=pn.hidden;pn.hidden=!o;b.setAttribute('aria-expanded',o)};
  document.addEventListener('click',e=>{if(!e.target.closest('.mlay')&&!pn.hidden){pn.hidden=true;b.setAttribute('aria-expanded',false)}});
- $('yleg').innerHTML=`<b class="lt">Год постройки</b><div class="yr"><b id="yrt"></b><div class="yrr"><input type="range" id="yr0" aria-label="С года"><input type="range" id="yr1" aria-label="По год"></div></div>`+YB.map(x=>`<span><i style="background:${x[2]}"></i>${x[1]}</span>`).join('');
+ $('yleg').innerHTML=`<b class="lt">Год постройки</b><div class="yr"><b id="yrt"></b><div class="yrr"><input type="range" id="yr0" aria-label="С года"><input type="range" id="yr1" aria-label="По год"></div><div class="yre"><span id="yrmin"></span><span id="yrmax"></span></div></div>`;
  initYR();
  pn.querySelectorAll('input').forEach(i=>i.onchange=()=>{ML[i.dataset.m]=i.checked;if(i.checked&&(i.dataset.m==='mod'||i.dataset.m==='year')){const o=i.dataset.m==='mod'?'year':'mod';ML[o]=false;pn.querySelector(`[data-m=${o}]`).checked=false}$('yleg').hidden=!ML.year;$('modf').hidden=!ML.mod;paint()});
  buildModF();}
