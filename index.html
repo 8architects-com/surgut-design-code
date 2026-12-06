@@ -213,7 +213,7 @@ const TXT={n:'Городские узлы. Семь городских мест 
 const GRP={n:'Городские узлы',m:'Главные улицы',e:'Въезды в город'};
 const CORE='В каждом районе выделено ядро — территория, где проекты должны транслировать уникальный образ места.';
 const PAL=['#8B7A3A','#A6192E','#21335D','#6A7BA6','#B07B2C','#5E7F5A','#7D5A8C','#3E7C8C'];
-const col=i=>PAL[(i-1)%8];
+const col=i=>'#A6192E';
 const GREY='#D7D9E0';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -314,7 +314,7 @@ function bldColor(){
   let c=ON.z?['match',['get','z'],...Object.entries(Z).flatMap(([n,z])=>[n,(!curZ||curZ===n)?z.c:GREY]),GREY]:GREY;
   if(ON.r&&!ON.z)c=['match',['coalesce',['get','d'],''],...P4.flatMap(o=>[o.n,col(o.i)]),GREY];
   if(ON.p)c=['case',['has','u'],'#21335D',c];
-  if(ON.r)c=['case',['has','c'],'#A6192E',c];
+  if(ON.r)c=['case',['has','c'],'#6B0E1D',c];
   return c;
 }
 function paint(){if(!mapReady)return;
@@ -360,7 +360,7 @@ map.on('load',()=>{
   L({id:'zones',type:'fill',source:'zones',paint:{'fill-color':['match',['get','z'],...Object.entries(Z).flatMap(([n,z])=>[n,z.f]),'#eee'],'fill-opacity':.8}});
   L({id:'zones-l',type:'line',source:'zones',paint:{'line-color':['match',['get','z'],...Object.entries(Z).flatMap(([n,z])=>[n,z.c]),'#999'],'line-width':1}});
   L({id:'dist-f',type:'fill',source:'districts',paint:{'fill-color':['match',['get','i'],...P4.flatMap(o=>[o.i,col(o.i)]),'#888'],'fill-opacity':.1}});
-  L({id:'cores',type:'fill',source:'cores',paint:{'fill-color':'#A6192E','fill-opacity':.25}});
+  L({id:'cores',type:'fill',source:'cores',paint:{'fill-color':'#6B0E1D','fill-opacity':.3}});
   L({id:'nodes-f',type:'fill',source:'nodes',paint:{'fill-color':'#21335D','fill-opacity':.14}});
   L({id:'streets',type:'line',source:'streets',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#fff','line-width':['interpolate',['exponential',1.6],['zoom'],11,['match',['get','c'],1,2,2,1,.4],16,['match',['get','c'],1,14,2,8,4]]}});
   L({id:'prio',type:'line',source:'prio',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['match',['get','t'],'m','#22315B','#6A7BA6'],'line-width':['interpolate',['linear'],['zoom'],11,3,16,9],'line-dasharray':['match',['get','t'],'e',['literal',[2,1.2]],['literal',[1,0]]],'line-opacity':.9}});
