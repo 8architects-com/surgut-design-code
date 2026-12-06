@@ -200,7 +200,7 @@ function renderZ(){
   const b=$('sbz');if(!D.balance)return;hideTip();
   b.innerHTML=`<p class="lead">${R2}</p>${curZ?`<button class="allz" id="allz">← Все зоны</button>`:''}<div class="books">${Object.entries(Z).map(([n,z])=>`<button class="bk" data-z="${n}" aria-pressed="${n===curZ}" style="color:${z.c}"><img src="${bookImg(n)}" alt=""><span><b>Книга ${n}</b><span style="color:var(--ink)">${z.t}</span></span></button>`).join('')}</div>`+
   (curZ?(()=>{const z=Z[curZ];return `<div class="zd"><p>${z.s}</p><h4 style="margin:12px 0 8px">Баланс застройки</h4><div class="ring">${ringSVG(curZ)}<div class="leg">${order(curZ).filter(x=>x[1]>=1).map(([k,p])=>`<span><i class="dot" style="background:${KC[k]}"></i>${KN[k]}<b>${Math.round(p)}%</b></span>`).join('')}</div></div><h4 style="margin:14px 0 4px">Что регламентирует каждая книга</h4><ul class="reg">${REG.map(r=>`<li>${r}</li>`).join('')}</ul></div>`})()
-  :`<div class="rows"><h4>Баланс застройки по зонам</h4>${Object.keys(Z).map(z=>`<button class="r" data-z="${z}"><b>${z}</b><div class="bar">${order(z).map(([k,p,ha])=>`<i style="width:${p}%;background:${KC[k]}" data-t="${esc(KN[k])}: ${Math.round(p)}% · ${Math.round(ha)} га"></i>`).join('')}</div></button>`).join('')}<div class="leg" style="grid-template-columns:1fr 1fr;margin-top:6px">${K.map(([k,n,c])=>`<span><i class="dot" style="background:${c}"></i>${n}</span>`).join('')}</div></div>`);
+  :'');
   b.querySelectorAll('[data-z]').forEach(x=>x.onclick=()=>{const n=x.dataset.z;if(location.hash)history.replaceState(null,'',location.pathname+location.search);selZ(n===curZ?null:n)});
   if($('allz'))$('allz').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);selZ(null)};
   tips(b);
