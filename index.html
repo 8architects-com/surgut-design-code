@@ -388,12 +388,10 @@ function go(h){if(!h)return;sg.innerHTML='';q.value=h.lab;q.blur();
 /* ссылки: #zona-2-1 … #zona-2-5 (QR), #uzly, #rayony */
 function route(){const h=location.hash;let m=h.match(/^#zona-2-([1-5])$/);
   if(m){openS('z',true);selZ('2.'+m[1]);return true}
-  if(/^#(uzly|razdel-3)/.test(h)){layOn('p');openS('p');return true}
-  if(/^#(rayony|razdel-4)/.test(h)){layOn('r');openS('r');return true}
   return false}
 addEventListener('hashchange',()=>{if(mapReady)route();else{const m=location.hash.match(/^#zona-2-([1-5])$/);if(m){curZ='2.'+m[1];renderZ()}}});
 scen='z';
-{const m=location.hash.match(/^#zona-2-([1-5])$/);if(m)curZ='2.'+m[1];if(/^#(uzly|razdel-3)/.test(location.hash)){ON.p=true;openS('p',true)}if(/^#(rayony|razdel-4)/.test(location.hash)){ON.r=true;openS('r',true)}syncSw()}
+{const m=location.hash.match(/^#zona-2-([1-5])$/);if(m)curZ='2.'+m[1];if(location.hash&&!m)history.replaceState(null,'',location.pathname+location.search);syncSw()}
 get(R+'balance.json?v='+V).then(b=>{D.balance=D.balance||b;renderZ()});
 }
 </script>
