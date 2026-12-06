@@ -254,11 +254,18 @@ function paint(){if(!mapReady)return;
   const vz=v=>scen==='z'?v:'none';
   map.setPaintProperty('zones','fill-opacity',ON.z?['match',['get','z'],...Object.keys(Z).flatMap(n=>[n,(!curZ||curZ===n)?.8:0]),.5]:0);
   map.setPaintProperty('zones-l','line-opacity',ON.z?['match',['get','z'],...Object.keys(Z).flatMap(n=>[n,(!curZ||curZ===n)?1:0]),0]:0);
-  map.setPaintProperty('bld','fill-extrusion-color',['case',['==',['id'],selB],'#21335D',bldColor()]);
+  map.setPaintProperty('bld','fill-extrusion-color',['case',['in',['id'],['literal',selB]],'#21335D',bldColor()]);
   for(const [id,s] of [['nodes-f','p'],['nodes-l','p'],['prio','p'],['nodes-t','p'],['dist-f','r'],['dist-l','r'],['cores','r'],['dist-t','r']])map.setLayoutProperty(id,'visibility',ON[s]?'visible':'none');
 }
 function setHL(f){if(!mapReady)return;map.getSource('hl').setData({type:'FeatureCollection',features:f?[f]:[]})}
-let selB=-1;function setBHL(id){selB=id==null?-1:id;if(mapReady)map.setPaintProperty('bld','fill-extrusion-color',['case',['==',['id'],selB],'#21335D',bldColor()])}
+let selB=[];function setBHL(id){selB=id==null?[]:grp(id);if(mapReady)map.setPaintProperty('bld','fill-extrusion-color',['case',['in',['id'],['literal',selB]],'#21335D',bldColor()])}
+/* секции одного дома: один адрес, рядом друг с другом (до 250 м) */
+const ADG={};
+function grp(id){const f=BLD[id];if(!f)return [id];const a=f.properties.a;if(!a||!ADG[a])return [id];const c=ctr(f.geometry),k=Math.cos(c[1]*Math.PI/180);
+  return ADG[a].filter(j=>{const d=ctr(BLD[j].geometry);return Math.hypot((d[0]-c[0])*k,d[1]-c[1])*111000<250})}
+function grpProps(id){const g=grp(id),P={...BLD[id].properties};if(g.length<2)return P;
+  const ps=g.map(j=>BLD[j].properties);for(const k of ['y','f','s','m','d','c','u'])if(P[k]==null){const q=ps.find(x=>x[k]!=null);if(q)P[k]=q[k]}
+  if(!P.f){const ls=ps.filter(x=>!x.e).map(x=>x.l);if(ls.length){const lo=Math.min(...ls),hi=Math.max(...ls);P.fl=lo===hi?lo+'':lo+'–'+hi}}return P}
 
 const files=['frame','zones','border','water','rivers','forest','streets','city','mkr','districts','cores','nodes','balance','labels','wlabels','prio'];
 let BLD=[],ADDR=[];
@@ -306,7 +313,7 @@ map.on('load',()=>{
   return get('b.json');
  }).then(raw=>{
   const feats=[];raw.forEach(([d,p],i)=>{let y=d[0],x=d[1];const ring=[[x/1e5,y/1e5]];for(let k=2;k<d.length;k+=2){y+=d[k];x+=d[k+1];ring.push([x/1e5,y/1e5])}ring.push(ring[0]);
-    const f={type:'Feature',id:i,properties:p,geometry:{type:'Polygon',coordinates:[ring]}};feats.push(f);BLD.push(f)});
+    const f={type:'Feature',id:i,properties:p,geometry:{type:'Polygon',coordinates:[ring]}};feats.push(f);BLD.push(f);if(p.a)(ADG[p.a]=ADG[p.a]||[]).push(i)});
   map.getSource('bld').setData({type:'FeatureCollection',features:feats});
   const seen=new Set();BLD.forEach(f=>{const a=f.properties.a;if(a&&!seen.has(a)){seen.add(a);ADDR.push({f,lab:a,n:norm(a)})}});
   D.mkr.features.forEach(m=>ADDR.push({mk:m,lab:'микрорайон '+m.properties.n,n:norm('мкр '+m.properties.n)}));
@@ -320,7 +327,7 @@ map.on('mouseenter','bld',()=>map.getCanvas().style.cursor='pointer');
 map.on('mouseleave','bld',()=>map.getCanvas().style.cursor='');
 map.on('click',e=>{if(!mapReady)return;
   const b=map.queryRenderedFeatures(e.point,{layers:['bld']})[0];
-  if(b){const f=BLD[b.id];setBHL(b.id);placeCard(ctr(f.geometry),f.properties,f.properties.a||f.properties.nm||'');return}
+  if(b){const f=BLD[b.id];setBHL(b.id);placeCard(ctr(f.geometry),grpProps(b.id),f.properties.a||f.properties.nm||'');return}
   setBHL(null);
   const box=[[e.point.x-8,e.point.y-8],[e.point.x+8,e.point.y+8]];
   if(ON.p){const h=map.queryRenderedFeatures(box,{layers:['prio','nodes-f']})[0];
@@ -339,7 +346,7 @@ function placeCard(pt,p,label){
   else{const z=Z[zn];
   const df=find(D.districts,pt),cf=find(D.cores,pt),nf=find(D.nodes,pt),mk=find(D.mkr,pt);
   const st=p.a?p.a.replace(/,\s*[^,]*$/,''):'';const main=MAIN.includes(st),ent=ENTR.includes(st);
-  const facts=[];if(p.y)facts.push(`${Math.round(p.y)} г. постройки`);if(p.f||(p.l&&!p.e))facts.push(`${Math.round(p.f||p.l)} эт.`);if(p.s&&p.s!=='Серия не указана')facts.push(`серия ${esc(p.s)}`);if(mk)facts.push(`мкр ${esc(mk.properties.n)}`);
+  const facts=[];if(p.y)facts.push(`${Math.round(p.y)} г. постройки`);if(p.f||p.fl||(p.l&&!p.e))facts.push(`${p.fl||Math.round(p.f||p.l)} эт.`);if(p.s&&p.s!=='Серия не указана')facts.push(`серия ${esc(p.s)}`);if(mk)facts.push(`мкр ${esc(mk.properties.n)}`);
   let also='';
   if(nf||main||ent){const what=nf?`<b>Узел ${nf.properties.i}. ${esc(nf.properties.n||NODES[nf.properties.i-1])}</b>`:main?`<b>Главные улицы</b><br>${TXT.m}`:`<b>Въезды в город</b><br>${TXT.e}`;
     also+=`<div class="also"><h4><span class="tag">Раздел 3</span>Приоритетные территории</h4><p>${what}</p></div>`}
@@ -368,7 +375,7 @@ q.addEventListener('keydown',e=>{const li=sg.querySelectorAll('li[data-i]');if(e
 document.addEventListener('click',e=>{if(!e.target.closest('.srch'))sg.innerHTML=''});
 function go(h){if(!h)return;sg.innerHTML='';q.value=h.lab;q.blur();
   if(h.mk){setHL(h.mk);setBHL(null);const c=ctr(h.mk.geometry);card.hidden=false;placeCard(c,null,'Микрорайон '+h.mk.properties.n);fit(bbox(h.mk.geometry),16)}
-  else{const f=h.f,c=ctr(f.geometry);setBHL(f.id);placeCard(c,f.properties,h.lab);map.flyTo({center:c,zoom:16.4,pitch:is3d?55:0,duration:1200,padding:padL()})}
+  else{const f=h.f,c=ctr(f.geometry);setBHL(f.id);placeCard(c,grpProps(f.id),h.lab);map.flyTo({center:c,zoom:16.4,pitch:is3d?55:0,duration:1200,padding:padL()})}
   if(innerWidth<=820)$('map').scrollIntoView({behavior:'smooth'})}
 
 /* ссылки: #zona-2-1 … #zona-2-5 (QR), #uzly, #rayony */
