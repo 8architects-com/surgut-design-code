@@ -115,6 +115,12 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 .mlp input{width:18px;height:18px;accent-color:var(--navy);margin:0}
 .yleg{display:grid;gap:3px;padding:2px 10px 8px 38px;font-size:12.5px;color:var(--mut)}
 .yleg[hidden]{display:none}
+.phf{padding:2px 8px 8px 38px;display:grid;gap:6px;font-size:12.5px}.phf[hidden]{display:none}
+.phf .g{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.phf .g b{width:100%;font-size:12.5px;color:var(--mut);font-weight:600}
+.phf button{border:1.5px solid #cfd3de;background:#fff;border-radius:99px;padding:2px 9px;font-size:12.5px;color:var(--mut)}
+.phf button[aria-pressed=true]{background:#0E8C7F;border-color:#0E8C7F;color:#fff}.phf .n{color:var(--mut)}
+.mlp{max-height:calc(100vh - 200px);overflow-y:auto}
+
 .php img{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:8px;background:#EEF0F4;margin:0 0 8px;min-height:120px}
 .php a.go{font-weight:700;color:var(--navy)}
 
@@ -187,7 +193,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='0612k';
+const R='';const V='0612l';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советские МКД до 2000 г.',pct:52},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'новые МКД с 2000 г.',pct:30},
@@ -465,11 +471,25 @@ get(R+'balance.json?v='+V).then(b=>{D.balance=D.balance||b;renderZ()});
  let P=null,shown=false,base=null;const wrap=$('mlb').closest('.mlay').parentElement;
  const box=document.createElement('div');box.className='cmf php';box.hidden=true;wrap.appendChild(box);
  const lab=document.createElement('label');lab.innerHTML='<input type="checkbox">Фото натурки';$('mlp').appendChild(lab);
- lab.querySelector('input').onchange=e=>{shown=e.target.checked;if(shown&&!P)load();else vis()};
+ const flt=document.createElement('div');flt.className='phf';flt.hidden=true;$('mlp').appendChild(flt);
+ lab.querySelector('input').onchange=e=>{shown=e.target.checked;flt.hidden=!shown;if(shown&&!P)load();else vis()};
  const vis=()=>{if(map.getLayer('ph'))map.setLayoutProperty('ph','visibility',shown?'visible':'none');if(!shown)box.hidden=true};
- function load(){get('photos.json?v='+V).then(d=>{P=d;map.addSource('ph',{type:'geojson',data:{type:'FeatureCollection',features:d.p.map((r,i)=>({type:'Feature',properties:{i},geometry:{type:'Point',coordinates:[r[0],r[1]]}}))}});
+ // время суток по часу съёмки (середина октября: закат ≈17:10)
+ const TB=['День','Сумерки','Темнота'];
+ function tb(t){if(!t||t.length<16)return -1;const m=+t.slice(11,13)*60+ +t.slice(14,16);return m>=17*60+30||m<7*60?2:m>=16*60+30?1:0}
+ const F={tb:null,au:null,dy:null};
+ function buildF(){const cnt=k=>{const c={};P.p.forEach(r=>{const v=k==='tb'?tb(r[5]):k==='au'?(r[4]||'—'):((r[5]||'').slice(0,10)||'—');c[v]=(c[v]||0)+1});return c};
+  const grp=(k,title,vals,lab)=>{const c=cnt(k);F[k]=new Set(vals.filter(v=>c[v]));return `<div class="g"><b>${title}</b>${vals.filter(v=>c[v]).map(v=>`<button aria-pressed="true" data-k="${k}" data-v="${esc(v)}">${esc(lab(v))}</button>`).join('')}</div>`};
+  const au=[...new Set(P.p.map(r=>r[4]||'—'))].sort();const dy=[...new Set(P.p.map(r=>(r[5]||'').slice(0,10)||'—'))].sort();
+  flt.innerHTML=grp('tb','Время суток',[0,1,2],v=>TB[v])+grp('au','Автор',au,v=>v)+grp('dy','День',dy,v=>v==='—'?'без даты':v.slice(8,10)+'.'+v.slice(5,7))+'<div class="n" id="phn"></div>';
+  flt.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.k,v=k==='tb'?+b.dataset.v:b.dataset.v;const on=b.getAttribute('aria-pressed')==='true';
+   if(on)F[k].delete(v);else F[k].add(v);b.setAttribute('aria-pressed',!on);applyF()});applyF()}
+ function applyF(){if(!map.getLayer('ph'))return;const tbs=[...F.tb];if(tbs.length===3)tbs.push(-1);
+  map.setFilter('ph',['all',['in',['get','tb'],['literal',tbs]],['in',['get','au'],['literal',[...F.au]]],['in',['get','dy'],['literal',[...F.dy]]]]);
+  const n=P.p.filter(r=>{const t=tb(r[5]);return (F.tb.has(t)||(t===-1&&F.tb.size===3))&&F.au.has(r[4]||'—')&&F.dy.has((r[5]||'').slice(0,10)||'—')}).length;$('phn').textContent='Показано фото: '+n;box.hidden=true}
+ function load(){get('photos.json?v='+V).then(d=>{P=d;map.addSource('ph',{type:'geojson',data:{type:'FeatureCollection',features:d.p.map((r,i)=>({type:'Feature',properties:{i,tb:tb(r[5]),au:r[4]||'—',dy:(r[5]||'').slice(0,10)||'—'},geometry:{type:'Point',coordinates:[r[0],r[1]]}}))}});
   map.addLayer({id:'ph',type:'circle',source:'ph',paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,2.5,16,6],'circle-color':'#0E8C7F','circle-stroke-color':'#fff','circle-stroke-width':1.2}});
-  map.on('mouseenter','ph',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','ph',()=>map.getCanvas().style.cursor='');vis()})}
+  map.on('mouseenter','ph',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','ph',()=>map.getCanvas().style.cursor='');vis();buildF()})}
  // какая папка открыта по ссылке: «3_GIS», «Натурное исследование» или «Фото по местам» — смотрим имена внутри
  function getBase(){if(base!==null)return Promise.resolve(base);
   return fetch(API+'?public_key='+encodeURIComponent(PK)+'&limit=100').then(r=>r.json()).then(d=>{const n=((d._embedded||{}).items||[]).map(x=>x.name);
