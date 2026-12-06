@@ -40,7 +40,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sc{border-bottom:1px solid var(--line)}
 .sh{width:100%;display:grid;grid-template-columns:30px 1fr 18px;gap:10px;align-items:center;text-align:left;background:none;border:0;padding:16px 22px;font-weight:700;font-size:16px;line-height:1.25}
 .sh .n{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--card);color:var(--navy);font-weight:800}
-.sh .ch{transition:transform .2s;color:var(--mut)}
+.sh .ch{transition:transform .2s;color:var(--mut);font-size:20px;line-height:1}
 .shr{display:grid;grid-template-columns:1fr auto;align-items:center;padding-right:22px}
 .sw{width:42px;height:24px;border-radius:12px;border:0;background:#cfd3de;position:relative;padding:0;flex:none;transition:background .2s}
 .sw i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
@@ -226,7 +226,7 @@ function openS(s,silent){scen=s;ON[s]=true;syncSw();if(mapReady)closeCard();secs
   if(s!=='z'&&curZ){curZ=null;renderZ()}if(s!=='p'&&sel3>=0){sel3=-1;renderP()}if(s!=='r'&&sel4>=0){sel4=-1;renderR()}}
 function toggleL(s){ON[s]=!ON[s];syncSw();if(!ON[s]){if(s==='z'&&curZ){curZ=null;renderZ()}if(s==='p'&&sel3>=0){sel3=-1;renderP();setHL(null)}if(s==='r'&&sel4>=0){sel4=-1;renderR();setHL(null)}}paint()}
 secs.forEach(x=>x.querySelector('.sw').onclick=()=>toggleL(x.dataset.s));
-secs.forEach(x=>x.querySelector('.sh').onclick=()=>{const s=x.dataset.s;if(s==='z')history.replaceState(null,'',location.pathname+location.search);else history.replaceState(null,'','#'+(s==='p'?'uzly':'rayony'));openS(s)});
+secs.forEach(x=>x.querySelector('.sh').onclick=()=>{const s=x.dataset.s;if(x.classList.contains('open')){x.classList.remove('open');x.querySelector('.sh').setAttribute('aria-expanded',false);return}if(s==='z')history.replaceState(null,'',location.pathname+location.search);else history.replaceState(null,'','#'+(s==='p'?'uzly':'rayony'));openS(s)});
 
 /* карта */
 const map=new maplibregl.Map({container:'map',attributionControl:false,
