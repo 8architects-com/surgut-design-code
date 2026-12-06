@@ -94,6 +94,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .card .bd{padding:12px 16px 16px;font-size:14.5px}
 .card .addr{font-size:17px;font-weight:700}
 .facts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.facts .ser{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:99px;padding:2px 10px;font-size:13.5px;font-weight:600}
+.facts .ser:hover{background:#eef1f8}
+.facts .ser[aria-pressed=true]{background:var(--navy);color:#fff}
 .facts span{background:var(--card);border-radius:99px;padding:3px 10px;font-size:13.5px}
 .also{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;font-size:14.5px}
 .also h4{font-size:14.5px;margin:0 0 4px}
@@ -105,6 +108,9 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 .mbtn{position:absolute;left:14px;bottom:30px;z-index:3;display:flex;background:#fff;border-radius:10px;box-shadow:0 4px 14px rgba(20,30,60,.18);overflow:hidden}
 .mbtn button{border:0;background:#fff;padding:9px 14px;font-weight:700;font-size:14px}
 .mbtn button[aria-pressed=true]{background:var(--navy);color:#fff}
+.serchip{position:absolute;left:14px;top:14px;z-index:4;display:flex;align-items:center;gap:6px;background:var(--navy);color:#fff;border-radius:99px;padding:6px 6px 6px 14px;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(20,30,60,.25);white-space:nowrap}
+.serchip[hidden]{display:none}
+.serchip button{border:0;background:rgba(255,255,255,.18);color:#fff;width:26px;height:26px;border-radius:50%;font-size:17px;line-height:1}
 .hint{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:rgba(20,24,43,.85);color:#fff;border-radius:99px;padding:7px 14px;font-size:13.5px;z-index:3;pointer-events:none;transition:opacity .4s;white-space:nowrap}
 .tip{position:fixed;z-index:60;pointer-events:none;background:#14182b;color:#fff;font-size:13px;padding:5px 9px;border-radius:6px;display:none}
 .maplibregl-ctrl-attrib{font-size:11px}
@@ -120,7 +126,10 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
  .sh{padding:14px 16px}.sb{padding:0 16px 18px}.shr{padding-left:16px}
  .card{position:fixed;top:auto;bottom:0;left:0;right:0;width:auto;max-height:70vh;border-radius:16px 16px 0 0}
  .mbtn{bottom:12px;left:10px}
- .hint{white-space:normal;width:max-content;max-width:85%;text-align:center}
+ .serchip{position:absolute;left:14px;top:14px;z-index:4;display:flex;align-items:center;gap:6px;background:var(--navy);color:#fff;border-radius:99px;padding:6px 6px 6px 14px;font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(20,30,60,.25);white-space:nowrap}
+.serchip[hidden]{display:none}
+.serchip button{border:0;background:rgba(255,255,255,.18);color:#fff;width:26px;height:26px;border-radius:50%;font-size:17px;line-height:1}
+.hint{white-space:normal;width:max-content;max-width:85%;text-align:center}
 }
 </style>
 </head>
@@ -138,6 +147,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
   <div class="ft"><a href="dokument/#vvedenie">О документе</a><span>Проектная группа 8 · 2026</span></div>
  </aside>
  <div id="map" role="application" aria-label="Карта дизайн-кода">
+  <div class="serchip" id="serchip" hidden></div>
   <div class="hint" id="hint">Загрузка карты…</div>
   <div class="mbtn" role="group" aria-label="Вид карты"><button id="b3d" aria-pressed="true">3D</button><button id="b2d" aria-pressed="false">2D</button></div>
   <div class="card" id="card" hidden aria-live="polite"></div>
@@ -250,7 +260,10 @@ function set3d(on){is3d=on;$('b3d').setAttribute('aria-pressed',on);$('b2d').set
 $('b3d').onclick=()=>set3d(true);$('b2d').onclick=()=>set3d(false);
 const H=['*',['coalesce',['get','l'],1],3.2];
 
+let selS=null;const SER={};
+function setSer(v){selS=v;const c=$('serchip');if(v){c.innerHTML=`<span>Серия ${esc(v)} · ${SER[v].size} дом.</span><button aria-label="Сбросить подсветку серии">×</button>`;c.hidden=false;c.querySelector('button').onclick=()=>{setSer(null);const b=card.querySelector('.ser');if(b){b.setAttribute('aria-pressed',false);b.textContent='серия '+b.dataset.s}}}else c.hidden=true;paint()}
 function bldColor(){
+  if(selS)return ['case',['==',['get','s'],selS],'#21335D',GREY];
   let c=ON.z?['match',['get','z'],...Object.entries(Z).flatMap(([n,z])=>[n,(!curZ||curZ===n)?z.c:GREY]),GREY]:GREY;
   if(ON.r&&!ON.z)c=['match',['coalesce',['get','d'],''],...P4.flatMap(o=>[o.n,col(o.i)]),GREY];
   if(ON.p)c=['case',['has','u'],'#21335D',c];
@@ -320,7 +333,7 @@ map.on('load',()=>{
   return get('b.json?v='+V);
  }).then(raw=>{
   const feats=[];raw.forEach(([d,p],i)=>{let y=d[0],x=d[1];const ring=[[x/1e5,y/1e5]];for(let k=2;k<d.length;k+=2){y+=d[k];x+=d[k+1];ring.push([x/1e5,y/1e5])}ring.push(ring[0]);
-    const f={type:'Feature',id:i,properties:p,geometry:{type:'Polygon',coordinates:[ring]}};feats.push(f);BLD.push(f);if(p.a)(ADG[p.a]=ADG[p.a]||[]).push(i)});
+    const f={type:'Feature',id:i,properties:p,geometry:{type:'Polygon',coordinates:[ring]}};feats.push(f);BLD.push(f);if(p.s&&p.s!=='Серия не указана')(SER[p.s]=SER[p.s]||new Set()).add(p.a||i);if(p.a)(ADG[p.a]=ADG[p.a]||[]).push(i)});
   map.getSource('bld').setData({type:'FeatureCollection',features:feats});
   const seen=new Set();BLD.forEach(f=>{const a=f.properties.a;if(a&&!seen.has(a)){seen.add(a);ADDR.push({f,lab:a,n:norm(a)})}});
   D.mkr.features.forEach(m=>ADDR.push({mk:m,lab:'микрорайон '+m.properties.n,n:norm('мкр '+m.properties.n)}));
@@ -353,15 +366,16 @@ function placeCard(pt,p,label){
   else{const z=Z[zn];
   const df=find(D.districts,pt),cf=find(D.cores,pt),nf=find(D.nodes,pt),mk=find(D.mkr,pt);
   const st=p.a?p.a.replace(/,\s*[^,]*$/,''):'';const main=MAIN.includes(st),ent=ENTR.includes(st);
-  const facts=[];if(p.y)facts.push(`${Math.round(p.y)} г. постройки`);if(p.f||p.fl||(p.l&&!p.e))facts.push(`${p.fl||Math.round(p.f||p.l)} эт.`);if(p.s&&p.s!=='Серия не указана')facts.push(`серия ${esc(p.s)}`);if(mk)facts.push(`мкр ${esc(mk.properties.n)}`);
+  const facts=[];if(p.y)facts.push(`${Math.round(p.y)} г. постройки`);if(p.f||p.fl||(p.l&&!p.e))facts.push(`${p.fl||Math.round(p.f||p.l)} эт.`);if(p.s&&p.s!=='Серия не указана')facts.push({ser:p.s});if(mk)facts.push(`мкр ${esc(mk.properties.n)}`);
   let also='';
   if(nf||main||ent){const what=nf?`<b>Узел ${nf.properties.i}. ${esc(nf.properties.n||NODES[nf.properties.i-1])}</b>`:main?`<b>Главные улицы</b><br>${TXT.m}`:`<b>Въезды в город</b><br>${TXT.e}`;
     also+=`<div class="also"><h4><span class="tag">Раздел 3</span>Приоритетные территории</h4><p>${what}</p></div>`}
   if(df)also+=`<div class="also"><h4><span class="tag">Раздел 4</span>Район ${df.properties.i}. ${esc(df.properties.n)}</h4>${cf?`<p><b>Ядро района.</b> ${CORE}</p>`:''}</div>`;
   card.innerHTML=`<button class="x" aria-label="Закрыть">×</button><div class="top"><img src="${bookImg(zn)}" alt=""><div><small style="color:${z.c}">Книга ${zn}</small><h3 style="color:${z.c}">${z.t}</h3></div></div>
-   <div class="bd">${label?`<div class="addr">${esc(label)}</div>`:''}${facts.length?`<div class="facts">${facts.map(f=>`<span>${f}</span>`).join('')}</div>`:''}<p>${z.s}</p>${also}
+   <div class="bd">${label?`<div class="addr">${esc(label)}</div>`:''}${facts.length?`<div class="facts">${facts.map(f=>f.ser?`<button class="ser" aria-pressed="${selS===f.ser}" data-s="${esc(f.ser)}">серия ${esc(f.ser)}${selS===f.ser?` · ${SER[f.ser].size} дом.`:''}</button>`:`<span>${f}</span>`).join('')}</div>`:''}<p>${z.s}</p>${also}
    ${mk&&mk.properties.bal?`<div class="also"><h4>Баланс застройки микрорайона ${esc(mk.properties.n)}</h4>${mini(JSON.parse(mk.properties.bal))}</div>`:''}</div>`}
   card.hidden=false;card.scrollTop=0;tips(card);card.querySelector('.x').onclick=closeCard;
+  const sb=card.querySelector('.ser');if(sb)sb.onclick=()=>{setSer(selS===sb.dataset.s?null:sb.dataset.s);sb.setAttribute('aria-pressed',selS!==null);sb.textContent='серия '+sb.dataset.s+(selS?` · ${SER[selS].size} дом.`:'')};
 }
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!card.hidden)closeCard()});
 
