@@ -121,6 +121,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 .phf button{border:1.5px solid #cfd3de;background:#fff;border-radius:99px;padding:2px 9px;font-size:12.5px;color:var(--mut)}
 .phf button[aria-pressed=true]{background:#0E8C7F;border-color:#0E8C7F;color:#fff}#modf button[aria-pressed=true]{background:#7849A8;border-color:#7849A8}.phf .n{color:var(--mut)}
 .mlp{max-height:calc(100vh - 200px);overflow-y:auto}
+.mlr{display:block;width:calc(100% - 20px);margin:6px 10px 6px;border:1.5px solid #cfd3de;background:#fff;border-radius:8px;padding:6px 0;font-size:13.5px;font-weight:600;color:var(--navy);cursor:pointer}.mlr:hover{background:var(--card)}
 
 .php img{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:8px;background:#EEF0F4;margin:0 0 8px;min-height:120px}
 .php a.go{font-weight:700;color:var(--navy)}
@@ -195,7 +196,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='0612t';
+const R='';const V='0612u';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советские МКД до 2000 г.',pct:52},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'новые МКД с 2000 г.',pct:30},
@@ -515,10 +516,16 @@ get(R+'balance.json?v='+V).then(b=>{D.balance=D.balance||b;renderZ()});
   box.hidden=false;place(ll);box.querySelector('.no').onclick=()=>box.hidden=true;
   getBase().then(()=>{const p=rel(r);box.querySelector('.go').href=PK+'/'+p.split('/').map(encodeURIComponent).join('/');
    return fetch(API+'?public_key='+encodeURIComponent(PK)+'&path='+encodeURIComponent('/'+p)+'&preview_size=M&preview_crop=false').then(x=>x.json()).then(d=>{const im=box.querySelector('img');if(!im)return;const src=[d.preview,d.file].filter(Boolean);let k=0;im.referrerPolicy='no-referrer';im.onload=()=>{im.hidden=false;place(ll)};im.onerror=()=>{if(++k<src.length)im.src=src[k];else im.hidden=true};if(src.length)im.src=src[0]})}).catch(()=>{})}
+ window.phReset=()=>{if(P)buildF()};
  window.phClick=e=>{if(!shown||!map.getLayer('ph'))return false;const f=map.queryRenderedFeatures([[e.point.x-5,e.point.y-5],[e.point.x+5,e.point.y+5]],{layers:['ph']})[0];
   if(f){show(P.p[f.properties.i]);return true}box.hidden=true;return false};
  addEventListener('keydown',e=>{if(e.key==='Escape')box.hidden=true});
 })();
+{const r=document.createElement('button');r.className='mlr';r.type='button';r.textContent='Сброс';$('mlp').appendChild(r);
+ const DEF={mkr:false,year:false,mod:false,border:true,city:true};
+ r.onclick=e=>{e.stopPropagation();const pn=$('mlp');
+  pn.querySelectorAll('input[type=checkbox]').forEach(i=>{const d=i.dataset.m?DEF[i.dataset.m]:false;if(i.checked!==d){i.checked=d;i.dispatchEvent(new Event('change'))}});
+  buildModF();YR=[YMIN,YMAX];initYR();if(window.phReset)phReset();if(selS)setSer(null);paint()}}
 
 }
 </script>
