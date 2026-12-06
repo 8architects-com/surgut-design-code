@@ -193,7 +193,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='0612m';
+const R='';const V='0612n';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советские МКД до 2000 г.',pct:52},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'новые МКД с 2000 г.',pct:30},
@@ -296,7 +296,8 @@ function set3d(on){is3d=on;$('b3d').setAttribute('aria-pressed',on);$('b2d').set
 $('b3d').onclick=()=>set3d(true);$('b2d').onclick=()=>set3d(false);
 const H=['*',['coalesce',['get','l'],1],3.2];
 
-let selS=null;const CNT={s:{},y:{}};const NOSER=['Индивидуальный проект','Деревянные и временные','Прочие типовые серии'];const ML={mkr:false,year:false,mod:false,border:true,city:true};const MOD=['any',['all',['in',['coalesce',['get','s'],''],['literal',['И-164 (Ленпроект)','112 (Ленпроект)','1-467','1-464','125','121','86','111-я серия','85','97']]],['<',['coalesce',['get','y'],0],2010]],['all',['has','y'],['>=',['get','y'],1960],['<=',['get','y'],1996],['>=',['coalesce',['get','f'],0],4],['!=',['coalesce',['get','s'],''],'Деревянные и временные']]];
+let selS=null;const CNT={s:{},y:{}};const NOSER=['Индивидуальный проект','Деревянные и временные','Прочие типовые серии'];const ML={mkr:false,year:false,mod:false,border:true,city:true};const MOD=['any',['has','gb'],['all',['in',['coalesce',['get','s'],''],['literal',['И-164 (Ленпроект)','112 (Ленпроект)','1-467','1-464','125','121','86','111-я серия','85','97']]],['<',['coalesce',['get','y'],0],2010]],['all',['has','y'],['>=',['get','y'],1960],['<=',['get','y'],1996],['>=',['coalesce',['get','f'],0],4],['!=',['coalesce',['get','s'],''],'Деревянные и временные']]];
+const GB=[{n:2,t:'ДК «Энергетик» (ныне филармония)',y:'1986',a:'улица Энгельса, 18'},{n:3,t:'Кинотеатр «Рубин»',y:'1970',a:'Набережный проспект, 56'},{n:5,t:'Сургутский горком',y:'1983–1985',a:'улица Энгельса, 8'},{n:6,t:'Центр культуры «Камертон»',y:'1990',nm:'Камертон'},{n:7,t:'ЗапСибЗНИИЭП (ныне корпус СурГУ)',y:'проект 1981–1990',a:'улица Энергетиков, 20'},{n:16,t:'Мозаика на здании музыкального колледжа',y:'~1970–1980-е',nm:'Сургутский музыкальный колледж'},{n:17,t:'Мозаика на здании политехнического колледжа',y:'~1970–1980-е',a:'улица 30 лет Победы, 26'}];
 let YR=[1950,2025],YMIN=1950,YMAX=2025;
 const YB=[[0, "до 1970", "#E6D3F0"], [1970, "1970-е", "#C5A3DD"], [1980, "1980-е", "#9E72C6"], [1990, "1990-е", "#7849A8"], [2000, "2000-е", "#4F2C82"], [2010, "2010-е и позже", "#2A1450"]];
 const FL={s:v=>'серия '+v,y:v=>v+' г. постройки'};
@@ -332,7 +333,7 @@ const ADG={};
 function grp(id){const f=BLD[id];if(!f)return [id];const a=f.properties.a;if(!a||!ADG[a])return [id];const c=ctr(f.geometry),k=Math.cos(c[1]*Math.PI/180);
   return ADG[a].filter(j=>{const d=ctr(BLD[j].geometry);return Math.hypot((d[0]-c[0])*k,d[1]-c[1])*111000<250})}
 function grpProps(id){const g=grp(id),P={...BLD[id].properties};if(g.length<2)return P;
-  const ps=g.map(j=>BLD[j].properties);for(const k of ['y','f','s','m','d','c','u'])if(P[k]==null){const q=ps.find(x=>x[k]!=null);if(q)P[k]=q[k]}
+  const ps=g.map(j=>BLD[j].properties);for(const k of ['y','f','s','m','d','c','u','gb','pf'])if(P[k]==null){const q=ps.find(x=>x[k]!=null);if(q)P[k]=q[k]}
   if(!P.f){const ls=ps.filter(x=>!x.e).map(x=>x.l);if(ls.length){const lo=Math.min(...ls),hi=Math.max(...ls);P.fl=lo===hi?lo+'':lo+'–'+hi}}return P}
 
 const files=['frame','zones','border','water','rivers','forest','streets','city','mkr','districts','cores','nodes','balance','labels','wlabels','prio'];
@@ -384,6 +385,7 @@ map.on('load',()=>{
   return get('b.json?v='+V);
  }).then(raw=>{
   const feats=[];raw.forEach(([d,p],i)=>{let y=d[0],x=d[1];const ring=[[x/1e5,y/1e5]];for(let k=2;k<d.length;k+=2){y+=d[k];x+=d[k+1];ring.push([x/1e5,y/1e5])}ring.push(ring[0]);
+    {const g=GB.find(o=>o.a?o.a===p.a:o.nm===p.nm);if(g)p.gb=g.n}
     const f={type:'Feature',id:i,properties:p,geometry:{type:'Polygon',coordinates:[ring]}};feats.push(f);BLD.push(f);if(p.s&&p.s!=='Серия не указана')(CNT.s[p.s]=CNT.s[p.s]||new Set()).add(p.a||i);if(p.y)(CNT.y[Math.round(p.y)]=CNT.y[Math.round(p.y)]||new Set()).add(p.a||i);if(p.a)(ADG[p.a]=ADG[p.a]||[]).push(i)});
   map.getSource('bld').setData({type:'FeatureCollection',features:feats});
   {const ys=Object.keys(CNT.y).map(Number).filter(y=>y>=1900);YMIN=Math.min(...ys);YMAX=Math.max(...ys);YR=[YMIN,YMAX];initYR()}
@@ -424,6 +426,7 @@ function placeCard(pt,p,label){
   let also='';
   if(nf||main||ent){const what=nf?`<b>Узел ${nf.properties.i}. ${esc(nf.properties.n||NODES[nf.properties.i-1])}</b>`:main?`<b>Главные улицы</b><br>${TXT.m}`:`<b>Въезды в город</b><br>${TXT.e}`;
     also+=`<div class="also"><h4><span class="tag">Раздел 3</span>Приоритетные территории</h4><p>${what}</p></div>`}
+  if(p.gb){const g=GB.find(o=>o.n===p.gb);also+=`<div class="also"><h4>«Город из бетона»</h4><p><b>${esc(g.t)}</b>, ${esc(g.y)}</p></div>`}
   if(df)also+=`<div class="also"><h4><span class="tag">Раздел 4</span>Район ${df.properties.i}. ${esc(df.properties.n)}</h4>${cf?`<p><b>Ядро района.</b> ${CORE}</p>`:''}</div>`;
   card.innerHTML=`<button class="x" aria-label="Закрыть">×</button><div class="top"><img src="${bookImg(zn)}" alt=""><div><small style="color:${z.c}">Книга ${zn}</small><h3 style="color:${z.c}">${z.t}</h3></div></div>
    <div class="bd">${label?`<div class="addr">${esc(label)}</div>`:''}${facts.length?`<div class="facts">${facts.map(f=>f.k?(()=>{const on=!!selS&&selS.k===f.k&&String(selS.v)===String(f.v);return `<button class="ser" aria-pressed="${on}" data-k="${f.k}" data-v="${esc(f.v)}">${esc(FL[f.k](f.v))}${on?` · ${cnt(f.k,f.v)} дом.`:''}</button>`})():`<span>${f}</span>`).join('')}</div>`:''}<a class="pano" href="${pano(pt)}" target="_blank" rel="noopener">Панорама ↗</a><p>${z.s}</p>${also}
