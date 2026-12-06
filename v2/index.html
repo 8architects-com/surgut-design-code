@@ -240,13 +240,13 @@ function bldColor(){
 }
 function paint(){if(!mapReady)return;
   const vz=v=>scen==='z'?v:'none';
-  map.setPaintProperty('zones','fill-opacity',scen==='z'?['match',['get','z'],...Object.keys(Z).flatMap(n=>[n,(!curZ||curZ===n)?.8:.25]),.5]:0);
-  map.setPaintProperty('zones-l','line-opacity',scen==='z'?1:0);
-  map.setPaintProperty('bld','fill-extrusion-color',bldColor());
+  map.setPaintProperty('zones','fill-opacity',scen==='z'?['match',['get','z'],...Object.keys(Z).flatMap(n=>[n,(!curZ||curZ===n)?.8:0]),.5]:0);
+  map.setPaintProperty('zones-l','line-opacity',scen==='z'?['match',['get','z'],...Object.keys(Z).flatMap(n=>[n,(!curZ||curZ===n)?1:0]),0]:0);
+  map.setPaintProperty('bld','fill-extrusion-color',['case',['==',['id'],selB],'#21335D',bldColor()]);
   for(const [id,s] of [['nodes-f','p'],['nodes-l','p'],['prio','p'],['nodes-t','p'],['dist-f','r'],['dist-l','r'],['cores','r'],['dist-t','r']])map.setLayoutProperty(id,'visibility',scen===s?'visible':'none');
 }
 function setHL(f){if(!mapReady)return;map.getSource('hl').setData({type:'FeatureCollection',features:f?[f]:[]})}
-function setBHL(id){map.setFilter('bld-hl',['==',['id'],id==null?-1:id])}
+let selB=-1;function setBHL(id){selB=id==null?-1:id;if(mapReady)map.setPaintProperty('bld','fill-extrusion-color',['case',['==',['id'],selB],'#21335D',bldColor()])}
 
 const files=['frame','zones','border','water','rivers','forest','streets','city','mkr','districts','cores','nodes','balance','labels','wlabels','prio'];
 let BLD=[],ADDR=[];
@@ -283,7 +283,6 @@ map.on('load',()=>{
   L({id:'hl',type:'line',source:'hl',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#F46643','line-width':['match',['geometry-type'],'LineString',8,'MultiLineString',8,4],'line-opacity':.95}});
   map.addSource('bld',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
   L({id:'bld',type:'fill-extrusion',source:'bld',minzoom:12,paint:{'fill-extrusion-color':GREY,'fill-extrusion-height':H,'fill-extrusion-opacity':['interpolate',['linear'],['zoom'],12,0,12.8,.92]}});
-  L({id:'bld-hl',type:'fill-extrusion',source:'bld',filter:['==',['id'],-1],paint:{'fill-extrusion-color':'#14182b','fill-extrusion-height':['+',H,.5]}});
   const T={'text-font':['Noto Sans Regular'],'text-allow-overlap':false,'text-padding':14};
   L({id:'wlab',type:'symbol',source:'wlab',layout:{...T,'text-field':['get','n'],'text-size':13},paint:{'text-color':'#3c7aa8','text-halo-color':'#fff','text-halo-width':1.4}});
   L({id:'lab',type:'symbol',source:'lab',minzoom:12,filter:['step',['zoom'],['==',['get','c'],1],13.5,['<=',['get','c'],2],15,true],layout:{...T,'text-field':['get','n'],'text-size':['match',['get','c'],1,13,11.5],'text-rotate':['get','a'],'text-rotation-alignment':'map','text-pitch-alignment':'viewport','symbol-sort-key':['get','c']},paint:{'text-color':'#3a3f52','text-halo-color':'#fff','text-halo-width':1.6}});
