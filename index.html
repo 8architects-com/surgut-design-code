@@ -115,6 +115,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 .mlp input{width:18px;height:18px;accent-color:var(--navy);margin:0}
 .yleg{display:grid;gap:3px;padding:2px 10px 8px 38px;font-size:12.5px;color:var(--mut)}
 .yleg[hidden]{display:none}
+.pano{display:inline-block;margin:2px 0 10px;font-size:13.5px;font-weight:600;color:var(--navy);text-decoration:none;border:1.5px solid #cfd3de;border-radius:99px;padding:4px 12px}.pano:hover{border-color:var(--navy)}
 .yleg span{display:flex;gap:7px;align-items:center}.yleg i{width:12px;height:12px;border-radius:3px;display:block}
 .mbtn{position:absolute;left:14px;bottom:30px;z-index:3;display:flex;background:#fff;border-radius:10px;box-shadow:0 4px 14px rgba(20,30,60,.18);overflow:hidden}
 .mbtn button{border:0;background:#fff;padding:9px 14px;font-weight:700;font-size:14px}
@@ -383,6 +384,7 @@ map.on('click',e=>{if(!mapReady)return;
 const card=$('card');
 function closeCard(){card.hidden=true;setBHL(null)}
 function mini(bal){if(!bal)return'';const e=K.filter(([k])=>bal[k]>0);return `<div class="mini">${e.map(([k,,c])=>`<i style="width:${bal[k]}%;background:${c}" data-t="${esc(KN[k])}: ${bal[k]}%"></i>`).join('')}</div><div class="note">${e.sort((a,b)=>bal[b[0]]-bal[a[0]]).slice(0,3).map(([k])=>`${esc(KN[k])} ${bal[k]}%`).join(' · ')}</div>`}
+function pano(pt){const c=pt[0].toFixed(6)+','+pt[1].toFixed(6);return 'https://yandex.ru/maps/973/surgut/?ll='+c+'&panorama%5Bpoint%5D='+c+'&l=stv%2Csta&z=17'}
 function placeCard(pt,p,label){
   p=p||{};const zf=find(D.zones,pt),zn=p.z||(zf&&zf.properties.z);
   if(!zn){card.innerHTML=`<button class="x" aria-label="Закрыть">×</button><div class="bd" style="padding-top:18px;padding-right:46px"><h3 style="font-size:18px;margin-bottom:8px">Эту территорию дизайн-код пока не регулирует</h3><p>Дизайн-код охватывает всю территорию городской застройки Сургута, включая производственные зоны.</p><p>Документ не регламентирует территории садоводческих некоммерческих товариществ (СНТ).</p><p>По мере расширения городской застройки границы действия дизайн-кода могут быть увеличены.</p></div>`}
@@ -395,7 +397,7 @@ function placeCard(pt,p,label){
     also+=`<div class="also"><h4><span class="tag">Раздел 3</span>Приоритетные территории</h4><p>${what}</p></div>`}
   if(df)also+=`<div class="also"><h4><span class="tag">Раздел 4</span>Район ${df.properties.i}. ${esc(df.properties.n)}</h4>${cf?`<p><b>Ядро района.</b> ${CORE}</p>`:''}</div>`;
   card.innerHTML=`<button class="x" aria-label="Закрыть">×</button><div class="top"><img src="${bookImg(zn)}" alt=""><div><small style="color:${z.c}">Книга ${zn}</small><h3 style="color:${z.c}">${z.t}</h3></div></div>
-   <div class="bd">${label?`<div class="addr">${esc(label)}</div>`:''}${facts.length?`<div class="facts">${facts.map(f=>f.k?(()=>{const on=!!selS&&selS.k===f.k&&String(selS.v)===String(f.v);return `<button class="ser" aria-pressed="${on}" data-k="${f.k}" data-v="${esc(f.v)}">${esc(FL[f.k](f.v))}${on?` · ${cnt(f.k,f.v)} дом.`:''}</button>`})():`<span>${f}</span>`).join('')}</div>`:''}<p>${z.s}</p>${also}
+   <div class="bd">${label?`<div class="addr">${esc(label)}</div>`:''}${facts.length?`<div class="facts">${facts.map(f=>f.k?(()=>{const on=!!selS&&selS.k===f.k&&String(selS.v)===String(f.v);return `<button class="ser" aria-pressed="${on}" data-k="${f.k}" data-v="${esc(f.v)}">${esc(FL[f.k](f.v))}${on?` · ${cnt(f.k,f.v)} дом.`:''}</button>`})():`<span>${f}</span>`).join('')}</div>`:''}<a class="pano" href="${pano(pt)}" target="_blank" rel="noopener">Панорама ↗</a><p>${z.s}</p>${also}
    ${mk&&mk.properties.bal?`<div class="also"><h4>Баланс застройки микрорайона ${esc(mk.properties.n)}</h4>${mini(JSON.parse(mk.properties.bal))}</div>`:''}</div>`}
   card.hidden=false;card.scrollTop=0;tips(card);card.querySelector('.x').onclick=closeCard;
   card.querySelectorAll('.ser').forEach(b=>b.onclick=()=>{const k=b.dataset.k,v=k==='y'?+b.dataset.v:b.dataset.v;setSer(selS&&selS.k===k&&selS.v===v?null:{k,v})});
