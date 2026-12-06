@@ -118,7 +118,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 .phf{padding:2px 8px 8px 38px;display:grid;gap:6px;font-size:12.5px}.phf[hidden]{display:none}
 .phf .g{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.phf .g b{width:100%;font-size:12.5px;color:var(--mut);font-weight:600}
 .phf button{border:1.5px solid #cfd3de;background:#fff;border-radius:99px;padding:2px 9px;font-size:12.5px;color:var(--mut)}
-.phf button[aria-pressed=true]{background:#0E8C7F;border-color:#0E8C7F;color:#fff}.phf .n{color:var(--mut)}
+.phf button[aria-pressed=true]{background:#0E8C7F;border-color:#0E8C7F;color:#fff}#modf button[aria-pressed=true]{background:#7849A8;border-color:#7849A8}.phf .n{color:var(--mut)}
 .mlp{max-height:calc(100vh - 200px);overflow-y:auto}
 
 .php img{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:8px;background:#EEF0F4;margin:0 0 8px;min-height:120px}
@@ -184,7 +184,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
   <div class="serchip" id="serchip" hidden></div>
   <div class="hint" id="hint">Загрузка карты…</div>
   <div class="mlay"><button class="mlb" id="mlb" aria-expanded="false" aria-controls="mlp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/></svg>Слои</button>
-   <div class="mlp" id="mlp" hidden><label><input type="checkbox" data-m="mkr">Микрорайоны</label><label><input type="checkbox" data-m="year">Год постройки</label><div class="yleg" id="yleg" hidden></div><label><input type="checkbox" data-m="mod">Советский модернизм</label><label><input type="checkbox" data-m="border" checked>Граница действия дизайн-кода</label><label><input type="checkbox" data-m="city" checked>Граница города Сургута</label></div></div>
+   <div class="mlp" id="mlp" hidden><label><input type="checkbox" data-m="mkr">Микрорайоны</label><label><input type="checkbox" data-m="year">Год постройки</label><div class="yleg" id="yleg" hidden></div><label><input type="checkbox" data-m="mod">Советский модернизм</label><div class="phf" id="modf" hidden></div><label><input type="checkbox" data-m="border" checked>Граница действия дизайн-кода</label><label><input type="checkbox" data-m="city" checked>Граница города Сургута</label></div></div>
   <div class="mbtn" role="group" aria-label="Вид карты"><button id="b3d" aria-pressed="true">3D</button><button id="b2d" aria-pressed="false">2D</button></div>
   <div class="card" id="card" hidden aria-live="polite"></div>
  </div>
@@ -193,7 +193,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='0612n';
+const R='';const V='0612o';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советские МКД до 2000 г.',pct:52},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'новые МКД с 2000 г.',pct:30},
@@ -296,11 +296,17 @@ function set3d(on){is3d=on;$('b3d').setAttribute('aria-pressed',on);$('b2d').set
 $('b3d').onclick=()=>set3d(true);$('b2d').onclick=()=>set3d(false);
 const H=['*',['coalesce',['get','l'],1],3.2];
 
-let selS=null;const CNT={s:{},y:{}};const NOSER=['Индивидуальный проект','Деревянные и временные','Прочие типовые серии'];const ML={mkr:false,year:false,mod:false,border:true,city:true};const MOD=['any',['has','gb'],['all',['in',['coalesce',['get','s'],''],['literal',['И-164 (Ленпроект)','112 (Ленпроект)','1-467','1-464','125','121','86','111-я серия','85','97']]],['<',['coalesce',['get','y'],0],2010]],['all',['has','y'],['>=',['get','y'],1960],['<=',['get','y'],1996],['>=',['coalesce',['get','f'],0],4],['!=',['coalesce',['get','s'],''],'Деревянные и временные']]];
+let selS=null;const CNT={s:{},y:{}};const NOSER=['Индивидуальный проект','Деревянные и временные','Прочие типовые серии'];const ML={mkr:false,year:false,mod:false,border:true,city:true};const MODT=['И-164 (Ленпроект)','112 (Ленпроект)','1-467','1-464','125','121','86','111-я серия','85','97'];
+const MODX=['улица Лермонтова, 7/1']; // вручную: точно совмод (пользователь 07.12)
+const MOD0=['any',['has','mx'],['has','gb'],['all',['in',['coalesce',['get','s'],''],['literal',['И-164 (Ленпроект)','112 (Ленпроект)','1-467','1-464','125','121','86','111-я серия','85','97']]],['<',['coalesce',['get','y'],0],2010]],['all',['has','y'],['>=',['get','y'],1960],['<=',['get','y'],1996],['>=',['coalesce',['get','f'],0],4],['!=',['coalesce',['get','s'],''],'Деревянные и временные']]];
+let MODS=null;const MOD=()=>MODS?['all',MOD0,['in',['get','mc'],['literal',[...MODS]]]]:MOD0;
 const GB=[{n:2,t:'ДК «Энергетик» (ныне филармония)',y:'1986',a:'улица Энгельса, 18'},{n:3,t:'Кинотеатр «Рубин»',y:'1970',a:'Набережный проспект, 56'},{n:5,t:'Сургутский горком',y:'1983–1985',a:'улица Энгельса, 8'},{n:6,t:'Центр культуры «Камертон»',y:'1990',nm:'Камертон'},{n:7,t:'ЗапСибЗНИИЭП (ныне корпус СурГУ)',y:'проект 1981–1990',a:'улица Энергетиков, 20'},{n:16,t:'Мозаика на здании музыкального колледжа',y:'~1970–1980-е',nm:'Сургутский музыкальный колледж'},{n:17,t:'Мозаика на здании политехнического колледжа',y:'~1970–1980-е',a:'улица 30 лет Победы, 26'}];
 let YR=[1950,2025],YMIN=1950,YMAX=2025;
 const YB=[[0, "до 1970", "#E6D3F0"], [1970, "1970-е", "#C5A3DD"], [1980, "1980-е", "#9E72C6"], [1990, "1990-е", "#7849A8"], [2000, "2000-е", "#4F2C82"], [2010, "2010-е и позже", "#2A1450"]];
 const FL={s:v=>'серия '+v,y:v=>v+' г. постройки'};
+function buildModF(){const f=$('modf');const L={gb:'«Город из бетона»',other:'Индивидуальные и прочие'};const ks=['gb',...MODT,'other'];MODS=new Set(ks);
+ f.innerHTML='<div class="g"><b>Серии</b>'+ks.map(k=>`<button aria-pressed="true" data-v="${esc(k)}">${esc(L[k]||k)}</button>`).join('')+'</div>';
+ f.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();const v=b.dataset.v,on=b.getAttribute('aria-pressed')==='true';if(on)MODS.delete(v);else MODS.add(v);b.setAttribute('aria-pressed',!on);paint()})}
 function yrCount(){let n=new Set();for(const y in CNT.y)if(+y>=YR[0]&&+y<=YR[1])CNT.y[y].forEach(a=>n.add(a));return n.size}
 function yrText(){const t=$('yrt');if(t)t.textContent=(YR[0]===YR[1]?YR[0]+' г.':YR[0]+'–'+YR[1])+' · '+yrCount()+' дом.'}
 function initYR(){const a=$('yr0'),b=$('yr1');if(!a)return;[a,b].forEach(i=>{i.min=YMIN;i.max=YMAX;i.step=1});a.value=YR[0];b.value=YR[1];
@@ -309,7 +315,7 @@ function cnt(k,v){return (CNT[k][v]||new Set()).size}
 function setSer(f){selS=f;const c=$('serchip');if(f){c.innerHTML=`<span>${esc(FL[f.k](f.v))} · ${cnt(f.k,f.v)} дом.</span><button aria-label="Сбросить подсветку">×</button>`;c.hidden=false;c.querySelector('button').onclick=()=>setSer(null)}else c.hidden=true;
   card.querySelectorAll('.ser').forEach(b=>{const on=!!f&&f.k===b.dataset.k&&String(f.v)===b.dataset.v;b.setAttribute('aria-pressed',on);b.textContent=FL[b.dataset.k](b.dataset.v)+(on?` · ${cnt(b.dataset.k,b.dataset.v)} дом.`:'')});paint()}
 function bldColor(){
-  if(ML.mod&&!selS)return ['case',MOD,'#7849A8',GREY];
+  if(ML.mod&&!selS)return ['case',MOD(),'#7849A8',GREY];
   if(ML.year&&!selS)return ['case',['all',['has','y'],['>=',['get','y'],YR[0]],['<',['get','y'],YR[1]+1]],['step',['get','y'],...YB.flatMap((b,i)=>i?[b[0],b[2]]:[b[2]])],GREY];
   if(selS)return selS.k==='y'?['case',['==',['to-number',['coalesce',['get','y'],0]],+selS.v],'#21335D',GREY]:['case',['==',['get','s'],selS.v],'#21335D',GREY];
   let c=ON.z?['match',['get','z'],...Object.entries(Z).flatMap(([n,z])=>[n,(!curZ||curZ===n)?z.c:GREY]),GREY]:GREY;
@@ -386,6 +392,7 @@ map.on('load',()=>{
  }).then(raw=>{
   const feats=[];raw.forEach(([d,p],i)=>{let y=d[0],x=d[1];const ring=[[x/1e5,y/1e5]];for(let k=2;k<d.length;k+=2){y+=d[k];x+=d[k+1];ring.push([x/1e5,y/1e5])}ring.push(ring[0]);
     {const g=GB.find(o=>o.a?o.a===p.a:o.nm===p.nm);if(g)p.gb=g.n}
+    if(MODX.includes(p.a))p.mx=1;p.mc=p.gb?'gb':MODT.includes(p.s)?p.s:'other';
     const f={type:'Feature',id:i,properties:p,geometry:{type:'Polygon',coordinates:[ring]}};feats.push(f);BLD.push(f);if(p.s&&p.s!=='Серия не указана')(CNT.s[p.s]=CNT.s[p.s]||new Set()).add(p.a||i);if(p.y)(CNT.y[Math.round(p.y)]=CNT.y[Math.round(p.y)]||new Set()).add(p.a||i);if(p.a)(ADG[p.a]=ADG[p.a]||[]).push(i)});
   map.getSource('bld').setData({type:'FeatureCollection',features:feats});
   {const ys=Object.keys(CNT.y).map(Number).filter(y=>y>=1900);YMIN=Math.min(...ys);YMAX=Math.max(...ys);YR=[YMIN,YMAX];initYR()}
@@ -465,7 +472,8 @@ addEventListener('hashchange',()=>{if(mapReady)route();else{const m=location.has
  document.addEventListener('click',e=>{if(!e.target.closest('.mlay')&&!pn.hidden){pn.hidden=true;b.setAttribute('aria-expanded',false)}});
  $('yleg').innerHTML=`<div class="yr"><b id="yrt"></b><div class="yrr"><input type="range" id="yr0" aria-label="С года"><input type="range" id="yr1" aria-label="По год"></div></div>`+YB.map(x=>`<span><i style="background:${x[2]}"></i>${x[1]}</span>`).join('');
  initYR();
- pn.querySelectorAll('input').forEach(i=>i.onchange=()=>{ML[i.dataset.m]=i.checked;if(i.checked&&(i.dataset.m==='mod'||i.dataset.m==='year')){const o=i.dataset.m==='mod'?'year':'mod';ML[o]=false;pn.querySelector(`[data-m=${o}]`).checked=false}$('yleg').hidden=!ML.year;paint()});}
+ pn.querySelectorAll('input').forEach(i=>i.onchange=()=>{ML[i.dataset.m]=i.checked;if(i.checked&&(i.dataset.m==='mod'||i.dataset.m==='year')){const o=i.dataset.m==='mod'?'year':'mod';ML[o]=false;pn.querySelector(`[data-m=${o}]`).checked=false}$('yleg').hidden=!ML.year;$('modf').hidden=!ML.mod;paint()});
+ buildModF();}
 scen='z';
 {const m=location.hash.match(/^#zona-2-([1-5])$/);if(m)curZ='2.'+m[1];if(location.hash&&!m)history.replaceState(null,'',location.pathname+location.search);syncSw()}
 get(R+'balance.json?v='+V).then(b=>{D.balance=D.balance||b;renderZ()});
