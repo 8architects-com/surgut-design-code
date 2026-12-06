@@ -10,7 +10,6 @@
 <meta name="description" content="Дизайн-код Сургута: схема зонирования, книги правил по зонам, баланс застройки. Предварительная версия для ознакомления.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../leaflet.css">
 <style>
 /* VOICE: спокойный городской справочник; все тексты — из альбома дизайн-кода
    IDEA: обложка альбома (тёмно-синий блок, серая полоса, градиентный треугольник) + схема зонирования
@@ -270,7 +269,7 @@ body.oncover nav.top{transform:translateY(130%);opacity:0;pointer-events:none}
   <div class="r"></div>
 <svg class="drifts" aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 52 C120 40 220 44 330 50 S560 60 700 50 S960 38 1100 46 S1340 58 1440 48 V90 H0Z" fill="#c9d2e6" opacity=".55"/><path d="M0 62 C160 54 300 58 420 60 S680 66 820 58 S1080 50 1240 58 S1400 64 1440 60 V90 H0Z" fill="#eef2f9"/></svg>
 </header>
-<nav class="top" aria-label="Разделы"><div class="wrap"><a href="#vvedenie">Введение</a><a href="#razdel-1">1. Новый образ Сургута</a><div class="dd"><a href="#razdel-2">2. Правила для внешнего облика ▾</a><div class="sub"><a href="#karta">Схема зонирования</a><a href="#knigi">Книги 2.1–2.5</a></div></div><a href="#razdel-3">3. Приоритетные территории</a><a href="#razdel-4">4. Исторические районы</a></div><span class="nfox" id="nfox" aria-hidden="true"><svg viewBox="0 0 23 13"><path d="M0.19666 1.24126L1.92548 1.16893C2.63156 0.684613 3.11191 0.763236 3.59333 0.75485C3.87897 0.443504 4.05549 0.200298 4.2042 -0.000976562C5.11782 1.14272 5.63882 2.67115 7.01461 3.38504C8.93279 4.37988 13.2324 3.2865 15.387 4.1849C19.0832 3.45423 20.1862 8.11917 22.9998 9.53438C21.6304 10.373 20.4055 10.0764 19.5347 9.4652C17.3811 7.95669 18.2509 7.43463 16.3081 5.37472C16.4269 5.78356 16.6216 6.23223 16.613 6.64107C16.6044 7.20401 16.2482 7.62018 16.2846 8.03741C16.337 8.62655 16.9051 8.8771 17.8626 9.23142C18.3108 10.2598 18.728 11.2997 19.0854 12.3596C19.0811 12.5682 19.064 12.7778 18.9153 12.9864C18.7163 13.0022 18.528 12.998 18.3365 12.999C18.3269 12.8261 18.4071 12.6447 18.5494 12.543C18.2915 11.8197 18.2113 11.1163 17.3822 10.3636C17.0281 10.0407 15.9059 9.75453 14.5204 9.44318L14.7162 9.60462C14.6895 9.98935 14.6606 10.3657 14.6253 10.7253L11.7122 12.9906L11.1109 12.9707C11.1409 12.8124 11.0435 12.6311 11.4287 12.5388L13.6432 10.4454L13.1489 9.10353C12.1037 8.7209 11.8619 7.9504 11.8994 7.04571C10.3802 7.34133 9.27406 7.9829 7.33341 7.92314C7.2489 7.76904 7.19113 7.5772 7.0467 7.51116C7.73459 9.18111 8.47812 10.8469 9.04619 12.5357C9.03763 12.6667 9.028 12.7977 8.93065 12.9288L8.17429 12.9351C8.07051 12.6898 8.35081 12.5462 8.44388 12.5063C8.04698 10.9223 6.84557 9.51132 5.65808 8.09926C4.37751 8.0395 3.24029 8.33303 2.10414 8.6297C1.61203 8.96306 1.16698 9.3677 0.757244 9.82896C0.483371 9.94951 0.19666 9.86879 0.00195312 9.80484C0.552909 9.26707 1.03326 8.74501 1.65375 8.19465C2.91507 7.64325 3.68319 7.4577 4.68561 7.09813C3.27024 5.36319 3.4917 3.62091 2.7332 2.76759C2.30634 2.28852 1.57351 2.26965 1.01186 1.98451C0.356063 1.6522 0.121773 1.36706 0.19773 1.24336V1.24126H0.19666Z" fill="#000"/></svg></span><svg class="ndrift" aria-hidden="true" viewBox="0 0 1440 16" preserveAspectRatio="none"><path d="M0 9 C90 4 170 6 260 8 S430 13 540 8 S760 3 880 7 S1080 13 1200 8 S1380 4 1440 7 V16 H0Z" fill="#fff"/></svg></nav>
+<nav class="top" aria-label="Разделы"><div class="wrap"><a href="#vvedenie">Введение</a><a href="#razdel-1">1. Новый образ Сургута</a><a href="#razdel-2">2. Правила для внешнего облика</a><a href="#razdel-3">3. Приоритетные территории</a><a href="#razdel-4">4. Исторические районы</a></div><span class="nfox" id="nfox" aria-hidden="true"><svg viewBox="0 0 23 13"><path d="M0.19666 1.24126L1.92548 1.16893C2.63156 0.684613 3.11191 0.763236 3.59333 0.75485C3.87897 0.443504 4.05549 0.200298 4.2042 -0.000976562C5.11782 1.14272 5.63882 2.67115 7.01461 3.38504C8.93279 4.37988 13.2324 3.2865 15.387 4.1849C19.0832 3.45423 20.1862 8.11917 22.9998 9.53438C21.6304 10.373 20.4055 10.0764 19.5347 9.4652C17.3811 7.95669 18.2509 7.43463 16.3081 5.37472C16.4269 5.78356 16.6216 6.23223 16.613 6.64107C16.6044 7.20401 16.2482 7.62018 16.2846 8.03741C16.337 8.62655 16.9051 8.8771 17.8626 9.23142C18.3108 10.2598 18.728 11.2997 19.0854 12.3596C19.0811 12.5682 19.064 12.7778 18.9153 12.9864C18.7163 13.0022 18.528 12.998 18.3365 12.999C18.3269 12.8261 18.4071 12.6447 18.5494 12.543C18.2915 11.8197 18.2113 11.1163 17.3822 10.3636C17.0281 10.0407 15.9059 9.75453 14.5204 9.44318L14.7162 9.60462C14.6895 9.98935 14.6606 10.3657 14.6253 10.7253L11.7122 12.9906L11.1109 12.9707C11.1409 12.8124 11.0435 12.6311 11.4287 12.5388L13.6432 10.4454L13.1489 9.10353C12.1037 8.7209 11.8619 7.9504 11.8994 7.04571C10.3802 7.34133 9.27406 7.9829 7.33341 7.92314C7.2489 7.76904 7.19113 7.5772 7.0467 7.51116C7.73459 9.18111 8.47812 10.8469 9.04619 12.5357C9.03763 12.6667 9.028 12.7977 8.93065 12.9288L8.17429 12.9351C8.07051 12.6898 8.35081 12.5462 8.44388 12.5063C8.04698 10.9223 6.84557 9.51132 5.65808 8.09926C4.37751 8.0395 3.24029 8.33303 2.10414 8.6297C1.61203 8.96306 1.16698 9.3677 0.757244 9.82896C0.483371 9.94951 0.19666 9.86879 0.00195312 9.80484C0.552909 9.26707 1.03326 8.74501 1.65375 8.19465C2.91507 7.64325 3.68319 7.4577 4.68561 7.09813C3.27024 5.36319 3.4917 3.62091 2.7332 2.76759C2.30634 2.28852 1.57351 2.26965 1.01186 1.98451C0.356063 1.6522 0.121773 1.36706 0.19773 1.24336V1.24126H0.19666Z" fill="#000"/></svg></span><svg class="ndrift" aria-hidden="true" viewBox="0 0 1440 16" preserveAspectRatio="none"><path d="M0 9 C90 4 170 6 260 8 S430 13 540 8 S760 3 880 7 S1080 13 1200 8 S1380 4 1440 7 V16 H0Z" fill="#fff"/></svg></nav>
 
 <section class="divider" id="vvedenie"><div class="wrap"><div><h2>Введение</h2><p>Цели, правовой статус, территориальные границы действия, основные принципы и порядок работы с документом.</p></div></div></section>
 
@@ -366,39 +365,6 @@ body.oncover nav.top{transform:translateY(130%);opacity:0;pointer-events:none}
 
 <section class="divider" id="razdel-2"><div class="wrap"><div class="num">2</div><div><h2>Правила для внешнего облика городской среды</h2></div></div></section>
 
-<section id="karta">
-  <div class="maphead"><div class="wrap">
-    <div><h2>Схема зонирования</h2></div>
-    <p style="margin:0">На схеме зонирования найдите зону, к которой относится территория проектирования и откройте <b>одноименную книгу</b> — в ней будут собраны все обязательные требования. Книги других зон читать не нужно.</p>
-  </div></div>
-  <div class="app">
-    <div class="mapwrap">
-      <div id="map" role="application" aria-label="Схема зонирования"></div>
-      <div class="search">
-        <input id="q" type="search" autocomplete="off" placeholder="Адрес или микрорайон" aria-label="Поиск адреса" aria-controls="sugg">
-        <ul class="sugg" id="sugg" role="listbox"></ul>
-      </div>
-      <div class="hint" id="hint">Загрузка…</div>
-    </div>
-    <aside id="panel" aria-live="polite"></aside>
-  </div>
-<div class="band" id="balans" style="background:var(--card)">
-  <div class="wrap">
-    <h2 style="font-size:clamp(22px,2.4vw,30px)">Баланс застройки по зонам</h2>
-    <p class="lead">Границы зон опираются на генеральный план и правила землепользования и застройки Сургута, а также на то, какая застройка в городе есть сейчас.</p>
-    <div class="balgrid">
-      <div><div class="rows" id="rows"></div><div class="leg" id="leg"></div></div>
-      <div>
-        <div class="tabs" id="tabs" role="group" aria-label="Зона"></div>
-        <div class="fig"><svg id="ring" role="img" aria-label="Баланс застройки зоны"></svg></div>
-        <div id="ringtxt"></div>
-      </div>
-    </div>
-    <p class="note" style="max-width:80ch">Для каждого микрорайона определили, какой тип застройки занимает в нём больше всего земли: советские многоквартирные дома, новые многоквартирные дома, частные дома или производство и склады. По этому типу микрорайон и отнесли к зоне. Если двух типов было примерно поровну, микрорайон разделили на части, и каждая часть получила свою зону.</p>
-  </div>
-</div>
-</section>
-
 <section class="band" id="knigi">
   <div class="wrap">
     <h2>Книги раздела 2</h2>
@@ -415,35 +381,7 @@ body.oncover nav.top{transform:translateY(130%);opacity:0;pointer-events:none}
 
 <section class="divider" id="razdel-3"><div class="wrap"><div class="num">3</div><div><h2>Приоритетные территории</h2><p id="r3t"></p></div></div></section>
 
-<section id="uzly">
-  <div class="maphead"><div class="wrap">
-    <div><h2>Схема приоритетных территорий</h2></div>
-    <p style="margin:0" id="p3t"></p>
-  </div></div>
-  <div class="app">
-    <div class="mapwrap">
-      <div id="map3" class="mmap" role="application" aria-label="Схема приоритетных территорий"></div>
-      <div class="hint">Нажмите на узел или улицу</div>
-    </div>
-    <aside id="p3" aria-live="polite"></aside>
-  </div>
-</section>
-
 <section class="divider" id="razdel-4"><div class="wrap"><div class="num">4</div><div><h2>Рекомендации для исторических районов</h2><p id="r4t"></p></div></div></section>
-
-<section id="rayony">
-  <div class="maphead"><div class="wrap">
-    <div><h2>Схема исторических районов</h2></div>
-    <p style="margin:0" id="p4t"></p>
-  </div></div>
-  <div class="app">
-    <div class="mapwrap">
-      <div id="map4" class="mmap" role="application" aria-label="Схема исторических районов"></div>
-      <div class="hint">Нажмите на район</div>
-    </div>
-    <aside id="p4" aria-live="polite"></aside>
-  </div>
-</section>
 
 <footer class="band">
   <div class="wrap">
@@ -458,14 +396,12 @@ body.oncover nav.top{transform:translateY(130%);opacity:0;pointer-events:none}
     <a href="#vvedenie">Введение</a>
     <a href="#razdel-1"><i>1</i>Новый образ Сургута</a>
     <a href="#razdel-2"><i>2</i>Правила для внешнего облика городской среды</a>
-    <div class="msub"><a href="#karta">Схема зонирования</a><a href="#knigi">Книги 2.1–2.5</a></div>
     <a href="#razdel-3"><i>3</i>Приоритетные территории</a>
     <a href="#razdel-4"><i>4</i>Рекомендации для исторических районов</a>
   </nav>
 </div>
 <button class="totop" id="totop" aria-label="Наверх">↑</button>
 
-<script src="../leaflet.js"></script>
 <script>
 {
 const Z={
@@ -532,280 +468,8 @@ $('struct').innerHTML=SECS.map(([n,t,k,d,ch])=>`<div class="sec"><div class="vol
  `<div class="sec"><div class="vol" style="background:linear-gradient(#cfd3de,#8790a8)"><b>П</b>Приложения</div><div><div class="chips"><span>Приложение 1. Как разрабатывался дизайн-код</span><span>Приложение 2. Каталоги</span></div></div></div>`;
 $('r3t').textContent=R3;$('r4t').textContent=R4;
 $('books').innerHTML=Object.entries(Z).map(([n,z])=>`<button class="book" data-z="${n}"><img src="${bookImg(n)}" alt=""><span class="n" style="color:${z.c}">Книга ${n}</span><h3 style="color:${z.c}">${z.t}</h3><p>${z.s}</p><span class="ha"><b style="color:${z.c}">${z.pct}%</b><span>${z.dl}</span></span></button>`).join('');
-document.querySelectorAll('.book').forEach(b=>b.onclick=()=>{location.hash='zona-2-'+b.dataset.z.slice(2)});
+document.querySelectorAll('.book').forEach(b=>b.onclick=()=>{location.href='../#zona-2-'+b.dataset.z.slice(2)});
 
-/* баланс */
-let curZ='2.1';
-function pct(z){const b=BAL[z],t=Object.values(b).reduce((a,v)=>a+v,0);return K.map(([k])=>[k,b[k]/t*100,b[k]])}
-function order(z){const p=pct(z),d=Z[z].dom;return [p.find(x=>x[0]===d),...p.filter(x=>x[0]!==d).sort((a,b)=>b[1]-a[1])]}
-function rows(){
-  $('rows').innerHTML=Object.keys(Z).map(z=>`<div class="r${z===curZ?'':' dim'}" data-z="${z}"><b>Книга ${z}</b><div class="bar">${order(z).map(([k,p,ha])=>`<i style="width:${p}%;background:${KC[k]}" data-t="${esc(KN[k])}: ${Math.round(p)}% · ${Math.round(ha)} га"></i>`).join('')}</div></div>`).join('');
-  $('rows').querySelectorAll('.r').forEach(r=>r.onclick=()=>{curZ=r.dataset.z;drawAll()});
-  $('rows').querySelectorAll('i').forEach(i=>{i.onmousemove=e=>showTip(e,esc(i.dataset.t));i.onmouseleave=hideTip});
-}
-$('leg').innerHTML=K.map(([k,n,c])=>`<span><i class="dot" style="background:${c}"></i>${n}</span>`).join('');
-function tabs(){$('tabs').innerHTML=Object.keys(Z).map(z=>`<button aria-pressed="${z===curZ}" data-z="${z}"><i class="dot" style="background:${Z[z].c}"></i>${z}</button>`).join('');$('tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{curZ=b.dataset.z;drawAll()})}
-const ring=$('ring');
-function drawRing(){
-  if(!BAL[curZ])return;
-  const W=ring.clientWidth,H=ring.clientHeight,cx=W/2,cy=H/2,R=Math.min(W,H)/2-6,r=R*.62;
-  let a0=-Math.PI/2,s='';
-  const P=(rr,a)=>`${(cx+rr*Math.cos(a)).toFixed(1)} ${(cy+rr*Math.sin(a)).toFixed(1)}`;
-  for(const [k,p,ha] of order(curZ)){
-    if(p<=0)continue;const a1=a0+p/100*2*Math.PI-0.004,lg=a1-a0>Math.PI?1:0;
-    s+=`<path d="M${P(R,a0)}A${R} ${R} 0 ${lg} 1 ${P(R,a1)}L${P(r,a1)}A${r} ${r} 0 ${lg} 0 ${P(r,a0)}Z" fill="${KC[k]}" data-t="${esc(KN[k])}: ${Math.round(p)}% · ${Math.round(ha)} га"/>`;
-    a0=a1+0.004;
-  }
-  const z=Z[curZ];
-  s+=`<text x="${cx}" y="${cy+R*.12}" text-anchor="middle" font-size="${Math.round(R*.42)}" font-weight="800" fill="${z.dom==='soc'?'#C9668A':z.c}">${z.pct}%</text><text x="${cx}" y="${cy+R*.34}" text-anchor="middle" font-size="13" fill="#5d6377">${esc(z.dl)}</text>`;
-  ring.innerHTML=s;
-  ring.querySelectorAll('path').forEach(p=>{p.onmousemove=e=>showTip(e,esc(p.dataset.t));p.onmouseleave=hideTip});
-  $('ringtxt').innerHTML=`<p style="margin-top:12px"><b style="color:${z.c}">Книга ${curZ}. ${z.t}</b><br>${z.s}</p>`;
-}
-const ro=new ResizeObserver(drawRing);ro.observe(ring);
-function drawAll(){rows();tabs();drawRing()}
-
-/* геометрия */
-function pip(pt,ring){let x=pt[0],y=pt[1],c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
-function inGeom(pt,g){const polys=g.type==='Polygon'?[g.coordinates]:g.type==='MultiPolygon'?g.coordinates:[];return polys.some(p=>pip(pt,p[0])&&!p.slice(1).some(h=>pip(pt,h)))}
-function find(fc,pt){return fc?fc.features.find(f=>inGeom(pt,f.geometry)):null}
-
-/* панель */
-const panel=$('panel');
-const regList=`<p style="font-size:15px;margin-top:10px"><b>Что регламентирует каждая книга</b></p><ul class="reg">${REG.map(r=>`<li>${r}</li>`).join('')}</ul>`;
-function home(){
-  panel.innerHTML=`<h3 style="font-size:22px;margin-bottom:6px">Как пользоваться разделом</h3><p style="font-size:15px;color:var(--mut)">На схеме зонирования найдите зону, к которой относится территория проектирования и откройте одноименную книгу.</p>`+
-  Object.entries(Z).map(([n,z])=>`<button class="zbtn" data-z="${n}"><img src="${bookImg(n)}" alt=""><span><b style="color:${z.c}">Книга ${n}</b>${z.t}</span></button>`).join('')+
-  `<div class="legend"><span><i style="border-color:#171C59"></i>Граница действия дизайн-кода</span><span><i style="border-color:#333;border-top-style:dashed"></i>Граница города Сургут</span><span><i style="border-color:#555;border-top-style:dotted"></i>Исторические районы</span><span><i style="border-color:#21335D;border-top-width:3px"></i>Городские узлы</span></div>`;
-  panel.querySelectorAll('.zbtn').forEach(b=>b.onclick=()=>{location.hash='zona-2-'+b.dataset.z.slice(2)});
-}
-function mini(bal){if(!bal)return'';const e=K.filter(([k])=>bal[k]>0);return `<div class="mini">${e.map(([k,,c])=>`<i style="width:${bal[k]}%;background:${c}"></i>`).join('')}</div><div class="note" style="margin-top:0">${e.sort((a,b)=>bal[b[0]]-bal[a[0]]).slice(0,3).map(([k])=>`${esc(KN[k])} ${bal[k]}%`).join(' · ')}</div>`}
-function backBtn(){$('bk').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);reset();home();if(marker){marker.remove();marker=null}if(hl){hl.remove();hl=null}}}
-const head=(n,z)=>`<div class="top"><img src="${bookImg(n)}" alt=""><div><small style="color:${z.c}">Книга ${n}</small><h3 style="color:${z.c}">${z.t}</h3></div></div>`;
-function showPlace(pt,p,label){
-  p=p||{};
-  const zf=find(ZG,pt),zn=p.z||(zf&&zf.properties.z);
-  if(!zn){
-    panel.innerHTML=`<button class="back" id="bk">← Все зоны</button><div class="res"><div class="body"><h3 style="font-size:20px;margin-bottom:8px">Эту территорию дизайн-код пока не регулирует</h3><p style="font-weight:600;margin-bottom:14px;color:var(--mut)">Точка находится вне зоны действия дизайн-кода.</p><h4 style="margin:0 0 6px">Зона действия дизайн-кода</h4><p>Дизайн-код охватывает всю территорию городской застройки Сургута, включая производственные зоны.</p><p>Документ не регламентирует территории садоводческих некоммерческих товариществ (СНТ).</p><p>По мере расширения городской застройки границы действия дизайн-кода могут быть увеличены.</p></div></div>`;
-    backBtn();return;
-  }
-  const z=Z[zn];
-  const df=find(DATA.districts,pt),cf=find(DATA.cores,pt),nf=find(DATA.nodes,pt),mk=find(DATA.mkr,pt);
-  const st=p.a?p.a.replace(/,\s*[^,]*$/,''):'';
-  const main=MAIN.includes(st),ent=ENTR.includes(st);
-  const facts=[];
-  if(p.y)facts.push(`${Math.round(p.y)} г. постройки`);
-  if(p.f)facts.push(`${Math.round(p.f)} эт.`);
-  if(p.s&&p.s!=='Серия не указана')facts.push(`серия ${esc(p.s)}`);
-  if(mk)facts.push(`мкр ${esc(mk.properties.n)}`);
-  let also='';
-  if(nf||main||ent){
-    const what=nf?`<b>Узел ${nf.properties.i}. ${esc(nf.properties.n)}</b><br>Городские узлы. Семь городских мест притяжения`:main?`<b>Главные улицы</b><br>Здесь проходит повседневная жизнь города, поэтому здесь самые внимательные решения по фасадам, витринам и благоустройству.`:`<b>Въезды в город</b><br>Первое, что видит гость, поэтому они должны быть представительными.`;
-    also+=`<div class="also"><h4><span class="tag">Раздел 3</span>Приоритетные территории</h4><p>${what}</p></div>`;
-  }
-  if(df)also+=`<div class="also"><h4><span class="tag">Раздел 4</span>Район ${df.properties.i}. ${esc(df.properties.n)}</h4>${cf?`<p><b>Ядро района.</b> В каждом районе выделено ядро — территория, где проекты должны транслировать уникальный образ места.</p>`:''}</div>`;
-  panel.innerHTML=`<button class="back" id="bk">← Все зоны</button>
-  <div class="res">${head(zn,z)}
-  <div class="body">${label?`<div class="addr">${esc(label)}</div>`:''}${facts.length?`<div class="facts">${facts.map(f=>`<span>${f}</span>`).join('')}</div>`:''}
-  <p style="font-size:15px">${z.s}</p>${regList}${also}
-  ${mk&&mk.properties.bal?`<div class="also"><h4>Баланс застройки микрорайона ${esc(mk.properties.n)}</h4>${mini(JSON.parse(mk.properties.bal))}</div>`:''}
-  </div></div>`;
-  backBtn();
-}
-home();
-
-/* карта */
-const HP={};
-function hatch(z){if(HP[z])return HP[z];const c=document.createElement('canvas'),n=9;c.width=c.height=n;const x=c.getContext('2d');
-  x.fillStyle=Z[z].f;x.globalAlpha=.28;x.fillRect(0,0,n,n);x.globalAlpha=1;x.strokeStyle=Z[z].c;x.lineWidth=1.3;x.beginPath();
-  for(const o of [-n,0,n]){x.moveTo(o,n);x.lineTo(o+n,0)}x.stroke();
-  return HP[z]=x.createPattern(c,'repeat')}
-const get=n=>fetch(n).then(r=>{if(!r.ok)throw new Error(n);return r.json()});
-let marker=null,zoneLayer=null,hl=null;
-const files=['frame','zones','border','water','rivers','forest','streets','city','mkr','districts','cores','nodes','balance','labels','wlabels','prio'];
-let loaded=0;const prog=()=>{loaded++;$('hint').textContent=loaded<files.length+1?`Загрузка… ${loaded}/${files.length+1}`:'Нажмите на здание или участок'};
-map=L.map('map',{zoomControl:false,attributionControl:true,preferCanvas:true,maxZoom:18,zoomSnap:.25,wheelPxPerZoomLevel:90,maxBoundsViscosity:1});
-L.control.zoom({position:'bottomright'}).addTo(map);map.attributionControl.setPrefix(false).addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>');
-const rend=L.canvas({padding:.3});
-[['base',300],['zones',340],['roads',360],['lines',380],['bld',390],['labels',420],['top',430]].forEach(([n,z])=>map.createPane(n).style.zIndex=z);
-map.getPane('labels').style.pointerEvents='none';
-let FB=null;
-function fitLimits(){if(!FB)return;const mz=map.getBoundsZoom(FB,true);map.setMinZoom(Math.max(10,Math.ceil(mz*4)/4));if(map.getZoom()<map.getMinZoom())map.setZoom(map.getMinZoom())}
-
-function startMap(){if(startMap.done)return;startMap.done=1;
-Promise.all(files.map(n=>get('../'+n+'.json').then(j=>{DATA[n]=j;prog();return j}))).then(()=>{
-  BAL=DATA.balance;drawAll();ZG=DATA.zones;
-  const f=DATA.frame;FB=L.latLngBounds([f[1],f[0]],[f[3],f[2]]);
-  map.setMaxBounds(FB);
-  L.geoJSON(DATA.forest,{pane:'base',renderer:rend,interactive:false,style:{stroke:false,fillColor:'#DCE6D3',fillOpacity:1}}).addTo(map);
-  L.geoJSON(DATA.water,{pane:'base',renderer:rend,interactive:false,style:{stroke:false,fillColor:'#C4DDEE',fillOpacity:1}}).addTo(map);
-  L.geoJSON(DATA.rivers,{pane:'base',renderer:rend,interactive:false,style:{color:'#C4DDEE',weight:1.6}}).addTo(map);
-  zoneLayer=L.geoJSON(ZG,{pane:'zones',renderer:rend,interactive:false,style:f=>({color:Z[f.properties.z].c,weight:1.2,fillColor:Z[f.properties.z].f,fillOpacity:.88})}).addTo(map);
-  const sw={1:3.2,2:1.8,3:.8};
-  L.geoJSON(DATA.streets,{pane:'roads',renderer:rend,interactive:false,style:f=>({color:'#fff',weight:sw[f.properties.c],opacity:.95})}).addTo(map);
-  L.geoJSON(DATA.districts,{pane:'lines',renderer:rend,interactive:false,style:{color:'#555',weight:1,dashArray:'2 3',fill:false}}).addTo(map);
-  L.geoJSON(DATA.nodes,{pane:'lines',renderer:rend,interactive:false,style:{color:'#21335D',weight:2.2,fillColor:'#21335D',fillOpacity:.08}}).addTo(map);
-  L.geoJSON(DATA.border,{pane:'lines',renderer:rend,interactive:false,style:{color:'#171C59',weight:2,fill:false}}).addTo(map);
-  L.geoJSON(DATA.city,{pane:'lines',renderer:rend,interactive:false,style:{color:'#333',weight:1.2,dashArray:'6 4'}}).addTo(map);
-  fitLimits();
-  map.fitBounds(L.geoJSON(DATA.border).getBounds(),{padding:[10,10]});
-  map.on('click',e=>{const b=bldAt(e.latlng);b?pickB(b):pick(e.latlng)});
-  map.on('moveend',labels);addEventListener('resize',fitLimits);
-  labels();route();
-  setTimeout(miniMaps,0);
-  return get('../buildings.json');
-}).then(b=>{prog();buildBld(b)}).catch(err=>{$('hint').textContent='Не удалось загрузить данные карты. Обновите страницу.';console.error(err)});}
-{const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();startMap()}},{rootMargin:'1200px 0px'});['karta','uzly','rayony'].forEach(id=>io.observe(document.getElementById(id)));if(/^#(zona|karta|uzly|rayony)/.test(location.hash))startMap();addEventListener('hashchange',()=>{if(/^#zona/.test(location.hash))startMap()});}
-
-/* карты разделов 3 и 4 */
-function baseMap(id){
-  const m=L.map(id,{zoomControl:false,attributionControl:true,preferCanvas:true,maxZoom:17,zoomSnap:.25,wheelPxPerZoomLevel:90,maxBoundsViscosity:1});
-  L.control.zoom({position:'bottomright'}).addTo(m);m.attributionControl.setPrefix(false).addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>');
-  const r=L.canvas({padding:.3});
-  [['base',300],['roads',360],['lines',380],['top',400],['labels',420]].forEach(([n,z])=>m.createPane(n).style.zIndex=z);
-  m.getPane('labels').style.pointerEvents='none';
-  m.setMaxBounds(FB);
-  L.geoJSON(DATA.forest,{pane:'base',renderer:r,interactive:false,style:{stroke:false,fillColor:'#DCE6D3',fillOpacity:1}}).addTo(m);
-  L.geoJSON(DATA.water,{pane:'base',renderer:r,interactive:false,style:{stroke:false,fillColor:'#C4DDEE',fillOpacity:1}}).addTo(m);
-  L.geoJSON(DATA.rivers,{pane:'base',renderer:r,interactive:false,style:{color:'#C4DDEE',weight:1.6}}).addTo(m);
-  const sw={1:3.2,2:1.8,3:.8};
-  L.geoJSON(DATA.streets,{pane:'roads',renderer:r,interactive:false,style:f=>({color:'#fff',weight:sw[f.properties.c],opacity:.95})}).addTo(m);
-  L.geoJSON(DATA.border,{pane:'lines',renderer:r,interactive:false,style:{color:'#171C59',weight:2,fill:false}}).addTo(m);
-  L.geoJSON(DATA.city,{pane:'lines',renderer:r,interactive:false,style:{color:'#333',weight:1.2,dashArray:'6 4'}}).addTo(m);
-  const fit=()=>{const mz=m.getBoundsZoom(FB,true);m.setMinZoom(Math.max(10,Math.ceil(mz*4)/4))};fit();addEventListener('resize',fit);
-  const home=()=>m.fitBounds(L.geoJSON(DATA.border).getBounds(),{padding:[10,10]});home();
-  const lay=L.layerGroup().addTo(m);const lab=()=>labelsOn(m,lay,false);m.on('moveend',lab);
-  return {m,r,lab,home};
-}
-function tagL(m,ll,txt,cls){return L.marker(ll,{pane:'labels',interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="lbl ${cls}" style="position:absolute;transform:translate(-50%,-50%)">${esc(txt)}</div>`})}).addTo(m)}
-function lineDist(m,layer,ll){const p=m.latLngToLayerPoint(ll);let d=1e9;layer.eachLayer(l=>{const g=l.getLatLngs();const rings=Array.isArray(g[0])?g:[g];for(const ring of rings)for(let i=1;i<ring.length;i++)d=Math.min(d,L.LineUtil.pointToSegmentDistance(p,m.latLngToLayerPoint(ring[i-1]),m.latLngToLayerPoint(ring[i])))});return d}
-function miniMaps(){
-  $('p3t').textContent=R3;$('p4t').textContent=R4;
-  const TXT={n:'Городские узлы. Семь городских мест притяжения',m:'Здесь проходит повседневная жизнь города, поэтому здесь самые внимательные решения по фасадам, витринам и благоустройству.',e:'Первое, что видит гость, поэтому они должны быть представительными.'};
-  const GRP={n:'Городские узлы',m:'Главные улицы',e:'Въезды в город'};
-  /* раздел 3 */
-  {const {m,r,lab,home}=baseMap('map3');const P=$('p3');
-   const items=[];
-   L.geoJSON(DATA.nodes,{pane:'lines',renderer:r,interactive:false,style:{color:'#21335D',weight:2.4,fillColor:'#21335D',fillOpacity:.15},onEachFeature:(f,l)=>items.push({k:'n',i:f.properties.i,name:'Узел '+f.properties.i+'. '+f.properties.n,l})}).addTo(m);
-   L.geoJSON(DATA.prio,{pane:'lines',renderer:r,interactive:false,style:f=>f.properties.t==='m'?{color:'#22315B',weight:5,opacity:.9}:{color:'#6A7BA6',weight:4,opacity:.9,dashArray:'8 5'},onEachFeature:(f,l)=>items.push({k:f.properties.t,name:f.properties.name,l})}).addTo(m);
-   items.filter(o=>o.k==='n').forEach(o=>tagL(m,o.l.getBounds().getCenter(),'Узел '+o.i,'n'));
-   lab();
-   let hl=null;
-   const list=()=>{P.innerHTML=`<h3 style="font-size:22px;margin-bottom:6px">Приоритетные территории</h3><p style="font-size:15px;color:var(--mut)">Въезды в город, главные улицы и семь городских узлов. Это места, которые видит каждый житель и гость.</p>`+
-     ['n','m','e'].map(k=>`<div class="grp">${GRP[k]}</div>`+items.map((o,x)=>o.k!==k?'':`<button class="nbtn" data-x="${x}">${k==='n'?`<span class="ic">${o.i}</span>`:`<span class="ln" style="background:${k==='m'?'#22315B':'repeating-linear-gradient(90deg,#6A7BA6 0 6px,transparent 6px 9px)'}"></span>`}<span>${esc(k==='n'?o.name.replace(/^Узел \d+\. /,''):o.name)}</span></button>`).join('')).join('')+
-     `<div class="legend"><span><i style="border-color:#171C59"></i>Граница действия дизайн-кода</span><span><i style="border-color:#333;border-top-style:dashed"></i>Граница города Сургут</span></div>`;
-     P.querySelectorAll('.nbtn').forEach(b=>b.onclick=()=>pickI(items[+b.dataset.x]))};
-   const pickI=o=>{if(hl)hl.remove();
-     hl=L.geoJSON(o.l.toGeoJSON(),{pane:'top',renderer:r,interactive:false,style:{color:'#F46643',weight:o.k==='n'?3.5:7,opacity:.95,fill:false}}).addTo(m);
-     m.flyToBounds(o.l.getBounds(),{padding:[60,60],maxZoom:o.k==='n'?15.5:14,duration:.6});
-     P.innerHTML=`<button class="back" id="bk3">← Все приоритетные территории</button><div class="res"><div class="top" style="grid-template-columns:minmax(0,1fr)"><div><h3 style="color:#21335D">${esc(o.name)}</h3></div></div><div class="body"><p>${TXT[o.k]}</p></div></div>`;
-     $('bk3').onclick=()=>{if(hl){hl.remove();hl=null}list();home()}};
-   m.on('click',e=>{const pt=[e.latlng.lng,e.latlng.lat];let best=null,bd=14;
-     for(const o of items){if(o.k==='n'){if(inGeom(pt,o.l.feature.geometry)){best=o;break}}else{const d=lineDist(m,o.l,e.latlng);if(d<bd){bd=d;best=o}}}
-     if(best)pickI(best)});
-   list();
-  }
-  /* раздел 4 */
-  {const {m,r,lab,home}=baseMap('map4');const P=$('p4');
-   const PAL=['#8B7A3A','#A6192E','#21335D','#6A7BA6','#B07B2C','#5E7F5A','#7D5A8C','#3E7C8C'];
-   const col=i=>PAL[(i-1)%8];
-   const items=[];
-   L.geoJSON(DATA.districts,{pane:'lines',renderer:r,interactive:false,style:f=>({color:col(f.properties.i),weight:2,dashArray:'5 4',fillColor:col(f.properties.i),fillOpacity:.1}),onEachFeature:(f,l)=>items.push({i:f.properties.i,n:f.properties.n,l})}).addTo(m);
-   L.geoJSON(DATA.cores,{pane:'lines',renderer:r,interactive:false,style:{color:'#A6192E',weight:1.6,fillColor:'#A6192E',fillOpacity:.35}}).addTo(m);
-   items.sort((a,b)=>a.i-b.i);
-   items.forEach(o=>tagL(m,o.l.getBounds().getCenter(),o.i+'. '+o.n,'d'));
-   lab();
-   let hl=null;
-   const list=()=>{P.innerHTML=`<h3 style="font-size:22px;margin-bottom:6px">Исторические районы</h3><p style="font-size:15px;color:var(--mut)">Восемь районов со своим характером и историей. В каждом районе выделено ядро — территория, где проекты должны транслировать уникальный образ места.</p>`+
-     items.map((o,x)=>`<button class="nbtn" data-x="${x}"><span class="ic" style="background:${col(o.i)}">${o.i}</span><span>${esc(o.n)}</span></button>`).join('')+
-     `<div class="legend"><span><i style="border-color:#8B7A3A;border-top-style:dashed"></i>Граница исторического района</span><span><i style="border-color:#A6192E;border-top-width:6px"></i>Ядро района</span><span><i style="border-color:#171C59"></i>Граница действия дизайн-кода</span></div>`;
-     P.querySelectorAll('.nbtn').forEach(b=>b.onclick=()=>pickI(items[+b.dataset.x]))};
-   const pickI=o=>{if(hl)hl.remove();
-     hl=L.geoJSON(o.l.toGeoJSON(),{pane:'top',renderer:r,interactive:false,style:{color:'#14182b',weight:3.5,fill:false}}).addTo(m);
-     m.flyToBounds(o.l.getBounds(),{padding:[40,40],duration:.6});
-     const core=DATA.cores.features.some(c=>c.properties.n&&c.properties.n.replace('ё','е')===o.n.replace('ё','е'));
-     P.innerHTML=`<button class="back" id="bk4">← Все районы</button><div class="res"><div class="top" style="grid-template-columns:42px minmax(0,1fr)"><span class="ic" style="width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px;background:${col(o.i)}">${o.i}</span><div><h3>${esc(o.n)}</h3></div></div><div class="body">${core?`<p><b>Ядро района.</b> В каждом районе выделено ядро — территория, где проекты должны транслировать уникальный образ места.</p>`:''}</div></div>`;
-     $('bk4').onclick=()=>{if(hl){hl.remove();hl=null}list();home()}};
-   m.on('click',e=>{const pt=[e.latlng.lng,e.latlng.lat];const o=items.find(o=>inGeom(pt,o.l.feature.geometry));if(o)pickI(o)});
-   list();
-  }
-}
-
-/* подписи улиц, воды и узлов, без наложений */
-const labelLayer=L.layerGroup().addTo(map);
-function labels(){labelsOn(map,labelLayer,true)}
-function labelsOn(map,labelLayer,showNodes){
-  labelLayer.clearLayers();if(!DATA.labels)return;
-  const z=map.getZoom(),b=map.getBounds().pad(.05),placed=[];
-  const fits=(x,y,w,h)=>{for(const p of placed)if(Math.abs(p[0]-x)*2<p[2]+w&&Math.abs(p[1]-y)*2<p[3]+h)return false;placed.push([x,y,w,h]);return true};
-  const add=(ll,txt,cls,ang,w,h)=>{const pt=map.latLngToContainerPoint(ll);const r=Math.abs(ang)*Math.PI/180,bw=w*Math.cos(r)+h*Math.sin(r),bh=w*Math.sin(r)+h*Math.cos(r);
-    if(!fits(pt.x,pt.y,bw+6,bh+6))return;
-    labelLayer.addLayer(L.marker(ll,{pane:'labels',interactive:false,keyboard:false,icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="lbl ${cls}" style="position:absolute;transform:translate(-50%,-50%) rotate(${ang}deg)">${esc(txt)}</div>`})}))};
-  if(showNodes&&DATA.nodes&&z>=12.5)for(const f of DATA.nodes.features){const c=L.geoJSON(f).getBounds().getCenter();if(b.contains(c))add(c,'Узел '+f.properties.i,'n',0,50,12)}
-  for(const [n,y,x] of DATA.wlabels){const ll=L.latLng(y,x);if((z>=12||n==='Обь')&&b.contains(ll))add(ll,n,'w',0,n.length*6.6,13)}
-  const lv=z>=15.5?3:z>=14?2:z>=12.5?1:0;
-  for(const c of [1,2,3]){if(c>lv)break;for(const [n,cc,y,x,a] of DATA.labels){if(cc!==c)continue;const ll=L.latLng(y,x);if(b.contains(ll))add(ll,n,c===1?'c1':'',a,n.length*(c===1?6.8:6.2),12)}}
-}
-
-/* здания */
-const CELLS={},CS=0.01;let ADDR=[];const SEEN=new Set();
-function buildBld(raw){
-  for(const [d,p] of raw){const ll=[];let y=d[0],x=d[1];ll.push([y/1e5,x/1e5]);for(let i=2;i<d.length;i+=2){y+=d[i];x+=d[i+1];ll.push([y/1e5,x/1e5])}
-    let cy=0,cx=0;ll.forEach(q=>{cy+=q[0];cx+=q[1]});cy/=ll.length;cx/=ll.length;
-    const o={ll,p,c:[cy,cx]};const key=Math.floor(cy/CS)+':'+Math.floor(cx/CS);(CELLS[key]=CELLS[key]||[]).push(o);
-    if(p.a&&!SEEN.has(p.a)){SEEN.add(p.a);ADDR.push({o,lab:p.a,n:norm(p.a)})}}
-  for(const m of DATA.mkr.features){const g=L.geoJSON(m).getBounds().getCenter();ADDR.push({mk:m,lab:'микрорайон '+m.properties.n,n:norm('мкр '+m.properties.n),c:[g.lat,g.lng]})}
-  map.on('moveend',showCells);showCells();
-}
-const shown={};
-function showCells(){
-  const on=map.getZoom()>=14.5,b=map.getBounds().pad(.2),need={};
-  if(on){for(let y=Math.floor(b.getSouth()/CS);y<=Math.floor(b.getNorth()/CS);y++)for(let x=Math.floor(b.getWest()/CS);x<=Math.floor(b.getEast()/CS);x++)need[y+':'+x]=1}
-  for(const k in shown)if(!need[k]){shown[k].remove();delete shown[k]}
-  for(const k in need)if(!shown[k]&&CELLS[k]){const g=L.layerGroup(CELLS[k].map(o=>{const z=Z[o.p.z];const pl=L.polygon(o.ll,{pane:'bld',renderer:rend,color:z.c,weight:.6,fillColor:z.c,fillOpacity:.55,interactive:false});return pl}));g.addTo(map);shown[k]=g}
-}
-function hilite(ll){if(hl)hl.remove();hl=L.polygon(ll,{pane:'top',renderer:rend,color:'#14182b',weight:3,fill:false,interactive:false}).addTo(map)}
-function bldAt(L0){if(map.getZoom()<14.5)return null;const cy=Math.floor(L0.lat/CS),cx=Math.floor(L0.lng/CS),pt=[L0.lat,L0.lng];for(let y=cy-1;y<=cy+1;y++)for(let x=cx-1;x<=cx+1;x++)for(const o of CELLS[y+':'+x]||[])if(pip(pt,o.ll))return o;return null}
-function pickB(o){hilite(o.ll);if(marker)marker.remove();marker=null;showPlace([o.c[1],o.c[0]],o.p,o.p.a||o.p.nm||'')}
-function pick(ll){if(hl)hl.remove();hl=null;if(marker)marker.remove();marker=L.circleMarker(ll,{pane:'top',radius:8,color:'#14182b',weight:3,fillColor:'#fff',fillOpacity:1}).addTo(map);showPlace([ll.lng,ll.lat],null,'')}
-
-/* поиск */
-const STOP=new Set('улица ул проспект пр-кт пр просп шоссе ш тракт бульвар б-р переулок пер проезд площадь пл дом д мкр микрорайон г сургут'.split(' '));
-function norm(s){return s.toLowerCase().replace(/ё/g,'е').split(/[\s.,]+/).filter(w=>w&&!STOP.has(w)).join(' ')}
-const q=$('q'),sg=$('sugg');let hits=[],sel=-1;
-q.addEventListener('input',()=>{
-  const t=norm(q.value);sel=-1;
-  if(t.length<2||!ADDR.length){sg.innerHTML='';hits=[];return}
-  const parts=t.split(' ');
-  hits=ADDR.filter(a=>parts.every(p=>a.n.split(' ').some(w=>w.startsWith(p))||(/\d/.test(p)&&a.n.includes(p)))).sort((a,b)=>(a.mk?0:1)-(b.mk?0:1)||a.lab.length-b.lab.length).slice(0,8);
-  sg.innerHTML=hits.length?hits.map((h,i)=>{const z=h.mk?null:Z[h.o.p.z];return `<li role="option" data-i="${i}" aria-selected="false"><i class="dot" style="background:${z?z.c:'#21335D'}"></i>${esc(h.lab)}<small>${z?'книга '+h.o.p.z:'микрорайон'}</small></li>`}).join(''):'<li style="cursor:default;color:var(--mut)">Адрес не найден. Нажмите на здание на карте.</li>';
-  sg.querySelectorAll('li[data-i]').forEach(li=>li.onclick=()=>go(hits[+li.dataset.i]));
-});
-q.addEventListener('keydown',e=>{
-  const li=sg.querySelectorAll('li[data-i]');if(!li.length)return;
-  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+li.length)%li.length;li.forEach((x,i)=>x.setAttribute('aria-selected',i===sel))}
-  if(e.key==='Enter'){e.preventDefault();go(hits[Math.max(sel,0)])}
-  if(e.key==='Escape')sg.innerHTML='';
-});
-function go(h){
-  if(!h)return;sg.innerHTML='';q.value=h.lab;q.blur();
-  if(h.mk){map.fitBounds(L.geoJSON(h.mk).getBounds(),{padding:[30,30]});if(hl)hl.remove();hl=L.geoJSON(h.mk,{pane:'top',renderer:rend,style:{color:'#14182b',weight:3,fill:false},interactive:false}).addTo(map);if(marker){marker.remove();marker=null}showPlace([h.c[1],h.c[0]],null,'Микрорайон '+h.mk.properties.n)}
-  else{map.setView(h.o.c,17);pickB(h.o)}
-  if(innerWidth<900)panel.scrollIntoView({behavior:'smooth',block:'start'});
-}
-
-/* #zona-2-1 … #zona-2-5 — ссылки (QR) на книгу */
-function reset(){if(zoneLayer)zoneLayer.eachLayer(l=>l.setStyle({fillOpacity:.88,weight:1.2}))}
-function route(){
-  const m=location.hash.match(/^#zona-2-([1-5])$/);if(!m||!zoneLayer)return;
-  const n='2.'+m[1];curZ=n;drawAll();
-  $('karta').scrollIntoView({block:'start'});
-  zoneLayer.eachLayer(l=>{const on=l.feature.properties.z===n;l.setStyle({fillOpacity:on?.95:.25,weight:on?2.5:.8});if(on)map.fitBounds(l.getBounds(),{padding:[20,20]})});
-  const z=Z[n];
-  panel.innerHTML=`<button class="back" id="bk">← Все зоны</button><div class="res">${head(n,z)}<div class="body"><p>${z.s}</p><p style="font-size:34px;font-weight:800;margin:10px 0 0;line-height:1;color:${z.c}">${z.pct}%</p><p class="note" style="margin-top:2px">${z.dl}</p>${regList}</div></div>`;
-  backBtn();
-}
-addEventListener('hashchange',()=>{if(/^#zona-/.test(location.hash))route()});
 }
 </script>
 </body>
