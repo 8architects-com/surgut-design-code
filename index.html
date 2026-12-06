@@ -142,7 +142,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';
+const R='';const V='0612b';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советские МКД до 2000 г.',pct:52},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'новые МКД с 2000 г.',pct:30},
@@ -270,7 +270,7 @@ function grpProps(id){const g=grp(id),P={...BLD[id].properties};if(g.length<2)re
 const files=['frame','zones','border','water','rivers','forest','streets','city','mkr','districts','cores','nodes','balance','labels','wlabels','prio'];
 let BLD=[],ADDR=[];
 map.on('load',()=>{
- Promise.all(files.map(n=>get(R+n+'.json').then(j=>{D[n]=j}))).then(()=>{
+ Promise.all(files.map(n=>get(R+n+'.json?v='+V).then(j=>{D[n]=j}))).then(()=>{
   renderZ();
   P3=[];D.nodes.features.forEach(f=>P3.push({k:'n',i:f.properties.i,name:f.properties.n||NODES[f.properties.i-1],f}));
   P3.sort((a,b)=>a.i-b.i);D.prio.features.forEach(f=>P3.push({k:f.properties.t,name:f.properties.name,f}));
@@ -310,7 +310,7 @@ map.on('load',()=>{
   mapReady=true;paint();
   if(!route())home();
   $('hint').textContent='Нажмите на дом или участок';setTimeout(()=>$('hint').style.opacity=0,5000);
-  return get('b.json');
+  return get('b.json?v='+V);
  }).then(raw=>{
   const feats=[];raw.forEach(([d,p],i)=>{let y=d[0],x=d[1];const ring=[[x/1e5,y/1e5]];for(let k=2;k<d.length;k+=2){y+=d[k];x+=d[k+1];ring.push([x/1e5,y/1e5])}ring.push(ring[0]);
     const f={type:'Feature',id:i,properties:p,geometry:{type:'Polygon',coordinates:[ring]}};feats.push(f);BLD.push(f);if(p.a)(ADG[p.a]=ADG[p.a]||[]).push(i)});
@@ -387,7 +387,7 @@ function route(){const h=location.hash;let m=h.match(/^#zona-2-([1-5])$/);
 addEventListener('hashchange',()=>{if(mapReady)route();else{const m=location.hash.match(/^#zona-2-([1-5])$/);if(m){curZ='2.'+m[1];renderZ()}}});
 openS('z',true);
 {const m=location.hash.match(/^#zona-2-([1-5])$/);if(m)curZ='2.'+m[1];if(/^#(uzly|razdel-3)/.test(location.hash))openS('p',true);if(/^#(rayony|razdel-4)/.test(location.hash))openS('r',true)}
-get(R+'balance.json').then(b=>{D.balance=D.balance||b;renderZ()});
+get(R+'balance.json?v='+V).then(b=>{D.balance=D.balance||b;renderZ()});
 }
 </script>
 </body>
