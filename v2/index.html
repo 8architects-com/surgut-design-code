@@ -47,6 +47,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sc.open .sb{display:block}
 .sb>p.lead{color:var(--mut);margin:0 0 12px}
 .books{display:grid;gap:6px}
+.allz{border:0;background:var(--navy);color:#fff;font-weight:700;border-radius:10px;padding:9px 14px;margin:0 0 10px}
 .bk{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px 6px 6px}
 .bk img{width:34px;height:44px;object-fit:cover;border-radius:3px}
 .bk b{display:block;font-size:13px}
@@ -162,7 +163,7 @@ const $=id=>document.getElementById(id);
 const bookImg=n=>`${R}img/book${n.slice(2)}.png`;
 const tip=$('tip');
 const showTip=(e,h)=>{tip.innerHTML=h;tip.style.display='block';tip.style.left=Math.min(e.clientX+14,innerWidth-270)+'px';tip.style.top=(e.clientY+14)+'px'};
-const hideTip=()=>tip.style.display='none';
+const hideTip=()=>tip.style.display='none';addEventListener('scroll',hideTip,true);addEventListener('pointerdown',hideTip,true);
 const get=n=>fetch(n).then(r=>{if(!r.ok)throw new Error(n);return r.json()});
 const D={};let scen='z',curZ=null,mapReady=false;
 
@@ -185,11 +186,12 @@ function tips(el){el.querySelectorAll('[data-t]').forEach(p=>{p.onmousemove=e=>s
 
 /* раздел 2 */
 function renderZ(){
-  const b=$('sbz');if(!D.balance)return;
-  b.innerHTML=`<p class="lead">${R2}</p><div class="books">${Object.entries(Z).map(([n,z])=>`<button class="bk" data-z="${n}" aria-pressed="${n===curZ}" style="color:${z.c}"><img src="${bookImg(n)}" alt=""><span><b>Книга ${n}</b><span style="color:var(--ink)">${z.t}</span></span></button>`).join('')}</div>`+
+  const b=$('sbz');if(!D.balance)return;hideTip();
+  b.innerHTML=`<p class="lead">${R2}</p>${curZ?`<button class="allz" id="allz">← Все зоны</button>`:''}<div class="books">${Object.entries(Z).map(([n,z])=>`<button class="bk" data-z="${n}" aria-pressed="${n===curZ}" style="color:${z.c}"><img src="${bookImg(n)}" alt=""><span><b>Книга ${n}</b><span style="color:var(--ink)">${z.t}</span></span></button>`).join('')}</div>`+
   (curZ?(()=>{const z=Z[curZ];return `<div class="zd"><p>${z.s}</p><h4 style="margin:12px 0 8px">Баланс застройки</h4><div class="ring">${ringSVG(curZ)}<div class="leg">${order(curZ).filter(x=>x[1]>=1).map(([k,p])=>`<span><i class="dot" style="background:${KC[k]}"></i>${KN[k]}<b>${Math.round(p)}%</b></span>`).join('')}</div></div><h4 style="margin:14px 0 4px">Что регламентирует каждая книга</h4><ul class="reg">${REG.map(r=>`<li>${r}</li>`).join('')}</ul></div>`})()
   :`<div class="rows"><h4>Баланс застройки по зонам</h4>${Object.keys(Z).map(z=>`<button class="r" data-z="${z}"><b>${z}</b><div class="bar">${order(z).map(([k,p,ha])=>`<i style="width:${p}%;background:${KC[k]}" data-t="${esc(KN[k])}: ${Math.round(p)}% · ${Math.round(ha)} га"></i>`).join('')}</div></button>`).join('')}<div class="leg" style="grid-template-columns:1fr 1fr;margin-top:6px">${K.map(([k,n,c])=>`<span><i class="dot" style="background:${c}"></i>${n}</span>`).join('')}</div></div>`);
   b.querySelectorAll('[data-z]').forEach(x=>x.onclick=()=>{const n=x.dataset.z;location.hash=n===curZ?'':'zona-2-'+n.slice(2);if(n===curZ)selZ(null)});
+  if($('allz'))$('allz').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);selZ(null)};
   tips(b);
 }
 function selZ(n){curZ=n;renderZ();if(!mapReady)return;paint();
@@ -327,7 +329,7 @@ function placeCard(pt,p,label){
   else{const z=Z[zn];
   const df=find(D.districts,pt),cf=find(D.cores,pt),nf=find(D.nodes,pt),mk=find(D.mkr,pt);
   const st=p.a?p.a.replace(/,\s*[^,]*$/,''):'';const main=MAIN.includes(st),ent=ENTR.includes(st);
-  const facts=[];if(p.y)facts.push(`${Math.round(p.y)} г. постройки`);if(p.f||p.l)facts.push(`${Math.round(p.f||p.l)} эт.`);if(p.s&&p.s!=='Серия не указана')facts.push(`серия ${esc(p.s)}`);if(mk)facts.push(`мкр ${esc(mk.properties.n)}`);
+  const facts=[];if(p.y)facts.push(`${Math.round(p.y)} г. постройки`);if(p.f||(p.l&&!p.e))facts.push(`${Math.round(p.f||p.l)} эт.`);if(p.s&&p.s!=='Серия не указана')facts.push(`серия ${esc(p.s)}`);if(mk)facts.push(`мкр ${esc(mk.properties.n)}`);
   let also='';
   if(nf||main||ent){const what=nf?`<b>Узел ${nf.properties.i}. ${esc(nf.properties.n||NODES[nf.properties.i-1])}</b>`:main?`<b>Главные улицы</b><br>${TXT.m}`:`<b>Въезды в город</b><br>${TXT.e}`;
     also+=`<div class="also"><h4><span class="tag">Раздел 3</span>Приоритетные территории</h4><p>${what}</p></div>`}
