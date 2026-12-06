@@ -121,7 +121,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 .phf button{border:1.5px solid #cfd3de;background:#fff;border-radius:99px;padding:2px 9px;font-size:12.5px;color:var(--mut)}
 .phf button[aria-pressed=true]{background:#0E8C7F;border-color:#0E8C7F;color:#fff}#modf button[aria-pressed=true]{background:#7849A8;border-color:#7849A8}.phf .n{color:var(--mut)}
 .mlp{max-height:calc(100vh - 200px);overflow-y:auto}
-.mlr{display:block;width:calc(100% - 20px);margin:6px 10px 6px;border:1.5px solid #cfd3de;background:#fff;border-radius:8px;padding:6px 0;font-size:13.5px;font-weight:600;color:var(--navy);cursor:pointer}.mlr:hover{background:var(--card)}
+.mlp .rst{border:0;background:none;padding:0;font-size:12.5px;color:var(--navy);text-decoration:underline;cursor:pointer;justify-self:start}
 
 .php img{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:8px;background:#EEF0F4;margin:0 0 8px;min-height:120px}
 .php a.go{font-weight:700;color:var(--navy)}
@@ -196,7 +196,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='0612u';
+const R='';const V='0612v';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советские МКД до 2000 г.',pct:52},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'новые МКД с 2000 г.',pct:30},
@@ -309,8 +309,9 @@ let YR=[1950,2025],YMIN=1950,YMAX=2025;
 const YB=[[0, "до 1970", "#E6D3F0"], [1970, "1970-е", "#C5A3DD"], [1980, "1980-е", "#9E72C6"], [1990, "1990-е", "#7849A8"], [2000, "2000-е", "#4F2C82"], [2010, "2010-е и позже", "#2A1450"]];
 const FL={s:v=>'серия '+v,y:v=>v+' г. постройки'};
 function buildModF(){const f=$('modf');const L={gb:'Знаковые объекты',other:'Индивидуальные и прочие'};const ks=['gb',...MODT,'other'];MODS=new Set(ks);
- f.innerHTML='<div class="g"><b>Серии</b>'+ks.map(k=>`<button aria-pressed="true" data-v="${esc(k)}">${esc(L[k]||k)}</button>`).join('')+'</div>';
- f.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();const v=b.dataset.v,on=b.getAttribute('aria-pressed')==='true';if(on)MODS.delete(v);else MODS.add(v);b.setAttribute('aria-pressed',!on);paint()})}
+ f.innerHTML='<div class="g"><b>Серии</b>'+ks.map(k=>`<button aria-pressed="true" data-v="${esc(k)}">${esc(L[k]||k)}</button>`).join('')+'</div>'+'<button class="rst" type="button">Сброс</button>';
+ f.querySelector('.rst').onclick=e=>{e.stopPropagation();buildModF();paint()};
+ f.querySelectorAll('.g button').forEach(b=>b.onclick=e=>{e.stopPropagation();const v=b.dataset.v,on=b.getAttribute('aria-pressed')==='true';if(on)MODS.delete(v);else MODS.add(v);b.setAttribute('aria-pressed',!on);paint()})}
 function yrCount(){let n=new Set();for(const y in CNT.y)if(+y>=YR[0]&&+y<=YR[1])CNT.y[y].forEach(a=>n.add(a));return n.size}
 function yrText(){const t=$('yrt');if(t)t.textContent=(YR[0]===YR[1]?YR[0]+' г.':YR[0]+'–'+YR[1])+' · '+yrCount()+' дом.'}
 function initYR(){const a=$('yr0'),b=$('yr1');if(!a)return;$('yleg').style.setProperty('--yg',YG.map(([y,c])=>c+' '+Math.max(0,Math.min(100,(y-YMIN)/(YMAX-YMIN||1)*100)).toFixed(1)+'%').join(','));[a,b].forEach(i=>{i.min=YMIN;i.max=YMAX;i.step=1});a.value=YR[0];b.value=YR[1];$('yrmin').textContent=YMIN;$('yrmax').textContent=YMAX;
@@ -474,7 +475,8 @@ function route(){const h=location.hash;let m=h.match(/^#zona-2-([1-5])$/);
 addEventListener('hashchange',()=>{if(mapReady)route();else{const m=location.hash.match(/^#zona-2-([1-5])$/);if(m){curZ='2.'+m[1];renderZ()}}});
 {const b=$('mlb'),pn=$('mlp');b.onclick=()=>{const o=pn.hidden;pn.hidden=!o;b.setAttribute('aria-expanded',o)};
  document.addEventListener('click',e=>{if(!e.target.closest('.mlay')&&!pn.hidden){pn.hidden=true;b.setAttribute('aria-expanded',false)}});
- $('yleg').innerHTML=`<div class="yr"><b id="yrt"></b><div class="yrr"><input type="range" id="yr0" aria-label="С года"><input type="range" id="yr1" aria-label="По год"></div><div class="yre"><span id="yrmin"></span><span id="yrmax"></span></div></div>`;
+ $('yleg').innerHTML=`<div class="yr"><b id="yrt"></b><div class="yrr"><input type="range" id="yr0" aria-label="С года"><input type="range" id="yr1" aria-label="По год"></div><div class="yre"><span id="yrmin"></span><span id="yrmax"></span></div><button class="rst" id="yrr" type="button">Сброс</button></div>`;
+ $('yrr').onclick=e=>{e.stopPropagation();YR=[YMIN,YMAX];initYR();paint()};
  initYR();
  pn.querySelectorAll('input').forEach(i=>i.onchange=()=>{ML[i.dataset.m]=i.checked;if(i.checked&&(i.dataset.m==='mod'||i.dataset.m==='year')){const o=i.dataset.m==='mod'?'year':'mod';ML[o]=false;pn.querySelector(`[data-m=${o}]`).checked=false}$('yleg').hidden=!ML.year;$('modf').hidden=!ML.mod;paint()});
  buildModF();}
@@ -496,8 +498,9 @@ get(R+'balance.json?v='+V).then(b=>{D.balance=D.balance||b;renderZ()});
  function buildF(){const cnt=k=>{const c={};P.p.forEach(r=>{const v=k==='tb'?tb(r[5]):k==='au'?(r[4]||'—'):((r[5]||'').slice(0,10)||'—');c[v]=(c[v]||0)+1});return c};
   const grp=(k,title,vals,lab)=>{const c=cnt(k);F[k]=new Set(vals.filter(v=>c[v]));return `<div class="g"><b>${title}</b>${vals.filter(v=>c[v]).map(v=>`<button aria-pressed="true" data-k="${k}" data-v="${esc(v)}">${esc(lab(v))}</button>`).join('')}</div>`};
   const au=[...new Set(P.p.map(r=>r[4]||'—'))].sort();const dy=[...new Set(P.p.map(r=>(r[5]||'').slice(0,10)||'—'))].sort();
-  flt.innerHTML=grp('tb','Время суток',[0,1,2],v=>TB[v])+grp('au','Автор',au,v=>v)+grp('dy','День',dy,v=>v==='—'?'без даты':v.slice(8,10)+'.'+v.slice(5,7))+'<div class="n" id="phn"></div>';
-  flt.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.k,v=k==='tb'?+b.dataset.v:b.dataset.v;const on=b.getAttribute('aria-pressed')==='true';
+  flt.innerHTML=grp('tb','Время суток',[0,1,2],v=>TB[v])+grp('au','Автор',au,v=>v)+grp('dy','День',dy,v=>v==='—'?'без даты':v.slice(8,10)+'.'+v.slice(5,7))+'<div class="n" id="phn"></div><button class="rst" type="button">Сброс</button>';
+  flt.querySelector('.rst').onclick=e=>{e.stopPropagation();buildF()};
+  flt.querySelectorAll('.g button').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.k,v=k==='tb'?+b.dataset.v:b.dataset.v;const on=b.getAttribute('aria-pressed')==='true';
    if(on)F[k].delete(v);else F[k].add(v);b.setAttribute('aria-pressed',!on);applyF()});applyF()}
  function applyF(){if(!map.getLayer('ph'))return;const tbs=[...F.tb];if(tbs.length===3)tbs.push(-1);
   map.setFilter('ph',['all',['in',['get','tb'],['literal',tbs]],['in',['get','au'],['literal',[...F.au]]],['in',['get','dy'],['literal',[...F.dy]]]]);
@@ -516,16 +519,10 @@ get(R+'balance.json?v='+V).then(b=>{D.balance=D.balance||b;renderZ()});
   box.hidden=false;place(ll);box.querySelector('.no').onclick=()=>box.hidden=true;
   getBase().then(()=>{const p=rel(r);box.querySelector('.go').href=PK+'/'+p.split('/').map(encodeURIComponent).join('/');
    return fetch(API+'?public_key='+encodeURIComponent(PK)+'&path='+encodeURIComponent('/'+p)+'&preview_size=M&preview_crop=false').then(x=>x.json()).then(d=>{const im=box.querySelector('img');if(!im)return;const src=[d.preview,d.file].filter(Boolean);let k=0;im.referrerPolicy='no-referrer';im.onload=()=>{im.hidden=false;place(ll)};im.onerror=()=>{if(++k<src.length)im.src=src[k];else im.hidden=true};if(src.length)im.src=src[0]})}).catch(()=>{})}
- window.phReset=()=>{if(P)buildF()};
  window.phClick=e=>{if(!shown||!map.getLayer('ph'))return false;const f=map.queryRenderedFeatures([[e.point.x-5,e.point.y-5],[e.point.x+5,e.point.y+5]],{layers:['ph']})[0];
   if(f){show(P.p[f.properties.i]);return true}box.hidden=true;return false};
  addEventListener('keydown',e=>{if(e.key==='Escape')box.hidden=true});
 })();
-{const r=document.createElement('button');r.className='mlr';r.type='button';r.textContent='Сброс';$('mlp').appendChild(r);
- const DEF={mkr:false,year:false,mod:false,border:true,city:true};
- r.onclick=e=>{e.stopPropagation();const pn=$('mlp');
-  pn.querySelectorAll('input[type=checkbox]').forEach(i=>{const d=i.dataset.m?DEF[i.dataset.m]:false;if(i.checked!==d){i.checked=d;i.dispatchEvent(new Event('change'))}});
-  buildModF();YR=[YMIN,YMAX];initYR();if(window.phReset)phReset();if(selS)setSer(null);paint()}}
 
 }
 </script>
