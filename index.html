@@ -196,7 +196,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='0711a';
+const R='';const V='0714a';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советские МКД до 2000 г.',pct:52},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'новые МКД с 2000 г.',pct:30},
@@ -358,7 +358,7 @@ function paint(){if(!mapReady)return;
   for(const [id,s] of [['nodes-f','p'],['nodes-l','p'],['prio','p'],['nodes-t','p'],['dist-f','r'],['dist-l','r'],['cores','r'],['dist-t','r']])map.setLayoutProperty(id,'visibility',ON[s]?'visible':'none');
 }
 function setHL(f){if(!mapReady)return;map.getSource('hl').setData({type:'FeatureCollection',features:f?[f]:[]})}
-let selB=[];function setBHL(id){selB=id==null?[]:grp(id);if(mapReady)map.setPaintProperty('bld','fill-extrusion-color',['case',['in',['id'],['literal',selB]],'#21335D',bldColor()])}
+let selB=[];function setBHL(id){selB=id==null?[]:grp(id);if(mapReady&&map.getLayer('ntc'))map.setPaintProperty('ntc','fill-extrusion-color','#E6E8EC');if(mapReady)map.setPaintProperty('bld','fill-extrusion-color',['case',['in',['id'],['literal',selB]],'#21335D',bldColor()])}
 /* секции одного дома: один адрес, рядом друг с другом (до 250 м) */
 const ADG={};
 function grp(id){const f=BLD[id];if(!f)return [id];const a=f.properties.a;if(!a||!ADG[a])return [id];const c=ctr(f.geometry),k=Math.cos(c[1]*Math.PI/180);
@@ -403,7 +403,7 @@ map.on('load',()=>{
   L({id:'city',type:'line',source:'city',paint:{'line-color':'#333','line-width':1.2,'line-dasharray':[5,3]}});
   L({id:'hl',type:'line',source:'hl',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#F46643','line-width':['match',['geometry-type'],'LineString',8,'MultiLineString',8,4],'line-opacity':.95}});
   map.addSource('bld',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
-  L({id:'bld',type:'fill-extrusion',source:'bld',minzoom:12,paint:{'fill-extrusion-color':GREY,'fill-extrusion-height':H,'fill-extrusion-opacity':['interpolate',['linear'],['zoom'],12,0,12.8,.92]}});
+  L({id:'bld',type:'fill-extrusion',source:'bld',minzoom:12,paint:{'fill-extrusion-color':GREY,'fill-extrusion-height':H,'fill-extrusion-opacity':['interpolate',['linear'],['zoom'],12,0,12.8,.72]}});
   const T={'text-font':['Noto Sans Regular'],'text-allow-overlap':false,'text-padding':14};
   L({id:'wlab',type:'symbol',source:'wlab',layout:{...T,'text-field':['get','n'],'text-size':13},paint:{'text-color':'#3c7aa8','text-halo-color':'#fff','text-halo-width':1.4}});
   L({id:'lab',type:'symbol',source:'lab',minzoom:12,filter:['step',['zoom'],['==',['get','c'],1],13.5,['<=',['get','c'],2],15,true],layout:{...T,'text-field':['get','n'],'text-size':['match',['get','c'],1,13,11.5],'text-rotate':['get','a'],'text-rotation-alignment':'map','text-pitch-alignment':'viewport','symbol-sort-key':['get','c']},paint:{'text-color':'#3a3f52','text-halo-color':'#fff','text-halo-width':1.6}});
@@ -435,7 +435,7 @@ map.on('load',()=>{
    map.addLayer({id:'port-t',type:'symbol',source:'port',filter:['==',['get','k'],'l'],layout:{'text-font':['Noto Sans Regular'],'text-field':['get','t'],'text-size':14,'text-allow-overlap':true},paint:{'text-color':'#21335D','text-halo-color':'#fff','text-halo-width':2}})}).catch(()=>{});
   // НТЦ «Юнити парк»: планируемые объекты — формы с ППТ/генплана, привязка по красным линиям НСПД, серые
   get('ntc.json?v='+V).then(d=>{map.addSource('ntc',{type:'geojson',data:d});
-   map.addLayer({id:'ntc',type:'fill-extrusion',source:'ntc',minzoom:12,layout:{visibility:ML.ntc?'visible':'none'},paint:{'fill-extrusion-color':'#BFC3CA','fill-extrusion-height':['get','h'],'fill-extrusion-opacity':['interpolate',['linear'],['zoom'],12,0,12.8,.92]}});
+   map.addLayer({id:'ntc',type:'fill-extrusion',source:'ntc',minzoom:12,layout:{visibility:ML.ntc?'visible':'none'},paint:{'fill-extrusion-color':'#E6E8EC','fill-extrusion-height':['get','h'],'fill-extrusion-opacity':['interpolate',['linear'],['zoom'],12,0,12.8,.72]}});
 }).catch(()=>{});
   L({id:'dist-t',type:'symbol',source:'dtag',layout:{...T,'text-field':['get','t'],'text-size':14,'text-allow-overlap':true},paint:{'text-color':['get','c'],'text-halo-color':'#fff','text-halo-width':2}});
   mapReady=true;paint();
@@ -461,10 +461,10 @@ map.on('mouseenter','bld',()=>map.getCanvas().style.cursor='pointer');
 map.on('mouseleave','bld',()=>map.getCanvas().style.cursor='');
 map.on('click',e=>{if(!mapReady)return;
   if(window.phClick&&phClick(e))return;
+  const nt=map.getLayer('ntc')&&map.queryRenderedFeatures(e.point,{layers:['ntc']})[0];
+  if(nt){setBHL(null);map.setPaintProperty('ntc','fill-extrusion-color',['case',['==',['get','g'],nt.properties.g],'#21335D','#E6E8EC']);placeCard([e.lngLat.lng,e.lngLat.lat],{cs:'планируемый объект'},'НТЦ «Юнити парк»');return}
   const b=map.queryRenderedFeatures(e.point,{layers:['bld']})[0];
   if(b){const f=BLD[b.id];setBHL(b.id);placeCard(ctr(f.geometry),grpProps(b.id),[f.properties.a,f.properties.nm].filter(Boolean).join(' · '));return}
-  const nt=map.getLayer('ntc')&&map.queryRenderedFeatures(e.point,{layers:['ntc']})[0];
-  if(nt){setBHL(null);const q=nt.properties;placeCard([e.lngLat.lng,e.lngLat.lat],{fl:q.fl,cs:'планируемый объект'},'НТЦ «Юнити парк» · '+q.n);return}
   setBHL(null);
   const box=[[e.point.x-8,e.point.y-8],[e.point.x+8,e.point.y+8]];
   if(ON.p){const h=map.queryRenderedFeatures(box,{layers:['prio','nodes-f']})[0];
