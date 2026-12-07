@@ -196,7 +196,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='0721a';
+const R='';const V='0731a';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советские МКД до 2000 г.',pct:52},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'новые МКД с 2000 г.',pct:30},
@@ -320,7 +320,8 @@ const H=['*',['coalesce',['get','l'],1],3.2];
 
 let selS=null;const CNT={s:{},y:{}};const NOSER=['Индивидуальный проект','Деревянные и временные','Прочие типовые серии'];const ML={vid:false,ntc:true,mkr:false,year:false,mod:false,border:true,city:true};const MODT=['И-164 (Ленпроект)','112 (Ленпроект)','1-467','1-464','125','121','86','111-я серия','85','97'];
 const MODX=['улица Лермонтова, 7/1']; // вручную: точно совмод (пользователь 07.12)
-const MOD0=['any',['has','mx'],['has','gb'],['all',['in',['coalesce',['get','s'],''],['literal',['И-164 (Ленпроект)','112 (Ленпроект)','1-467','1-464','125','121','86','111-я серия','85','97']]],['<',['coalesce',['get','y'],0],2010]],['all',['has','y'],['>=',['get','y'],1960],['<=',['get','y'],1996],['>=',['coalesce',['get','f'],0],4],['!=',['coalesce',['get','s'],''],'Деревянные и временные']]];
+const MODN=['Загородная улица, 1','Загородная улица, 3']; // вручную: НЕ совмод (кирпичные индивидуальные, пользователь 07.12)
+const MOD0=['all',['!',['has','mn']],['any',['has','mx'],['has','gb'],['all',['in',['coalesce',['get','s'],''],['literal',['И-164 (Ленпроект)','112 (Ленпроект)','1-467','1-464','125','121','86','111-я серия','85','97']]],['<',['coalesce',['get','y'],0],2010]],['all',['has','y'],['>=',['get','y'],1960],['<=',['get','y'],1996],['>=',['coalesce',['get','f'],0],4],['!=',['coalesce',['get','s'],''],'Деревянные и временные']]]];
 let MODS=null;const MOD=()=>MODS?['all',MOD0,['in',['get','mc'],['literal',[...MODS]]]]:MOD0;
 const GB=[{n:1,t:'Кинотеатр «Аврора»',y:'1985',pt:[73.378957,61.257866],ad:'проспект Ленина, 47'},{n:2,t:'ДК «Энергетик» (ныне филармония)',y:'1986',a:'улица Энгельса, 18'},{n:3,t:'Кинотеатр «Рубин»',y:'1970',a:'Набережный проспект, 56'},{n:5,t:'Сургутский горком',y:'1983–1985',a:'улица Энгельса, 8'},{n:6,t:'Центр культуры «Камертон»',y:'1990',nm:'Камертон'},{n:7,t:'ЗапСибЗНИИЭП (ныне корпус СурГУ)',y:'проект 1981–1990',a:'улица Энергетиков, 20'},{n:15,t:'Мозаичные панно на домах по пр. Мира',y:'1980-е',a:'улица Островского, 16'},{n:15,t:'Мозаичные панно на домах по пр. Мира',y:'1980-е',a:'проспект Мира, 31'},{n:15,t:'Мозаичные панно на домах по пр. Мира',y:'1980-е',a:'проспект Мира, 33'},{n:16,t:'Мозаика на здании музыкального колледжа',y:'~1970–1980-е',nm:'Сургутский музыкальный колледж'},{n:17,t:'Мозаика на здании политехнического колледжа',y:'~1970–1980-е',a:'улица 30 лет Победы, 26'}];
 const YG=[[1950,'#440154'],[1962,'#3B528B'],[1974,'#21918C'],[1986,'#5EC962'],[1998,'#FDE725'],[2010,'#F98C0A'],[2022,'#C2185B']];
@@ -450,7 +451,7 @@ map.on('load',()=>{
  }).then(raw=>{
   const feats=[];raw.forEach(([d,p],i)=>{let y=d[0],x=d[1];const ring=[[x/1e5,y/1e5]];for(let k=2;k<d.length;k+=2){y+=d[k];x+=d[k+1];ring.push([x/1e5,y/1e5])}ring.push(ring[0]);
     {const g=GB.find(o=>o.a?o.a===p.a:o.nm?o.nm===p.nm:pip(o.pt,ring));if(g){p.gb=g.n;if(g.ad&&!p.a)p.a=g.ad}}
-    if(MODX.includes(p.a))p.mx=1;p.mc=p.gb?'gb':MODT.includes(p.s)?p.s:'other';
+    if(MODX.includes(p.a))p.mx=1;if(MODN.includes(p.a))p.mn=1;p.mc=p.gb?'gb':MODT.includes(p.s)?p.s:'other';
     const f={type:'Feature',id:i,properties:p,geometry:{type:'Polygon',coordinates:[ring]}};feats.push(f);BLD.push(f);if(p.s&&p.s!=='Серия не указана')(CNT.s[p.s]=CNT.s[p.s]||new Set()).add(p.a||i);if(p.y)(CNT.y[Math.round(p.y)]=CNT.y[Math.round(p.y)]||new Set()).add(p.a||i);if(p.a)(ADG[p.a]=ADG[p.a]||[]).push(i)});
   map.getSource('bld').setData({type:'FeatureCollection',features:feats});
   {const ys=Object.keys(CNT.y).map(Number).filter(y=>y>=1900);YMIN=Math.min(...ys);YMAX=Math.max(...ys);YR=[YMIN,YMAX];initYR()}
