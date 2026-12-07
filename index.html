@@ -169,6 +169,15 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 .hint{white-space:normal;width:max-content;max-width:85%;text-align:center}
 }
 </style>
+<style>
+.vc{position:absolute;left:0;top:0;pointer-events:none}
+.vc .st{position:absolute;left:0;bottom:0;width:1.5px;background:#21335D;transform:translateX(-50%)}
+.vc .dt{position:absolute;left:0;bottom:-4px;width:8px;height:8px;border-radius:50%;background:#21335D;border:2px solid #fff;transform:translateX(-50%);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.vc .lb{position:absolute;left:0;transform:translate(-50%,-100%);background:#fff;border-radius:10px;padding:6px 10px 6px 9px;box-shadow:0 4px 14px rgba(20,30,60,.18);font:600 12.5px/1.25 Inter,system-ui,sans-serif;color:#1B2233;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis;pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:7px}
+.vc .lb i{flex:none;width:8px;height:8px;border-radius:50%}
+.vc .lb:hover{background:#21335D;color:#fff}
+.vc.sm .lb,.vc.sm .st{display:none}
+</style>
 </head>
 <body>
 <div class="prelim" id="prelim">Предварительная версия для ознакомления</div>
@@ -187,7 +196,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
   <div class="serchip" id="serchip" hidden></div>
   <div class="hint" id="hint">Загрузка карты…</div>
   <div class="mlay"><button class="mlb" id="mlb" aria-expanded="false" aria-controls="mlp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/></svg>Слои</button>
-   <div class="mlp" id="mlp" hidden><label><input type="checkbox" data-m="vid">Видовые точки — кандидаты</label><label><input type="checkbox" data-m="ntc" checked>НТЦ «Юнити парк» — планируемые объекты</label><label><input type="checkbox" data-m="mkr">Микрорайоны</label><label><input type="checkbox" data-m="year">Год постройки</label><div class="yleg" id="yleg" hidden></div><label><input type="checkbox" data-m="mod">Советский модернизм</label><div class="phf" id="modf" hidden></div><label><input type="checkbox" data-m="border" checked>Граница действия дизайн-кода</label><label><input type="checkbox" data-m="city" checked>Граница города Сургута</label></div></div>
+   <div class="mlp" id="mlp" hidden><label><input type="checkbox" data-m="val" checked>Ценные архитектурные объекты</label><label><input type="checkbox" data-m="vid">Видовые точки — кандидаты</label><label><input type="checkbox" data-m="ntc" checked>НТЦ «Юнити парк» — планируемые объекты</label><label><input type="checkbox" data-m="mkr">Микрорайоны</label><label><input type="checkbox" data-m="year">Год постройки</label><div class="yleg" id="yleg" hidden></div><label><input type="checkbox" data-m="mod">Советский модернизм</label><div class="phf" id="modf" hidden></div><label><input type="checkbox" data-m="border" checked>Граница действия дизайн-кода</label><label><input type="checkbox" data-m="city" checked>Граница города Сургута</label></div></div>
   <div class="mbtn" role="group" aria-label="Вид карты"><button id="b3d" aria-pressed="true">3D</button><button id="b2d" aria-pressed="false">2D</button></div>
   <div class="card" id="card" hidden aria-live="polite"></div>
  </div>
@@ -196,7 +205,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='0731a';
+const R='';const V='0900a';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советские МКД до 2000 г.',pct:52},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'новые МКД с 2000 г.',pct:30},
@@ -318,7 +327,7 @@ function set3d(on){is3d=on;$('b3d').setAttribute('aria-pressed',on);$('b2d').set
 $('b3d').onclick=()=>set3d(true);$('b2d').onclick=()=>set3d(false);
 const H=['*',['coalesce',['get','l'],1],3.2];
 
-let selS=null;const CNT={s:{},y:{}};const NOSER=['Индивидуальный проект','Деревянные и временные','Прочие типовые серии'];const ML={vid:false,ntc:true,mkr:false,year:false,mod:false,border:true,city:true};const MODT=['И-164 (Ленпроект)','112 (Ленпроект)','1-467','1-464','125','121','86','111-я серия','85','97'];
+let selS=null;const CNT={s:{},y:{}};const NOSER=['Индивидуальный проект','Деревянные и временные','Прочие типовые серии'];const ML={val:true,vid:false,ntc:true,mkr:false,year:false,mod:false,border:true,city:true};const MODT=['И-164 (Ленпроект)','112 (Ленпроект)','1-467','1-464','125','121','86','111-я серия','85','97'];
 const MODX=['улица Лермонтова, 7/1']; // вручную: точно совмод (пользователь 07.12)
 const MODN=['Загородная улица, 1','Загородная улица, 3']; // вручную: НЕ совмод (кирпичные индивидуальные, пользователь 07.12)
 const MOD0=['all',['!',['has','mn']],['any',['has','mx'],['has','gb'],['all',['in',['coalesce',['get','s'],''],['literal',['И-164 (Ленпроект)','112 (Ленпроект)','1-467','1-464','125','121','86','111-я серия','85','97']]],['<',['coalesce',['get','y'],0],2010]],['all',['has','y'],['>=',['get','y'],1960],['<=',['get','y'],1996],['>=',['coalesce',['get','f'],0],4],['!=',['coalesce',['get','s'],''],'Деревянные и временные']]]];
@@ -354,6 +363,7 @@ function paint(){if(!mapReady)return;
   const vz=v=>scen==='z'?v:'none';
   map.setPaintProperty('zones','fill-opacity',ON.z?['match',['get','z'],...Object.keys(Z).flatMap(n=>[n,(!curZ||curZ===n)?.8:0]),.5]:0);
   map.setPaintProperty('zones-l','line-opacity',ON.z?['match',['get','z'],...Object.keys(Z).flatMap(n=>[n,(!curZ||curZ===n)?1:0]),0]:0);
+  if(typeof valSync==='function'&&VAL.length)valSync();
   for(const [id,k] of [['mkr-l','mkr'],['mkr-t','mkr'],['border','border'],['city','city'],['ntc','ntc'],['vid-s','vid'],['vid-p','vid'],['vid-t','vid']])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',ML[k]?'visible':'none');
   map.setPaintProperty('bld','fill-extrusion-color',['case',['in',['id'],['literal',selB]],'#21335D',bldColor()]);
   for(const [id,s] of [['nodes-f','p'],['nodes-l','p'],['prio','p'],['nodes-t','p'],['dist-f','r'],['dist-l','r'],['cores','r'],['dist-t','r']])map.setLayoutProperty(id,'visibility',ON[s]?'visible':'none');
@@ -434,6 +444,13 @@ map.on('load',()=>{
    map.addLayer({id:'port-w',type:'fill',source:'port',minzoom:12,filter:['==',['get','k'],'w'],paint:{'fill-color':'#fff','fill-opacity':.55}},'streets');
    map.addLayer({id:'port-s',type:'fill-extrusion',source:'port',minzoom:12,filter:['==',['get','k'],'s'],paint:{'fill-extrusion-color':['get','c'],'fill-extrusion-base':['get','b'],'fill-extrusion-height':['get','h'],'fill-extrusion-opacity':1}});
    map.addLayer({id:'port-t',type:'symbol',source:'port',filter:['==',['get','k'],'l'],layout:{'text-font':['Noto Sans Regular'],'text-field':['get','t'],'text-size':14,'text-allow-overlap':true},paint:{'text-color':'#21335D','text-halo-color':'#fff','text-halo-width':2}})}).catch(()=>{});
+  // Ценные архитектурные объекты (слайды «Ценность объектов»): выноски с названиями
+  get('val.json?v='+V).then(d=>{VAL=d.features.map(f=>{const p=f.properties,el=document.createElement('div');el.className='vc';
+    const stem=Math.round(28+Math.min(p.h,50)*0.9);el._s0=stem;
+    el.innerHTML=`<div class="st" style="height:${stem}px"></div><div class="dt"></div><div class="lb" style="top:${-stem}px" title="${esc(p.t)}"><i style="background:${VALC[p.c]||'#21335D'}"></i>${esc(p.s||p.t)}</div>`;
+    el.querySelector('.lb').onclick=ev=>{ev.stopPropagation();valCard(f)};
+    const m=new maplibregl.Marker({element:el,anchor:'bottom'}).setLngLat(f.geometry.coordinates);return{m,el,f}});
+   valSync();map.on('zoom',valSync);map.on('move',valLay);valLay()}).catch(()=>{});
   // Видовые точки (кандидаты): сектор обзора + точка; клик — камера на уровне глаз
   get('vid.json?v='+V).then(d=>{map.addSource('vid',{type:'geojson',data:d});const vis=ML.vid?'visible':'none';
    map.addLayer({id:'vid-s',type:'fill',source:'vid',filter:['==',['get','k'],'s'],layout:{visibility:vis},paint:{'fill-color':'#21335D','fill-opacity':.18}});
@@ -480,6 +497,16 @@ map.on('click',e=>{if(!mapReady)return;
   placeCard([e.lngLat.lng,e.lngLat.lat],null,'');
 });
 
+/* ценные объекты */
+let VAL=[];const VALC={'Деревянное зодчество':'#8B5E34','Храмовая архитектура':'#C9A227','Архитектура советского модернизма':'#7849A8','Архитектура постмодернизма':'#4D6399'};
+let valR=0;function valLay(){if(valR)return;valR=requestAnimationFrame(()=>{valR=0;const P=[];
+ VAL.filter(o=>o.on&&!o.el.classList.contains('sm')).map(o=>({o,p:map.project(o.f.geometry.coordinates)})).sort((a,b)=>b.p.y-a.p.y).forEach(({o,p})=>{
+  const lb=o.el.querySelector('.lb'),st=o.el.querySelector('.st'),w=lb.offsetWidth||120,h=lb.offsetHeight||26;let s=o.el._s0,ok=false;
+  for(let k=0;k<6&&!ok;k++){const r={x0:p.x-w/2-4,x1:p.x+w/2+4,y0:p.y-s-h-3,y1:p.y-s+3};if(!P.some(q=>r.x0<q.x1&&r.x1>q.x0&&r.y0<q.y1&&r.y1>q.y0)){P.push(r);ok=true}else s+=h+6}
+  lb.style.visibility=st.style.visibility=ok?'visible':'hidden';if(ok){lb.style.top=-s+'px';st.style.height=s+'px'}})})}
+function valSync(){const z=map.getZoom();VAL.forEach(o=>{if(!ML.val){o.m.remove();o.on=false;return}if(!o.on){o.m.addTo(map);o.on=true}o.el.classList.toggle('sm',z<13)});valLay()}
+function valCard(f){const p=f.properties;if(p.bi>=0){const b=BLD[p.bi];setBHL(p.bi);placeCard(ctr(b.geometry),grpProps(p.bi),p.t)}else{setBHL(null);placeCard(f.geometry.coordinates,{},p.t)}
+ const bd=card.querySelector('.bd');if(bd){const a=bd.querySelector('.addr');(a||bd).insertAdjacentHTML(a?'afterend':'afterbegin',`<div class="also" style="margin-top:6px;border-top:0;padding-top:0"><h4 style="color:${VALC[p.c]}">${esc(p.c)}</h4><p>${esc(p.d)}</p></div>`)}}
 /* вид с уровня глаз */
 let eyeBack=null;
 function eyeView(v){const q=v.properties,[lng,lat]=v.geometry.coordinates,a=q.a*Math.PI/180,R=600;
