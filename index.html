@@ -196,7 +196,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='0615a';
+const R='';const V='0700a';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советские МКД до 2000 г.',pct:52},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'новые МКД с 2000 г.',pct:30},
@@ -428,6 +428,11 @@ map.on('load',()=>{
     map.addLayer({id:'r3',type:'fill-extrusion',source:'r3',minzoom:12,filter:['!=',['get','k'],'lab'],paint:{'fill-extrusion-color':['case',['==',['get','k'],'st'],'#4D6399',['get','c']],'fill-extrusion-base':['coalesce',['get','b'],0],'fill-extrusion-height':['get','h'],'fill-extrusion-opacity':1}});
     map.addLayer({id:'r3-t',type:'symbol',source:'r3',filter:['==',['get','k'],'lab'],layout:{'text-font':['Noto Sans Regular'],'text-field':['get','n'],'text-size':14,'text-allow-overlap':true,'text-offset':[0,-1.4]},paint:{'text-color':'#21335D','text-halo-color':'#fff','text-halo-width':2}})}).catch(()=>{});
   }).catch(()=>{});
+  // Речной порт Сургут (Чёрный мыс) + отходящий круизный теплоход (статичная 3D-модель, кильватер)
+  get('port.json?v='+V).then(d=>{map.addSource('port',{type:'geojson',data:d});
+   map.addLayer({id:'port-w',type:'fill',source:'port',minzoom:12,filter:['==',['get','k'],'w'],paint:{'fill-color':'#fff','fill-opacity':.55}},'streets');
+   map.addLayer({id:'port-s',type:'fill-extrusion',source:'port',minzoom:12,filter:['==',['get','k'],'s'],paint:{'fill-extrusion-color':['get','c'],'fill-extrusion-base':['get','b'],'fill-extrusion-height':['get','h'],'fill-extrusion-opacity':1}});
+   map.addLayer({id:'port-t',type:'symbol',source:'port',filter:['==',['get','k'],'l'],layout:{'text-font':['Noto Sans Regular'],'text-field':['get','t'],'text-size':14,'text-allow-overlap':true},paint:{'text-color':'#21335D','text-halo-color':'#fff','text-halo-width':2}})}).catch(()=>{});
   // НТЦ «Юнити парк»: застройка по аксонометрии концепции (пятна сняты с аксо, привязка к Югорскому тракту/кольцу), цвета — как на аксо
   get('ntc.json?v='+V).then(d=>{map.addSource('ntc',{type:'geojson',data:d});
    map.addLayer({id:'ntc',type:'fill-extrusion',source:'ntc',minzoom:12,layout:{visibility:ML.ntc?'visible':'none'},paint:{'fill-extrusion-color':['get','c'],'fill-extrusion-height':['get','h'],'fill-extrusion-opacity':['interpolate',['linear'],['zoom'],12,0,12.8,.9]}})}).catch(()=>{});
