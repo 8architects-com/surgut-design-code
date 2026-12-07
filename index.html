@@ -187,7 +187,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
   <div class="serchip" id="serchip" hidden></div>
   <div class="hint" id="hint">Загрузка карты…</div>
   <div class="mlay"><button class="mlb" id="mlb" aria-expanded="false" aria-controls="mlp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/></svg>Слои</button>
-   <div class="mlp" id="mlp" hidden><label><input type="checkbox" data-m="ntc" checked>НТЦ «Юнити парк» — концепция</label><label><input type="checkbox" data-m="mkr">Микрорайоны</label><label><input type="checkbox" data-m="year">Год постройки</label><div class="yleg" id="yleg" hidden></div><label><input type="checkbox" data-m="mod">Советский модернизм</label><div class="phf" id="modf" hidden></div><label><input type="checkbox" data-m="border" checked>Граница действия дизайн-кода</label><label><input type="checkbox" data-m="city" checked>Граница города Сургута</label></div></div>
+   <div class="mlp" id="mlp" hidden><label><input type="checkbox" data-m="ntc" checked>НТЦ «Юнити парк» — планируемые объекты</label><label><input type="checkbox" data-m="mkr">Микрорайоны</label><label><input type="checkbox" data-m="year">Год постройки</label><div class="yleg" id="yleg" hidden></div><label><input type="checkbox" data-m="mod">Советский модернизм</label><div class="phf" id="modf" hidden></div><label><input type="checkbox" data-m="border" checked>Граница действия дизайн-кода</label><label><input type="checkbox" data-m="city" checked>Граница города Сургута</label></div></div>
   <div class="mbtn" role="group" aria-label="Вид карты"><button id="b3d" aria-pressed="true">3D</button><button id="b2d" aria-pressed="false">2D</button></div>
   <div class="card" id="card" hidden aria-live="polite"></div>
  </div>
@@ -196,7 +196,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='0700a';
+const R='';const V='0702a';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советские МКД до 2000 г.',pct:52},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'новые МКД с 2000 г.',pct:30},
@@ -353,7 +353,7 @@ function paint(){if(!mapReady)return;
   const vz=v=>scen==='z'?v:'none';
   map.setPaintProperty('zones','fill-opacity',ON.z?['match',['get','z'],...Object.keys(Z).flatMap(n=>[n,(!curZ||curZ===n)?.8:0]),.5]:0);
   map.setPaintProperty('zones-l','line-opacity',ON.z?['match',['get','z'],...Object.keys(Z).flatMap(n=>[n,(!curZ||curZ===n)?1:0]),0]:0);
-  for(const [id,k] of [['mkr-l','mkr'],['mkr-t','mkr'],['border','border'],['city','city'],['ntc','ntc']])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',ML[k]?'visible':'none');
+  for(const [id,k] of [['mkr-l','mkr'],['mkr-t','mkr'],['border','border'],['city','city'],['ntc','ntc'],['ntc-t','ntc']])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',ML[k]?'visible':'none');
   map.setPaintProperty('bld','fill-extrusion-color',['case',['in',['id'],['literal',selB]],'#21335D',bldColor()]);
   for(const [id,s] of [['nodes-f','p'],['nodes-l','p'],['prio','p'],['nodes-t','p'],['dist-f','r'],['dist-l','r'],['cores','r'],['dist-t','r']])map.setLayoutProperty(id,'visibility',ON[s]?'visible':'none');
 }
@@ -433,9 +433,10 @@ map.on('load',()=>{
    map.addLayer({id:'port-w',type:'fill',source:'port',minzoom:12,filter:['==',['get','k'],'w'],paint:{'fill-color':'#fff','fill-opacity':.55}},'streets');
    map.addLayer({id:'port-s',type:'fill-extrusion',source:'port',minzoom:12,filter:['==',['get','k'],'s'],paint:{'fill-extrusion-color':['get','c'],'fill-extrusion-base':['get','b'],'fill-extrusion-height':['get','h'],'fill-extrusion-opacity':1}});
    map.addLayer({id:'port-t',type:'symbol',source:'port',filter:['==',['get','k'],'l'],layout:{'text-font':['Noto Sans Regular'],'text-field':['get','t'],'text-size':14,'text-allow-overlap':true},paint:{'text-color':'#21335D','text-halo-color':'#fff','text-halo-width':2}})}).catch(()=>{});
-  // НТЦ «Юнити парк»: застройка по аксонометрии концепции (пятна сняты с аксо, привязка к Югорскому тракту/кольцу), цвета — как на аксо
+  // НТЦ «Юнити парк»: планируемые объекты — формы с ППТ/генплана, привязка по красным линиям НСПД, серые
   get('ntc.json?v='+V).then(d=>{map.addSource('ntc',{type:'geojson',data:d});
-   map.addLayer({id:'ntc',type:'fill-extrusion',source:'ntc',minzoom:12,layout:{visibility:ML.ntc?'visible':'none'},paint:{'fill-extrusion-color':['get','c'],'fill-extrusion-height':['get','h'],'fill-extrusion-opacity':['interpolate',['linear'],['zoom'],12,0,12.8,.9]}})}).catch(()=>{});
+   map.addLayer({id:'ntc',type:'fill-extrusion',source:'ntc',minzoom:12,filter:['has','h'],layout:{visibility:ML.ntc?'visible':'none'},paint:{'fill-extrusion-color':'#BFC3CA','fill-extrusion-height':['get','h'],'fill-extrusion-opacity':['interpolate',['linear'],['zoom'],12,0,12.8,.92]}});
+   map.addLayer({id:'ntc-t',type:'symbol',source:'ntc',minzoom:13,filter:['has','t'],layout:{visibility:ML.ntc?'visible':'none','text-font':['Noto Sans Regular'],'text-field':['get','t'],'text-size':13,'text-allow-overlap':true},paint:{'text-color':'#5A606B','text-halo-color':'#fff','text-halo-width':2}})}).catch(()=>{});
   L({id:'dist-t',type:'symbol',source:'dtag',layout:{...T,'text-field':['get','t'],'text-size':14,'text-allow-overlap':true},paint:{'text-color':['get','c'],'text-halo-color':'#fff','text-halo-width':2}});
   mapReady=true;paint();
   if(!route())home();
