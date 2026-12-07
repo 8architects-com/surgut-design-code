@@ -196,7 +196,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='0613b';
+const R='';const V='0614b';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советские МКД до 2000 г.',pct:52},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'новые МКД с 2000 г.',pct:30},
@@ -224,6 +224,28 @@ const bookImg=n=>`${R}img/book${n.slice(2)}.png`;
 const tip=$('tip');
 const showTip=(e,h)=>{tip.innerHTML=h;tip.style.display='block';tip.style.left=Math.min(e.clientX+14,innerWidth-270)+'px';tip.style.top=(e.clientY+14)+'px'};
 const hideTip=()=>tip.style.display='none';addEventListener('scroll',hideTip,true);addEventListener('pointerdown',hideTip,true);
+// Самолёт: взлёт с полосы 07/25 (иконка + тень; «высота» = рост иконки и уход тени), крутится только когда аэропорт в кадре
+function plane(ae){const c=ae.features.find(f=>f.properties.k==='rwc'&&f.properties.ref==='07/25');if(!c)return;
+ let p=c.geometry.coordinates;if(p[0][0]>p[p.length-1][0])p=p.slice().reverse();const a=p[0],b=p[p.length-1];
+ const kx=Math.cos(a[1]*Math.PI/180),dx=(b[0]-a[0])*kx,dy=b[1]-a[1],brg=Math.atan2(dx,dy)*180/Math.PI;
+ const cv=document.createElement('canvas');cv.width=cv.height=96;const g=cv.getContext('2d');g.translate(48,48);
+ const draw=(col)=>{g.clearRect(-48,-48,96,96);g.fillStyle=col;g.beginPath();
+  g.moveTo(0,-44);g.bezierCurveTo(5,-40,5,-30,5,-20);g.lineTo(44,4);g.lineTo(44,10);g.lineTo(5,0);g.lineTo(4,26);g.lineTo(16,36);g.lineTo(16,41);g.lineTo(0,36);
+  g.lineTo(-16,41);g.lineTo(-16,36);g.lineTo(-4,26);g.lineTo(-5,0);g.lineTo(-44,10);g.lineTo(-44,4);g.lineTo(-5,-20);g.bezierCurveTo(-5,-30,-5,-40,0,-44);g.fill();
+  return g.getImageData(0,0,96,96)};
+ map.addImage('plane',draw('#21335D'),{pixelRatio:2});map.addImage('plane-sh',draw('rgba(0,0,0,.28)'),{pixelRatio:2});
+ const src={type:'FeatureCollection',features:[]};map.addSource('plane',{type:'geojson',data:src});
+ const lay={'icon-rotate':brg,'icon-rotation-alignment':'map','icon-allow-overlap':true,'icon-ignore-placement':true};
+ map.addLayer({id:'plane-sh',type:'symbol',source:'plane',filter:['==',['get','s'],1],minzoom:11,layout:{...lay,'icon-image':'plane-sh','icon-size':['get','z'],'icon-offset':['get','o']}});
+ map.addLayer({id:'plane',type:'symbol',source:'plane',filter:['==',['get','s'],0],minzoom:11,layout:{...lay,'icon-image':'plane','icon-size':['get','z']}});
+ const T=26000,t0=performance.now(),run=.62;
+ (function tick(now){requestAnimationFrame(tick);
+  if(map.getZoom()<11||!map.getBounds().contains(a)&&!map.getBounds().contains(b))return;
+  const t=((now-t0)%T)/T;if(t>.85){map.getSource('plane').setData(src);return}
+  const u=Math.min(t/.85,1),s=u<.55?(u/.55)**2*run:run+(u-.55)/.45*(1.9-run);   // разгон по полосе, потом взлёт и уход за полосу
+  const h=Math.max(0,s-run*.92)/(1.9-run*.92),x=a[0]+(b[0]-a[0])*s,y=a[1]+(b[1]-a[1])*s,z=.55+h*.9;
+  const off=[h*60*Math.cos((brg+60)*Math.PI/180),h*60*Math.sin((brg+60)*Math.PI/180)];
+  map.getSource('plane').setData({type:'FeatureCollection',features:[{type:'Feature',geometry:{type:'Point',coordinates:[x,y]},properties:{s:1,z:.55,o:off}},{type:'Feature',geometry:{type:'Point',coordinates:[x,y]},properties:{s:0,z}}]})})(t0)}
 const get=n=>fetch(n).then(r=>{if(!r.ok)throw new Error(n);return r.json()});
 const D={};let scen='z',curZ=null,mapReady=false;const ON={z:true,p:false,r:false};
 
@@ -393,6 +415,19 @@ map.on('load',()=>{
   get('airport.json?v='+V).then(d=>{map.addSource('air',{type:'geojson',data:d});
    L({id:'air',type:'fill-extrusion',source:'air',filter:['==',['geometry-type'],'Polygon'],paint:{'fill-extrusion-color':['case',['==',['get','t'],1],'#4D6399','#C9CCD6'],'fill-extrusion-height':['*',['get','l'],4],'fill-extrusion-opacity':.92}});
    L({id:'air-t',type:'symbol',source:'air',filter:['has','n'],layout:{...T,'text-field':['get','n'],'text-size':14,'text-allow-overlap':true},paint:{'text-color':'#21335D','text-halo-color':'#fff','text-halo-width':2}})}).catch(()=>{});
+  // ЖД и аэродром — под улицами
+  Promise.all([get('rail.json?v='+V),get('aero.json?v='+V)]).then(([rl,ae])=>{
+   const B4='streets',A=(o)=>map.addLayer(o,B4),MPX=['interpolate',['exponential',2],['zoom'],10,['/',['get','w'],73.3],18,['/',['get','w'],.286]];
+   map.addSource('aero',{type:'geojson',data:ae});map.addSource('rail',{type:'geojson',data:rl});
+   A({id:'ap',type:'fill',source:'aero',filter:['==',['get','k'],'ap'],paint:{'fill-color':'#DEE1E6'}});
+   A({id:'tw',type:'line',source:'aero',filter:['==',['get','k'],'tw'],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#DEE1E6','line-width':MPX}});
+   A({id:'rw',type:'fill',source:'aero',filter:['==',['get','k'],'rw'],paint:{'fill-color':'#D3D6DD','fill-outline-color':'#B9BDC7'}});
+   A({id:'rwc',type:'line',source:'aero',minzoom:13,filter:['==',['get','k'],'rwc'],paint:{'line-color':'#fff','line-width':['interpolate',['linear'],['zoom'],13,.8,17,2.5],'line-dasharray':[6,5]}});
+   const RW=['interpolate',['linear'],['zoom'],10,['match',['get','c'],1,1.1,.5],13,['match',['get','c'],1,2.2,1.2],17,['match',['get','c'],1,4.5,3]];
+   A({id:'rail',type:'line',source:'rail',layout:{'line-join':'round'},paint:{'line-color':['match',['get','c'],1,'#6E7380','#9AA0AC'],'line-width':RW}});
+   A({id:'rail-t',type:'line',source:'rail',minzoom:12.5,paint:{'line-color':'#fff','line-width':['interpolate',['linear'],['zoom'],12.5,['match',['get','c'],1,.9,.5],17,['match',['get','c'],1,2.6,1.6]],'line-dasharray':[2.2,2.2]}});
+   plane(ae);
+  }).catch(()=>{});
   L({id:'dist-t',type:'symbol',source:'dtag',layout:{...T,'text-field':['get','t'],'text-size':14,'text-allow-overlap':true},paint:{'text-color':['get','c'],'text-halo-color':'#fff','text-halo-width':2}});
   mapReady=true;paint();
   if(!route())home();
@@ -438,7 +473,7 @@ function placeCard(pt,p,label){
   else{const z=Z[zn];
   const df=find(D.districts,pt),cf=find(D.cores,pt),nf=find(D.nodes,pt),mk=find(D.mkr,pt);
   const st=p.a?p.a.replace(/,\s*[^,]*$/,''):'';const main=MAIN.includes(st),ent=ENTR.includes(st);
-  const facts=[];if(p.y)facts.push({k:'y',v:Math.round(p.y)});if(p.f||p.fl||(p.l&&!p.e))facts.push(`${p.fl||Math.round(p.f||p.l)} эт.`);if(p.cs)facts.push('строится');if(p.mt)facts.push('стены: '+esc(p.mt.toLowerCase()));if(p.s&&p.s!=='Серия не указана'){if(NOSER.includes(p.s))facts.push(esc(p.s.toLowerCase()));else facts.push({k:'s',v:p.s})}if(mk)facts.push(`мкр ${esc(mk.properties.n)}`);
+  const facts=[];if(p.y)facts.push({k:'y',v:Math.round(p.y)});if(p.f||p.fl||(p.l&&!p.e))facts.push(`${p.fl||Math.round(p.f||p.l)} эт.`);if(p.cs)facts.push(typeof p.cs==='string'?esc(p.cs):'строится');if(p.pz)facts.push('контур по проекту (ПЗУ)');if(p.mt)facts.push('стены: '+esc(p.mt.toLowerCase()));if(p.s&&p.s!=='Серия не указана'){if(NOSER.includes(p.s))facts.push(esc(p.s.toLowerCase()));else facts.push({k:'s',v:p.s})}if(mk)facts.push(`мкр ${esc(mk.properties.n)}`);
   let also='';
   if(nf||main||ent){const what=nf?`<b>Узел ${nf.properties.i}. ${esc(nf.properties.n||NODES[nf.properties.i-1])}</b>`:main?`<b>Главные улицы</b><br>${TXT.m}`:`<b>Въезды в город</b><br>${TXT.e}`;
     also+=`<div class="also"><h4><span class="tag">Раздел 3</span>Приоритетные территории</h4><p>${what}</p></div>`}
