@@ -196,7 +196,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='0612z';
+const R='';const V='0613b';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советские МКД до 2000 г.',pct:52},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'новые МКД с 2000 г.',pct:30},
@@ -319,7 +319,8 @@ function initYR(){const a=$('yr0'),b=$('yr1');if(!a)return;$('yleg').style.setPr
 function cnt(k,v){return (CNT[k][v]||new Set()).size}
 function setSer(f){selS=f;const c=$('serchip');if(f){c.innerHTML=`<span>${esc(FL[f.k](f.v))} · ${cnt(f.k,f.v)} дом.</span><button aria-label="Сбросить подсветку">×</button>`;c.hidden=false;c.querySelector('button').onclick=()=>setSer(null)}else c.hidden=true;
   card.querySelectorAll('.ser').forEach(b=>{const on=!!f&&f.k===b.dataset.k&&String(f.v)===b.dataset.v;b.setAttribute('aria-pressed',on);b.textContent=FL[b.dataset.k](b.dataset.v)+(on?` · ${cnt(b.dataset.k,b.dataset.v)} дом.`:'')});paint()}
-function bldColor(){
+function bldColor(){return ['case',['has','cs'],'#E2E5EC',bldColor0()]}
+function bldColor0(){
   if(ML.mod&&!selS)return ['case',MOD(),'#7849A8',GREY];
   if(ML.year&&!selS)return ['case',['all',['has','y'],['>=',['get','y'],YR[0]],['<',['get','y'],YR[1]+1]],['interpolate',['linear'],['get','y'],...YG.flat()],GREY];
   if(selS)return selS.k==='y'?['case',['==',['to-number',['coalesce',['get','y'],0]],+selS.v],'#21335D',GREY]:['case',['==',['get','s'],selS.v],'#21335D',GREY];
@@ -389,6 +390,9 @@ map.on('load',()=>{
   L({id:'lab',type:'symbol',source:'lab',minzoom:12,filter:['step',['zoom'],['==',['get','c'],1],13.5,['<=',['get','c'],2],15,true],layout:{...T,'text-field':['get','n'],'text-size':['match',['get','c'],1,13,11.5],'text-rotate':['get','a'],'text-rotation-alignment':'map','text-pitch-alignment':'viewport','symbol-sort-key':['get','c']},paint:{'text-color':'#3a3f52','text-halo-color':'#fff','text-halo-width':1.6}});
   L({id:'nodes-t',type:'symbol',source:'ntag',minzoom:12,layout:{...T,'text-field':['get','t'],'text-size':13,'text-allow-overlap':true},paint:{'text-color':'#21335D','text-halo-color':'#fff','text-halo-width':2}});
   L({id:'mkr-t',type:'symbol',source:'mkrt',minzoom:11.5,layout:{...T,visibility:'none','text-field':['get','n'],'text-size':12},paint:{'text-color':'#4D5160','text-halo-color':'#fff','text-halo-width':1.8}});
+  get('airport.json?v='+V).then(d=>{map.addSource('air',{type:'geojson',data:d});
+   L({id:'air',type:'fill-extrusion',source:'air',filter:['==',['geometry-type'],'Polygon'],paint:{'fill-extrusion-color':['case',['==',['get','t'],1],'#4D6399','#C9CCD6'],'fill-extrusion-height':['*',['get','l'],4],'fill-extrusion-opacity':.92}});
+   L({id:'air-t',type:'symbol',source:'air',filter:['has','n'],layout:{...T,'text-field':['get','n'],'text-size':14,'text-allow-overlap':true},paint:{'text-color':'#21335D','text-halo-color':'#fff','text-halo-width':2}})}).catch(()=>{});
   L({id:'dist-t',type:'symbol',source:'dtag',layout:{...T,'text-field':['get','t'],'text-size':14,'text-allow-overlap':true},paint:{'text-color':['get','c'],'text-halo-color':'#fff','text-halo-width':2}});
   mapReady=true;paint();
   if(!route())home();
@@ -434,7 +438,7 @@ function placeCard(pt,p,label){
   else{const z=Z[zn];
   const df=find(D.districts,pt),cf=find(D.cores,pt),nf=find(D.nodes,pt),mk=find(D.mkr,pt);
   const st=p.a?p.a.replace(/,\s*[^,]*$/,''):'';const main=MAIN.includes(st),ent=ENTR.includes(st);
-  const facts=[];if(p.y)facts.push({k:'y',v:Math.round(p.y)});if(p.f||p.fl||(p.l&&!p.e))facts.push(`${p.fl||Math.round(p.f||p.l)} эт.`);if(p.mt)facts.push('стены: '+esc(p.mt.toLowerCase()));if(p.s&&p.s!=='Серия не указана'){if(NOSER.includes(p.s))facts.push(esc(p.s.toLowerCase()));else facts.push({k:'s',v:p.s})}if(mk)facts.push(`мкр ${esc(mk.properties.n)}`);
+  const facts=[];if(p.y)facts.push({k:'y',v:Math.round(p.y)});if(p.f||p.fl||(p.l&&!p.e))facts.push(`${p.fl||Math.round(p.f||p.l)} эт.`);if(p.cs)facts.push('строится');if(p.mt)facts.push('стены: '+esc(p.mt.toLowerCase()));if(p.s&&p.s!=='Серия не указана'){if(NOSER.includes(p.s))facts.push(esc(p.s.toLowerCase()));else facts.push({k:'s',v:p.s})}if(mk)facts.push(`мкр ${esc(mk.properties.n)}`);
   let also='';
   if(nf||main||ent){const what=nf?`<b>Узел ${nf.properties.i}. ${esc(nf.properties.n||NODES[nf.properties.i-1])}</b>`:main?`<b>Главные улицы</b><br>${TXT.m}`:`<b>Въезды в город</b><br>${TXT.e}`;
     also+=`<div class="also"><h4><span class="tag">Раздел 3</span>Приоритетные территории</h4><p>${what}</p></div>`}
