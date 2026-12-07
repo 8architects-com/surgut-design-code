@@ -196,7 +196,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='0612w';
+const R='';const V='0612x';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советские МКД до 2000 г.',pct:52},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'новые МКД с 2000 г.',pct:30},
@@ -414,7 +414,7 @@ map.on('mouseleave','bld',()=>map.getCanvas().style.cursor='');
 map.on('click',e=>{if(!mapReady)return;
   if(window.phClick&&phClick(e))return;
   const b=map.queryRenderedFeatures(e.point,{layers:['bld']})[0];
-  if(b){const f=BLD[b.id];setBHL(b.id);placeCard(ctr(f.geometry),grpProps(b.id),f.properties.a||f.properties.nm||'');return}
+  if(b){const f=BLD[b.id];setBHL(b.id);placeCard(ctr(f.geometry),grpProps(b.id),[f.properties.a,f.properties.nm].filter(Boolean).join(' · '));return}
   setBHL(null);
   const box=[[e.point.x-8,e.point.y-8],[e.point.x+8,e.point.y+8]];
   if(ON.p){const h=map.queryRenderedFeatures(box,{layers:['prio','nodes-f']})[0];
@@ -434,7 +434,7 @@ function placeCard(pt,p,label){
   else{const z=Z[zn];
   const df=find(D.districts,pt),cf=find(D.cores,pt),nf=find(D.nodes,pt),mk=find(D.mkr,pt);
   const st=p.a?p.a.replace(/,\s*[^,]*$/,''):'';const main=MAIN.includes(st),ent=ENTR.includes(st);
-  const facts=[];if(p.y)facts.push({k:'y',v:Math.round(p.y)});if(p.f||p.fl||(p.l&&!p.e))facts.push(`${p.fl||Math.round(p.f||p.l)} эт.`);if(p.s&&p.s!=='Серия не указана'){if(NOSER.includes(p.s))facts.push(esc(p.s.toLowerCase()));else facts.push({k:'s',v:p.s})}if(mk)facts.push(`мкр ${esc(mk.properties.n)}`);
+  const facts=[];if(p.y)facts.push({k:'y',v:Math.round(p.y)});if(p.f||p.fl||(p.l&&!p.e))facts.push(`${p.fl||Math.round(p.f||p.l)} эт.`);if(p.mt)facts.push('стены: '+esc(p.mt.toLowerCase()));if(p.s&&p.s!=='Серия не указана'){if(NOSER.includes(p.s))facts.push(esc(p.s.toLowerCase()));else facts.push({k:'s',v:p.s})}if(mk)facts.push(`мкр ${esc(mk.properties.n)}`);
   let also='';
   if(nf||main||ent){const what=nf?`<b>Узел ${nf.properties.i}. ${esc(nf.properties.n||NODES[nf.properties.i-1])}</b>`:main?`<b>Главные улицы</b><br>${TXT.m}`:`<b>Въезды в город</b><br>${TXT.e}`;
     also+=`<div class="also"><h4><span class="tag">Раздел 3</span>Приоритетные территории</h4><p>${what}</p></div>`}
