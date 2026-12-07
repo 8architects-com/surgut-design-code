@@ -196,7 +196,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='0720a';
+const R='';const V='0721a';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советские МКД до 2000 г.',pct:52},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'новые МКД с 2000 г.',pct:30},
@@ -489,7 +489,7 @@ function eyeView(v){const q=v.properties,[lng,lat]=v.geometry.coordinates,a=q.a*
  map.flyTo({...c,duration:1800,essential:true});
  let b=document.getElementById('eyebar');if(!b){b=document.createElement('div');b.id='eyebar';b.style.cssText='position:absolute;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.18);padding:10px 14px;font:14px/1.35 Inter,sans-serif;z-index:20;max-width:560px;display:flex;gap:12px;align-items:center';document.getElementById('map').appendChild(b)}
  b.innerHTML=`<div><b>${q.i}. ${esc(q.t)}</b><br><span style="color:#5A606B">${esc(q.n)} · глаз ${String(q.e).replace('.',',')} м</span></div><button style="border:0;background:#21335D;color:#fff;border-radius:8px;padding:8px 12px;cursor:pointer;white-space:nowrap">← К карте</button>`;
- b.hidden=false;b.querySelector('button').onclick=()=>{b.hidden=true;map.flyTo({...eyeBack,duration:1500});map.once('moveend',()=>{map.setMaxZoom(22);map.setMaxPitch(70)});eyeBack=null};
+ b.style.display='flex';b.querySelector('button').onclick=()=>{b.style.display='none';map.flyTo({...eyeBack,duration:1500});map.once('moveend',()=>{map.setMaxZoom(22);map.setMaxPitch(70)});eyeBack=null};
 }
 /* карточка */
 const card=$('card');
