@@ -205,15 +205,15 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='0946a';
+const R='';const V='1240a';
 const Z={
- '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советские МКД до 2000 г.',pct:52},
- '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'новые МКД с 2000 г.',pct:30},
- '2.3':{t:'Производственно-складская зона',s:'Промышленные и коммунальные территории.',c:'#6E6E6E',f:'#DADADA',dom:'ind',dl:'производство, склады',pct:75},
+ '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советская модернистская застройка',pct:53},
+ '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'другие многоквартирные дома',pct:30},
+ '2.3':{t:'Производственно-складская зона',s:'Промышленные и коммунальные территории.',c:'#6E6E6E',f:'#DADADA',dom:'ind',dl:'производство, склады',pct:76},
  '2.4':{t:'Зона индивидуальной жилой застройки',s:'Частные дома и садовые участки.',c:'#034038',f:'#DCEFE0',dom:'izs',dl:'ИЖС',pct:67},
  '2.5':{t:'Зона речного фасада',s:'Застройка вдоль Оби, которую видно с воды. Особые требования к силуэту, высотности и защите от ветра.',c:'#6894B8',f:'#DDF2FF',dom:'soc',dl:'общественные, торговля',pct:32}
 };
-const K=[['old','Советские МКД (до 2000)','#D6A84B'],['new','Новые МКД (с 2000)','#F46643'],['izs','ИЖС, сады, дачи','#034038'],['ind','Производство, склады','#6E6E6E'],['soc','Общественные, торговля','#E59BB5'],['gar','Гаражи, стоянки','#BCB3D6']];
+const K=[['old','Советская модернистская застройка','#D6A84B'],['new','Другие многоквартирные дома','#F46643'],['izs','ИЖС, сады, дачи','#034038'],['ind','Производство, склады','#6E6E6E'],['soc','Общественные, торговля','#E59BB5'],['gar','Гаражи, стоянки','#BCB3D6']];
 const KC=Object.fromEntries(K.map(k=>[k[0],k[2]])),KN=Object.fromEntries(K.map(k=>[k[0],k[1]]));
 const REG=['Внешний облик зданий','Информационные и рекламные конструкции','Архитектурно-художественная подсветка','Благоустройство и элементы городской среды'];
 const MAIN=['проспект Ленина','проспект Мира','Комсомольский проспект','Пролетарский проспект','Университетская улица','улица 30 лет Победы'];
@@ -384,7 +384,7 @@ map.on('load',()=>{
  Promise.all(files.map(n=>get(R+n+'.json?v='+V).then(j=>{D[n]=j}))).then(()=>{
   renderZ();
   P3=[];D.nodes.features.forEach(f=>P3.push({k:'n',i:f.properties.i,name:f.properties.n||NODES[f.properties.i-1],f}));
-  P3.sort((a,b)=>a.i-b.i);D.prio.features.forEach(f=>P3.push({k:f.properties.t,name:f.properties.name,f}));
+  P3.sort((a,b)=>a.i-b.i);D.prio.features.filter(f=>!f.properties.pl).forEach(f=>P3.push({k:f.properties.t,name:f.properties.name,f}));
   P4=D.districts.features.map(f=>({i:f.properties.i,n:f.properties.n,f,core:D.cores.features.some(c=>c.properties.n&&c.properties.n.replace('ё','е')===f.properties.n.replace('ё','е'))})).sort((a,b)=>a.i-b.i);
   renderP();renderR();
   const fr=D.frame;map.setMaxBounds([[fr[0]-.05,fr[1]-.02],[fr[2]+.05,fr[3]+.02]]);
@@ -405,8 +405,9 @@ map.on('load',()=>{
   L({id:'dist-f',type:'fill',source:'districts',paint:{'fill-color':['match',['get','i'],...P4.flatMap(o=>[o.i,col(o.i)]),'#888'],'fill-opacity':.1}});
   L({id:'cores',type:'fill',source:'cores',paint:{'fill-color':'#6B0E1D','fill-opacity':.3}});
   L({id:'nodes-f',type:'fill',source:'nodes',paint:{'fill-color':'#21335D','fill-opacity':.14}});
-  L({id:'streets',type:'line',source:'streets',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#fff','line-width':['interpolate',['exponential',1.6],['zoom'],11,['match',['get','c'],1,2,2,1,.4],16,['match',['get','c'],1,14,2,8,4]]}});
-  L({id:'prio',type:'line',source:'prio',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['match',['get','t'],'m','#22315B','#6A7BA6'],'line-width':['interpolate',['linear'],['zoom'],11,3,16,9],'line-dasharray':['match',['get','t'],'e',['literal',[2,1.2]],['literal',[1,0]]],'line-opacity':.9}});
+  L({id:'streets',type:'line',source:'streets',filter:['!=',['get','p'],1],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#fff','line-width':['interpolate',['exponential',1.6],['zoom'],11,['match',['get','c'],1,2,2,1,.4],16,['match',['get','c'],1,14,2,8,4]]}});
+  L({id:'streets-p',type:'line',source:'streets',filter:['==',['get','p'],1],paint:{'line-color':'#fff','line-opacity':.95,'line-width':['interpolate',['exponential',1.6],['zoom'],11,['match',['get','c'],1,2,2,1,.6],16,['match',['get','c'],1,12,2,7,4]],'line-dasharray':[1.6,1.2]}});
+  L({id:'prio',type:'line',source:'prio',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['match',['get','t'],'m','#22315B','#6A7BA6'],'line-width':['interpolate',['linear'],['zoom'],11,3,16,9],'line-dasharray':['case',['has','pl'],['literal',[1.4,1]],['literal',[1,0]]],'line-opacity':.9}});
   L({id:'dist-l',type:'line',source:'districts',paint:{'line-color':['match',['get','i'],...P4.flatMap(o=>[o.i,col(o.i)]),'#888'],'line-width':2,'line-dasharray':[3,2]}});
   L({id:'nodes-l',type:'line',source:'nodes',paint:{'line-color':'#21335D','line-width':2.2}});
   L({id:'mkr-l',type:'line',source:'mkr',layout:{visibility:'none'},paint:{'line-color':'#6B6F80','line-width':1.1,'line-dasharray':[3,2]}});
