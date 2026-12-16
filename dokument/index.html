@@ -7,7 +7,7 @@
 <link rel="icon" href="../favicon.svg?v=fox2" type="image/svg+xml">
 <link rel="icon" href="../favicon-32.png?v=fox2" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png?v=fox2">
-<meta name="description" content="Дизайн-код Сургута: схема зонирования, книги правил по зонам, баланс застройки. Предварительная версия для ознакомления.">
+<meta name="description" content="Дизайн-код Сургута: схема зонирования, книги правил по зонам, баланс застройки.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -258,7 +258,6 @@ body.oncover nav.top{transform:translateY(130%);opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
-<div class="prelim" id="prelim">Предварительная версия для ознакомления</div>
 <header class="cover">
   <div class="l">
     <h1>Дизайн<br>код<br>Сургута</h1>
@@ -385,7 +384,7 @@ body.oncover nav.top{transform:translateY(130%);opacity:0;pointer-events:none}
 
 <footer class="band">
   <div class="wrap">
-    <p><b>Дизайн-код Сургута</b> · г. Сургут, ХМАО · 2026 · Предварительная версия для ознакомления.</p>
+    <p><b>Дизайн-код Сургута</b> · г. Сургут, ХМАО · 2026.</p>
     <p>Разработчик: Проектная группа 8.</p>
   </div>
 </footer>
@@ -461,7 +460,7 @@ $('totop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
    const w=document.querySelector('nav.top .wrap'),act=[...w.querySelectorAll('a.on')].filter(a=>a.offsetParent).pop();if(act&&w.scrollWidth>w.clientWidth){const l=act.offsetLeft-w.clientWidth/2+act.offsetWidth/2;if(Math.abs(w.scrollLeft-l)>40)w.scrollTo({left:l,behavior:'smooth'})}
    $('totop').classList.toggle('show',scrollY>600)};
  addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(spy)},{passive:true});addEventListener('load',spy);setTimeout(spy,300);}
-const setPH=()=>document.documentElement.style.setProperty('--ph',$('prelim').offsetHeight+'px');setPH();addEventListener('resize',setPH);
+document.documentElement.style.setProperty('--ph','0px');
 $('tasks').innerHTML=TASKS.map(([h,p],i)=>`<li><b>0${i+1}</b><div><h3>${h}</h3><p style="margin:0">${p}</p></div></li>`).join('');
 $('probs').innerHTML=PROBS.map(([h,p],i)=>`<div class="prob"><b class="pn">${String(i+1).padStart(2,"0")}</b><div><h3>${h}</h3><p>${p}</p></div></div>`).join('');
 $('struct').innerHTML=SECS.map(([n,t,k,d,ch])=>`<div class="sec"><div class="vol"><b>${n}</b>${t}</div><div>${k.includes('.')?`<em>${k}</em>`:''}<p>${d}</p>${ch.length?`<div class="chips">${ch.map(c=>`<span>${c}</span>`).join('')}</div>`:''}</div></div>`).join('')+
