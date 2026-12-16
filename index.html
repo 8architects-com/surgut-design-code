@@ -44,7 +44,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .shr{display:grid;grid-template-columns:auto 1fr;align-items:center;padding-left:22px}
 .ck{appearance:none;margin:0;width:22px;height:22px;border:2px solid #9aa0b4;border-radius:5px;background:#fff;cursor:pointer;display:grid;place-items:center}
 .ck:checked{background:var(--navy);border-color:var(--navy)}
-.ck:checked::after{content:'';width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-1px) rotate(45deg)}
+.ck:checked::after{content:'';width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:translateY(-2.5px) rotate(45deg)}
 .ck:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .shr .sh{padding-left:12px}
 .sw{width:42px;height:24px;border-radius:12px;border:0;background:#cfd3de;position:relative;padding:0;flex:none;transition:background .2s}
@@ -78,7 +78,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .grp{font-size:13px;font-weight:700;color:var(--mut);margin:14px 0 6px}
 .it{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:none;border:0;border-radius:8px;padding:7px 8px;font-size:14.5px}
 .it:hover,.it[aria-pressed=true]{background:var(--card)}
-.it .ic{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:var(--navy)}
+.it .ic{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:#0D4A3A}
 .it .ln{width:24px;height:4px;flex:none;border-radius:2px}
 .det{background:var(--card);border-radius:10px;padding:10px 12px;margin:4px 0 8px;font-size:14px}
 .side .ft{border-top:1px solid var(--line);padding:12px 22px;font-size:13px;color:var(--mut);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
@@ -209,7 +209,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='1500d';
+const R='';const V='1500f';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советская модернистская застройка',pct:53},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'другие многоквартирные дома',pct:36},
@@ -292,7 +292,7 @@ function selZ(n){curZ=n;if(n)ON.z=true;syncSw();renderZ();if(!mapReady)return;pa
 /* раздел 3 */
 let P3=[],sel3=-1;
 function renderP(){const b=$('sbp');
-  b.innerHTML=`<p class="lead">${R3}</p>`+['n','m','e'].map(k=>`<div class="grp">${GRP[k]}</div>`+P3.map((o,x)=>o.k!==k?'':`<button class="it" data-x="${x}" aria-pressed="${x===sel3}">${k==='n'?`<span class="ic">${o.i}</span>`:`<span class="ln" style="background:${k==='m'?'#22315B':'repeating-linear-gradient(90deg,#6A7BA6 0 6px,transparent 6px 9px)'}"></span>`}<span>${esc(o.name)}</span></button>${x===sel3?`<div class="det">${TXT[k]}</div>`:''}`).join('')).join('');
+  b.innerHTML=`<p class="lead">${R3}</p>`+['n','m','e'].map(k=>`<div class="grp">${GRP[k]}</div>`+P3.map((o,x)=>o.k!==k?'':`<button class="it" data-x="${x}" aria-pressed="${x===sel3}">${k==='n'?`<span class="ic">${o.i}</span>`:`<span class="ln" style="background:${k==='m'?'#0D4A3A':'#2A5FA8'}"></span>`}<span>${esc(o.name)}</span></button>${x===sel3?`<div class="det">${TXT[k]}</div>`:''}`).join('')).join('');
   b.querySelectorAll('.it').forEach(x=>x.onclick=()=>pick3(+x.dataset.x===sel3?-1:+x.dataset.x))}
 function pick3(x){sel3=x;if(x>=0)layOn('p');renderP();if(!mapReady)return;const o=P3[x];
   setHL(o?o.f:null);if(o)fit(bbox(o.f.geometry),o.k==='n'?16:14.5);else home()}
@@ -359,7 +359,7 @@ function bldColor0(){
   if(selS)return selS.k==='y'?['case',['==',['to-number',['coalesce',['get','y'],0]],+selS.v],'#21335D',GREY]:['case',['==',['get','s'],selS.v],'#21335D',GREY];
   let c=ON.z?['match',['get','z'],...Object.entries(Z).flatMap(([n,z])=>[n,(!curZ||curZ===n)?z.c:GREY]),GREY]:GREY;
   if(ON.r&&!ON.z)c=['match',['coalesce',['get','d'],''],...P4.flatMap(o=>[o.n,col(o.i)]),GREY];
-  if(ON.p)c=['case',['has','u'],'#21335D',['==',['get','pf'],'m'],'#4D6399',['==',['get','pf'],'e'],'#8F9CC4',c];
+  if(ON.p)c=['case',['has','u'],'#0D4A3A',['==',['get','pf'],'m'],'#4F7D6E',['==',['get','pf'],'e'],'#7D9BCB',c];
   if(ON.r)c=['case',['has','c'],'#6B0E1D',c];
   return c;
 }
@@ -370,7 +370,7 @@ function paint(){if(!mapReady)return;
   if(typeof valSync==='function'&&VAL.length)valSync();
   for(const [id,k] of [['mkr-l','mkr'],['mkr-t','mkr'],['border','border'],['city','city'],['ntc','ntc'],['vid-s','vid'],['vid-p','vid'],['vid-t','vid'],['ago-f','ago'],['ago-b','ago'],['ago-l','ago'],['ago-t','ago']])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',ML[k]?'visible':'none');
   map.setPaintProperty('bld','fill-extrusion-color',['case',['in',['id'],['literal',selB]],'#21335D',bldColor()]);
-  for(const [id,s] of [['nodes-f','p'],['nodes-l','p'],['prio','p'],['nodes-t','p'],['dist-f','r'],['dist-l','r'],['cores','r'],['dist-t','r']])map.setLayoutProperty(id,'visibility',ON[s]?'visible':'none');
+  for(const [id,s] of [['nodes-f','p'],['nodes-l','p'],['prio','p'],['nodes-c','p'],['nodes-t','p'],['dist-f','r'],['dist-l','r'],['cores','r'],['dist-t','r']])map.setLayoutProperty(id,'visibility',ON[s]?'visible':'none');
 }
 function setHL(f){if(!mapReady)return;map.getSource('hl').setData({type:'FeatureCollection',features:f?[f]:[]})}
 let selB=[];function setBHL(id){selB=id==null?[]:grp(id);if(mapReady&&map.getLayer('ntc'))map.setPaintProperty('ntc','fill-extrusion-color','#E6E8EC');if(mapReady)map.setPaintProperty('bld','fill-extrusion-color',['case',['in',['id'],['literal',selB]],'#21335D',bldColor()])}
@@ -397,7 +397,7 @@ map.on('load',()=>{
   src('hl',{type:'FeatureCollection',features:[]});
   src('lab',{type:'FeatureCollection',features:D.labels.map(([n,c,y,x,a])=>({type:'Feature',properties:{n,c,a},geometry:{type:'Point',coordinates:[x,y]}}))});
   src('wlab',{type:'FeatureCollection',features:D.wlabels.map(([n,y,x])=>({type:'Feature',properties:{n},geometry:{type:'Point',coordinates:[x,y]}}))});
-  src('ntag',{type:'FeatureCollection',features:D.nodes.features.map(f=>({type:'Feature',properties:{t:'Узел '+f.properties.i},geometry:{type:'Point',coordinates:ctr(f.geometry)}}))});
+  src('ntag',{type:'FeatureCollection',features:D.nodes.features.map(f=>({type:'Feature',properties:{t:String(f.properties.i)},geometry:{type:'Point',coordinates:ctr(f.geometry)}}))});
   src('mkr',D.mkr);src('mkrt',{type:'FeatureCollection',features:D.mkr.features.map(f=>({type:'Feature',properties:{n:f.properties.n},geometry:{type:'Point',coordinates:ctr(f.geometry)}}))});
   src('dtag',{type:'FeatureCollection',features:P4.map(o=>({type:'Feature',properties:{t:o.i+'. '+o.n,c:col(o.i)},geometry:{type:'Point',coordinates:ctr(o.f.geometry)}}))});
   const L=(o)=>map.addLayer(o);
@@ -409,12 +409,12 @@ map.on('load',()=>{
   L({id:'zones-l',type:'line',source:'zones',paint:{'line-color':['match',['get','z'],...Object.entries(Z).flatMap(([n,z])=>[n,z.c]),'#999'],'line-width':1}});
   L({id:'dist-f',type:'fill',source:'districts',paint:{'fill-color':['match',['get','i'],...P4.flatMap(o=>[o.i,col(o.i)]),'#888'],'fill-opacity':.1}});
   L({id:'cores',type:'fill',source:'cores',paint:{'fill-color':'#6B0E1D','fill-opacity':.3}});
-  L({id:'nodes-f',type:'fill',source:'nodes',paint:{'fill-color':'#21335D','fill-opacity':.14}});
+  L({id:'nodes-f',type:'fill',source:'nodes',paint:{'fill-color':'#0D4A3A','fill-opacity':.14}});
   L({id:'streets',type:'line',source:'streets',filter:['!=',['get','p'],1],layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#fff','line-width':['interpolate',['exponential',1.6],['zoom'],11,['match',['get','c'],1,2,2,1,.4],16,['match',['get','c'],1,14,2,8,4]]}});
   L({id:'streets-p',type:'line',source:'streets',filter:['==',['get','p'],1],paint:{'line-color':'#fff','line-opacity':.95,'line-width':['interpolate',['exponential',1.6],['zoom'],11,['match',['get','c'],1,2,2,1,.6],16,['match',['get','c'],1,12,2,7,4]],'line-dasharray':[1.6,1.2]}});
-  L({id:'prio',type:'line',source:'prio',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['match',['get','t'],'m','#22315B','#6A7BA6'],'line-width':['interpolate',['linear'],['zoom'],11,3,16,9],'line-dasharray':['case',['has','pl'],['literal',[1.4,1]],['literal',[1,0]]],'line-opacity':.9}});
+  L({id:'prio',type:'line',source:'prio',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':['match',['get','t'],'m','#0D4A3A','#2A5FA8'],'line-width':['interpolate',['linear'],['zoom'],11,3,16,9],'line-dasharray':['case',['has','pl'],['literal',[1.4,1]],['literal',[1,0]]],'line-opacity':.9}});
   L({id:'dist-l',type:'line',source:'districts',paint:{'line-color':['match',['get','i'],...P4.flatMap(o=>[o.i,col(o.i)]),'#888'],'line-width':2,'line-dasharray':[3,2]}});
-  L({id:'nodes-l',type:'line',source:'nodes',paint:{'line-color':'#21335D','line-width':2.2}});
+  L({id:'nodes-l',type:'line',source:'nodes',paint:{'line-color':'#0D4A3A','line-width':2.2}});
   L({id:'mkr-l',type:'line',source:'mkr',layout:{visibility:'none'},paint:{'line-color':'#6B6F80','line-width':1.1,'line-dasharray':[3,2]}});
   L({id:'border',type:'line',source:'border',paint:{'line-color':'#171C59','line-width':2}});
   get('ago.json?v='+V).then(d=>{map.addSource('ago',{type:'geojson',data:d});const vis=ML.ago?'visible':'none';
@@ -435,7 +435,8 @@ map.on('load',()=>{
   const T={'text-font':['Noto Sans Regular'],'text-allow-overlap':false,'text-padding':14};
   L({id:'wlab',type:'symbol',source:'wlab',layout:{...T,'text-field':['get','n'],'text-size':13},paint:{'text-color':'#3c7aa8','text-halo-color':'#fff','text-halo-width':1.4}});
   L({id:'lab',type:'symbol',source:'lab',minzoom:12,filter:['step',['zoom'],['==',['get','c'],1],13.5,['<=',['get','c'],2],15,true],layout:{...T,'text-field':['get','n'],'text-size':['match',['get','c'],1,13,11.5],'text-rotate':['get','a'],'text-rotation-alignment':'map','text-pitch-alignment':'viewport','symbol-sort-key':['get','c']},paint:{'text-color':'#3a3f52','text-halo-color':'#fff','text-halo-width':1.6}});
-  L({id:'nodes-t',type:'symbol',source:'ntag',minzoom:12,layout:{...T,'text-field':['get','t'],'text-size':13,'text-allow-overlap':true},paint:{'text-color':'#21335D','text-halo-color':'#fff','text-halo-width':2}});
+  L({id:'nodes-c',type:'circle',source:'ntag',paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,8,15,13],'circle-color':'#0D4A3A','circle-stroke-color':'#fff','circle-stroke-width':1.5}});
+  L({id:'nodes-t',type:'symbol',source:'ntag',layout:{'text-font':['Noto Sans Regular'],'text-field':['get','t'],'text-size':['interpolate',['linear'],['zoom'],10,11,15,15],'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':'#fff'}});
   L({id:'mkr-t',type:'symbol',source:'mkrt',minzoom:11.5,layout:{...T,visibility:'none','text-field':['get','n'],'text-size':12},paint:{'text-color':'#4D5160','text-halo-color':'#fff','text-halo-width':1.8}});
   get('airport.json?v='+V).then(d=>{map.addSource('air',{type:'geojson',data:d});
    L({id:'air',type:'fill-extrusion',source:'air',filter:['==',['geometry-type'],'Polygon'],paint:{'fill-extrusion-color':['case',['==',['get','t'],1],'#4D6399','#C9CCD6'],'fill-extrusion-height':['*',['get','l'],4],'fill-extrusion-opacity':.92}});
