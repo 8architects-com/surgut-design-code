@@ -179,17 +179,17 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 </style>
 <style>
 .vc{position:absolute;left:0;top:0;pointer-events:none}
-.lbx{position:fixed;inset:0;z-index:50;background:rgba(12,18,32,.88);display:flex;align-items:center;justify-content:center;padding:24px 64px}
+.lbx{position:fixed;right:14px;top:14px;width:var(--lw,55vw);max-height:calc(100vh - 28px);z-index:50;background:rgba(12,18,32,.94);border-radius:14px;box-shadow:0 14px 40px rgba(20,30,60,.35);display:flex;align-items:center;justify-content:center;padding:54px 58px 16px}
 .lbx[hidden]{display:none}
 .lbx figure{margin:0;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center}
-.lbx img{max-width:100%;max-height:calc(100vh - 140px);object-fit:contain;border-radius:6px;background:#222}
+.lbx img{max-width:100%;max-height:calc(100vh - 190px);object-fit:contain;border-radius:6px;background:#222}
 .lbx figcaption{color:#fff;margin-top:10px;text-align:center;font-size:14.5px;line-height:1.35}
 .lbx figcaption b,.lbx figcaption span,.lbx figcaption small{display:block}.lbx figcaption small{color:#B9C0CE;font-size:12.5px;margin-top:2px}
 .lbx button{position:absolute;border:0;background:rgba(255,255,255,.14);color:#fff;border-radius:50%;width:44px;height:44px;font-size:28px;line-height:1;cursor:pointer}
 .lbx button:hover{background:rgba(255,255,255,.28)}
 .lbx .lx{top:14px;right:14px}.lbx .lp{left:12px;top:50%;transform:translateY(-50%)}.lbx .ln2{right:12px;top:50%;transform:translateY(-50%)}
 .lbx button[hidden]{display:none}
-@media (max-width:820px){.lbx{padding:56px 8px 16px}.lbx .lp,.lbx .ln2{top:auto;bottom:14px;transform:none}}
+@media (max-width:820px){.lbx{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:66vh;padding:52px 8px 12px}.lbx img{max-height:calc(66vh - 130px)}.lbx .lp,.lbx .ln2{top:8px;transform:none}.lbx .lp{left:8px}.lbx .ln2{left:60px;right:auto}}
 .vc .st{position:absolute;left:0;bottom:0;width:1.5px;background:#21335D;transform:translateX(-50%)}
 .vc .dt{position:absolute;left:0;bottom:-4px;width:8px;height:8px;border-radius:50%;background:#21335D;border:2px solid #fff;transform:translateX(-50%);box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .vc .lb{position:absolute;left:0;transform:translate(-50%,-100%);background:#fff;border-radius:10px;padding:6px 10px 6px 9px;box-shadow:0 4px 14px rgba(20,30,60,.18);font:600 12.5px/1.25 Inter,system-ui,sans-serif;color:#1B2233;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis;pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:7px}
@@ -223,7 +223,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='1500i';
+const R='';const V='1500k';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советская модернистская застройка',pct:53},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'другие многоквартирные дома',pct:36},
@@ -389,7 +389,7 @@ function paint(){if(!mapReady)return;
   if(typeof valSync==='function'&&VAL.length)valSync();
   for(const [id,k] of [['mkr-l','mkr'],['mkr-t','mkr'],['border','border'],['city','city'],['ntc','ntc'],['vid-s','vid'],['vid-p','vid'],['vid-t','vid'],['ago-f','ago'],['ago-b','ago'],['ago-l','ago'],['ago-t','ago']])if(map.getLayer(id))map.setLayoutProperty(id,'visibility',ML[k]?'visible':'none');
   map.setPaintProperty('bld','fill-extrusion-color',['case',['in',['id'],['literal',selB]],'#21335D',bldColor()]);
-  for(const [id,s] of [['nodes-f','p'],['nodes-l','p'],['prio','p'],['uzf-s','p'],['uzf-p','p'],['nodes-c','p'],['nodes-t','p'],['dist-f','r'],['dist-l','r'],['cores','r'],['dist-t','r']])map.setLayoutProperty(id,'visibility',ON[s]?'visible':'none');
+  for(const [id,s] of [['nodes-f','p'],['nodes-l','p'],['prio','p'],['uzf-s','p'],['uzf-p','p'],['dist-f','r'],['dist-l','r'],['cores','r'],['dist-t','r']])map.setLayoutProperty(id,'visibility',ON[s]?'visible':'none');
 }
 function setHL(f){if(!mapReady)return;map.getSource('hl').setData({type:'FeatureCollection',features:f?[f]:[]})}
 let selB=[];function setBHL(id){selB=id==null?[]:grp(id);if(mapReady&&map.getLayer('ntc'))map.setPaintProperty('ntc','fill-extrusion-color','#E6E8EC');if(mapReady)map.setPaintProperty('bld','fill-extrusion-color',['case',['in',['id'],['literal',selB]],'#21335D',bldColor()])}
@@ -455,10 +455,8 @@ map.on('load',()=>{
   L({id:'wlab',type:'symbol',source:'wlab',layout:{...T,'text-field':['get','n'],'text-size':13},paint:{'text-color':'#3c7aa8','text-halo-color':'#fff','text-halo-width':1.4}});
   L({id:'lab',type:'symbol',source:'lab',minzoom:12,filter:['step',['zoom'],['==',['get','c'],1],13.5,['<=',['get','c'],2],15,true],layout:{...T,'text-field':['get','n'],'text-size':['match',['get','c'],1,13,11.5],'text-rotate':['get','a'],'text-rotation-alignment':'map','text-pitch-alignment':'viewport','symbol-sort-key':['get','c']},paint:{'text-color':'#3a3f52','text-halo-color':'#fff','text-halo-width':1.6}});
   // фото «после» в узлах: сектор обзора + точка съёмки, клик — картинка
-  L({id:'uzf-s',type:'fill',source:'uzf',minzoom:12.5,filter:['==',['get','k'],'s'],paint:{'fill-color':'#0D4A3A','fill-opacity':.28}});
+  L({id:'uzf-s',type:'fill',source:'uzf',minzoom:12.5,filter:['==',['get','k'],'s'],paint:{'fill-color':'#0D4A3A','fill-opacity':['case',['==',['get','i'],-99],.6,.28]}});
   L({id:'uzf-p',type:'circle',source:'uzf',minzoom:12.5,filter:['==',['get','k'],'p'],paint:{'circle-radius':['interpolate',['linear'],['zoom'],13,4.5,17,8],'circle-color':'#fff','circle-stroke-color':'#0D4A3A','circle-stroke-width':2.5}});
-  L({id:'nodes-c',type:'circle',source:'ntag',paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,8,15,13],'circle-color':'#0D4A3A','circle-stroke-color':'#fff','circle-stroke-width':1.5}});
-  L({id:'nodes-t',type:'symbol',source:'ntag',layout:{'text-font':['Noto Sans Regular'],'text-field':['get','t'],'text-size':['interpolate',['linear'],['zoom'],10,11,15,15],'text-allow-overlap':true,'text-ignore-placement':true},paint:{'text-color':'#fff'}});
   L({id:'mkr-t',type:'symbol',source:'mkrt',minzoom:11.5,layout:{...T,visibility:'none','text-field':['get','n'],'text-size':12},paint:{'text-color':'#4D5160','text-halo-color':'#fff','text-halo-width':1.8}});
   get('airport.json?v='+V).then(d=>{map.addSource('air',{type:'geojson',data:d});
    L({id:'air',type:'fill-extrusion',source:'air',filter:['==',['geometry-type'],'Polygon'],paint:{'fill-extrusion-color':['case',['==',['get','t'],1],'#4D6399','#C9CCD6'],'fill-extrusion-height':['*',['get','l'],4],'fill-extrusion-opacity':.92}});
@@ -529,12 +527,14 @@ function openLbx(i){const all=UZ(),o=all.find(f=>f.properties.i===i);if(!o)retur
   const im=lbx.querySelector('img');im.src='img/uzly/'+q.f+'?v='+V;im.alt=q.t;
   const head=q.u?`Узел ${q.u}. ${esc(NODES[q.u-1])}`:'Приветственные улицы';
   lbx.querySelector('figcaption').innerHTML=`<b>${head}</b><span>${esc(q.t)}</span><small>Как может выглядеть место по правилам дизайн-кода · ${grp.indexOf(o)+1} из ${grp.length}</small>`;
-  lbx.querySelector('.lp').hidden=lbx.querySelector('.ln2').hidden=grp.length<2;lbx.hidden=false;lbx.querySelector('.lx').focus();
-  if(map.getLayer('uzf-p'))map.setPaintProperty('uzf-p','circle-color',['case',['==',['get','i'],i],'#0D4A3A','#fff'])}
+  lbx.querySelector('.lp').hidden=lbx.querySelector('.ln2').hidden=grp.length<2;lbx.style.setProperty('--lw',Math.round(Math.min(1100,map.getContainer().clientWidth*.6))+'px');lbx.hidden=false;lbx.querySelector('.lx').focus();
+  if(map.getLayer('uzf-p')){map.setPaintProperty('uzf-p','circle-color',['case',['==',['get','i'],i],'#0D4A3A','#fff']);map.setPaintProperty('uzf-s','fill-opacity',['case',['==',['get','i'],i],.6,.28])}
+  const mob=matchMedia('(max-width:820px)').matches,r=lbx.getBoundingClientRect(),c=map.getContainer().getBoundingClientRect();
+  const pad=mob?{top:0,bottom:Math.max(0,c.bottom-r.top),left:0,right:0}:{top:0,bottom:0,left:0,right:Math.max(0,c.right-r.left)};
+  map.easeTo({center:o.geometry.coordinates,zoom:Math.max(map.getZoom(),16.3),pitch:0,bearing:0,padding:pad,duration:600})}
 function stepLbx(d){const all=UZ(),o=all.find(f=>f.properties.i===lbI),grp=all.filter(f=>f.properties.u===o.properties.u);openLbx(grp[(grp.indexOf(o)+d+grp.length)%grp.length].properties.i)}
-function closeLbx(){lbx.hidden=true;lbI=-1;if(map.getLayer('uzf-p'))map.setPaintProperty('uzf-p','circle-color','#fff')}
+function closeLbx(){lbx.hidden=true;lbI=-1;if(map.getLayer('uzf-p')){map.setPaintProperty('uzf-p','circle-color','#fff');map.setPaintProperty('uzf-s','fill-opacity',.28)}map.easeTo({padding:{top:0,bottom:0,left:0,right:0},duration:400})}
 lbx.querySelector('.lx').onclick=closeLbx;lbx.querySelector('.lp').onclick=()=>stepLbx(-1);lbx.querySelector('.ln2').onclick=()=>stepLbx(1);
-lbx.onclick=e=>{if(e.target===lbx)closeLbx()};
 addEventListener('keydown',e=>{if(lbx.hidden)return;if(e.key==='Escape')closeLbx();else if(e.key==='ArrowLeft')stepLbx(-1);else if(e.key==='ArrowRight')stepLbx(1)});
 
 /* клики */
