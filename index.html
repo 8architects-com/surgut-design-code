@@ -229,7 +229,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
   <div class="serchip" id="serchip" hidden></div>
   <div class="hint" id="hint">Загрузка карты…</div>
   <div class="mlay"><button class="mlb" id="mlb" aria-expanded="false" aria-controls="mlp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/></svg>Слои</button>
-   <div class="mlp" id="mlp" hidden><label><input type="checkbox" data-m="val">Ценные архитектурные объекты</label><label><input type="checkbox" data-m="vid">Видовые точки</label><label><input type="checkbox" data-m="mkr">Микрорайоны</label><label><input type="checkbox" data-m="year">Год постройки</label><div class="yleg" id="yleg" hidden></div><label><input type="checkbox" data-m="mod">Советский модернизм</label><div class="phf" id="modf" hidden></div><label><input type="checkbox" data-m="ago">Зоны АГО (ЕД)</label><div class="phf" id="agol" hidden><span style="display:flex;gap:8px;align-items:center"><i style="flex:none;width:18px;height:12px;border-radius:2px;background:repeating-linear-gradient(135deg,#5B2C83 0 1.2px,transparent 1.2px 5px);border:2px solid #5B2C83"></i>АГО-1 — территория жилой застройки</span><span style="display:flex;gap:8px;align-items:center"><i style="flex:none;width:18px;height:12px;border-radius:2px;background:repeating-linear-gradient(45deg,#B3005E 0 1.2px,transparent 1.2px 5px);border:2px solid #B3005E"></i>АГО-2 — территория, прилегающая к жилой застройке</span><span style="display:flex;gap:8px;align-items:center"><i style="flex:none;width:18px;height:12px;border-radius:2px;background:repeating-linear-gradient(45deg,#0B5394 0 1.2px,transparent 1.2px 5px),repeating-linear-gradient(135deg,#0B5394 0 1.2px,transparent 1.2px 5px);border:2px solid #0B5394"></i>АГО-3 — промышленная территория, не прилегающая к жилой застройке</span></div><label><input type="checkbox" data-m="border" checked>Граница действия дизайн-кода</label><label><input type="checkbox" data-m="city" checked>Граница города Сургута</label></div></div>
+   <div class="mlp" id="mlp" hidden><label><input type="checkbox" data-m="val">Ценные архитектурные объекты</label><label><input type="checkbox" data-m="vid">Видовые точки</label><label><input type="checkbox" data-m="mkr">Микрорайоны</label><label><input type="checkbox" data-m="year">Год постройки</label><div class="yleg" id="yleg" hidden></div><label><input type="checkbox" data-m="mod">Советский модернизм</label><div class="phf" id="modf" hidden></div><div id="agol" hidden></div><label><input type="checkbox" data-m="border" checked>Граница действия дизайн-кода</label><label><input type="checkbox" data-m="city" checked>Граница города Сургута</label></div></div>
   <div class="mbtn" role="group" aria-label="Вид карты"><button id="b3d" aria-pressed="true">3D</button><button id="b2d" aria-pressed="false">2D</button></div>
   <div class="card" id="card" hidden aria-live="polite"></div>
  </div>
@@ -238,7 +238,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='1500r';
+const R='';const V='1500s';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советская модернистская застройка',pct:53},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'другие многоквартирные дома',pct:36},
@@ -451,7 +451,7 @@ map.on('load',()=>{
   L({id:'nodes-l',type:'line',source:'nodes',paint:{'line-color':'#0D4A3A','line-width':2.2}});
   L({id:'mkr-l',type:'line',source:'mkr',layout:{visibility:'none'},paint:{'line-color':'#6B6F80','line-width':1.1,'line-dasharray':[3,2]}});
   L({id:'border',type:'line',source:'border',paint:{'line-color':'#171C59','line-width':2}});
-  get('ago.json?v='+V).then(d=>{map.addSource('ago',{type:'geojson',data:d});const vis=ML.ago?'visible':'none';
+  (window.SHOW_AGO?get('ago.json?v='+V):new Promise(()=>{})).then(d=>{map.addSource('ago',{type:'geojson',data:d});const vis=ML.ago?'visible':'none';
    const AC={1:'#5B2C83',2:'#B3005E',3:'#0B5394'},CM=['match',['get','a'],1,AC[1],2,AC[2],AC[3]];
    // штриховка: АГО-1 «/», АГО-2 «\», АГО-3 сетка — тонкие линии без заливки, цвета зон Кода читаются
    [1,2,3].forEach(k=>{const n=22,c=document.createElement('canvas');c.width=c.height=n*2;const x=c.getContext('2d');x.scale(2,2);x.strokeStyle=AC[k];x.lineWidth=1.1;x.globalAlpha=.75;x.beginPath();
@@ -671,46 +671,7 @@ addEventListener('hashchange',()=>{if(mapReady)route();else{const m=location.has
 scen='z';
 {const m=location.hash.match(/^#zona-2-([1-5])$/);if(m)curZ='2.'+m[1];if(location.hash&&!m)history.replaceState(null,'',location.pathname+location.search);syncSw()}
 get(R+'balance.json?v='+V).then(b=>{D.balance=D.balance||b;renderZ()});
-/* фото натурки */
-(()=>{const PK='https://disk.yandex.ru/d/4g_2zvQ1s2l5fw',API='https://cloud-api.yandex.net/v1/disk/public/resources';
- let P=null,shown=false,base=null;const wrap=$('map');
- const box=document.createElement('div');box.className='cmf php';box.hidden=true;wrap.appendChild(box);
- const lab=document.createElement('label');lab.innerHTML='<input type="checkbox">Фото натурки';$('mlp').appendChild(lab);
- const flt=document.createElement('div');flt.className='phf';flt.id='phff';flt.hidden=true;$('mlp').appendChild(flt);
- lab.querySelector('input').onchange=e=>{shown=e.target.checked;flt.hidden=!shown;if(shown&&!P)load();else vis()};
- const vis=()=>{if(map.getLayer('ph'))map.setLayoutProperty('ph','visibility',shown?'visible':'none');if(!shown)box.hidden=true};
- // время суток по часу съёмки (середина октября: закат ≈17:10)
- const TB=['День','Сумерки','Темнота'];
- function tb(t){if(!t||t.length<16)return -1;const m=+t.slice(11,13)*60+ +t.slice(14,16);return m>=17*60+30||m<7*60?2:m>=16*60+30?1:0}
- const F={tb:null,au:null,dy:null};
- function buildF(){const cnt=k=>{const c={};P.p.forEach(r=>{const v=k==='tb'?tb(r[5]):k==='au'?(r[4]||'—'):((r[5]||'').slice(0,10)||'—');c[v]=(c[v]||0)+1});return c};
-  const grp=(k,title,vals,lab)=>{const c=cnt(k);F[k]=new Set(vals.filter(v=>c[v]));return `<div class="g"><b>${title}</b>${vals.filter(v=>c[v]).map(v=>`<button aria-pressed="true" data-k="${k}" data-v="${esc(v)}">${esc(lab(v))}</button>`).join('')}</div>`};
-  const au=[...new Set(P.p.map(r=>r[4]||'—'))].sort();const dy=[...new Set(P.p.map(r=>(r[5]||'').slice(0,10)||'—'))].sort();
-  flt.innerHTML=grp('tb','Время суток',[0,1,2],v=>TB[v])+grp('au','Автор',au,v=>v)+grp('dy','День',dy,v=>v==='—'?'без даты':v.slice(8,10)+'.'+v.slice(5,7))+'<div class="n" id="phn"></div><button class="rst" type="button">Сброс</button>';
-  flt.querySelector('.rst').onclick=e=>{e.stopPropagation();buildF()};
-  flt.querySelectorAll('.g button').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.k,v=k==='tb'?+b.dataset.v:b.dataset.v;const on=b.getAttribute('aria-pressed')==='true';
-   if(on)F[k].delete(v);else F[k].add(v);b.setAttribute('aria-pressed',!on);applyF()});applyF()}
- function applyF(){if(!map.getLayer('ph'))return;const tbs=[...F.tb];if(tbs.length===3)tbs.push(-1);
-  map.setFilter('ph',['all',['in',['get','tb'],['literal',tbs]],['in',['get','au'],['literal',[...F.au]]],['in',['get','dy'],['literal',[...F.dy]]]]);
-  const n=P.p.filter(r=>{const t=tb(r[5]);return (F.tb.has(t)||(t===-1&&F.tb.size===3))&&F.au.has(r[4]||'—')&&F.dy.has((r[5]||'').slice(0,10)||'—')}).length;$('phn').textContent='Показано фото: '+n;box.hidden=true}
- function load(){get('photos.json?v='+V).then(d=>{P=d;map.addSource('ph',{type:'geojson',data:{type:'FeatureCollection',features:d.p.map((r,i)=>({type:'Feature',properties:{i,tb:tb(r[5]),au:r[4]||'—',dy:(r[5]||'').slice(0,10)||'—'},geometry:{type:'Point',coordinates:[r[0],r[1]]}}))}});
-  map.addLayer({id:'ph',type:'circle',source:'ph',paint:{'circle-radius':['interpolate',['linear'],['zoom'],10,2.5,16,6],'circle-color':'#0E8C7F','circle-stroke-color':'#fff','circle-stroke-width':1.2}});
-  map.on('mouseenter','ph',()=>map.getCanvas().style.cursor='pointer');map.on('mouseleave','ph',()=>map.getCanvas().style.cursor='');vis();buildF()})}
- // корень публичной папки внутри
- function getBase(){if(base!==null)return Promise.resolve(base);
-  return fetch(API+'?public_key='+encodeURIComponent(PK)+'&limit=100').then(r=>r.json()).then(d=>{const n=((d._embedded||{}).items||[]).map(x=>x.name);
-   base=n.includes('Натурное исследование')?'':n.includes('Фото по местам')?'Натурное исследование/':n.some(x=>/^\d /.test(x))?'Натурное исследование/Фото по местам/':'';return base}).catch(()=>{base='';return base})}
- function rel(r){const f=P.d[r[2]]+'/'+r[3];return f.startsWith(base)?f.slice(base.length):f}
- function place(pt){const p=map.project(pt),W=wrap.clientWidth,H=wrap.clientHeight;box.style.left=Math.max(8,Math.min(p.x+12,W-310))+'px';box.style.top=Math.max(8,Math.min(p.y-40,H-box.offsetHeight-8))+'px'}
- function show(r){const ll=[r[0],r[1]];
-  box.innerHTML=`<img alt="Фото" hidden><div class="meta">${esc(r[4]||'Автор не указан')}${r[5]?' · '+esc(r[5].split(' ')[0].split('-').reverse().join('.'))+' '+esc(r[5].split(' ')[1]||''):''}</div>${r[6]?`<p class="tx">${esc(r[6])}</p>`:''}<div class="row"><a class="go" target="_blank" rel="noopener" href="#">Открыть фото ↗</a><button class="no">Закрыть</button></div>`;
-  box.hidden=false;place(ll);box.querySelector('.no').onclick=()=>box.hidden=true;
-  getBase().then(()=>{const p=rel(r);box.querySelector('.go').href=PK+'/'+p.split('/').map(encodeURIComponent).join('/');
-   return fetch(API+'?public_key='+encodeURIComponent(PK)+'&path='+encodeURIComponent('/'+p)+'&preview_size=M&preview_crop=false').then(x=>x.json()).then(d=>{const im=box.querySelector('img');if(!im)return;const src=[d.preview,d.file].filter(Boolean);let k=0;im.referrerPolicy='no-referrer';im.onload=()=>{im.hidden=false;place(ll)};im.onerror=()=>{if(++k<src.length)im.src=src[k];else im.hidden=true};if(src.length)im.src=src[0]})}).catch(()=>{})}
- window.phClick=e=>{if(!shown||!map.getLayer('ph'))return false;const f=map.queryRenderedFeatures([[e.point.x-5,e.point.y-5],[e.point.x+5,e.point.y+5]],{layers:['ph']})[0];
-  if(f){show(P.p[f.properties.i]);return true}box.hidden=true;return false};
- addEventListener('keydown',e=>{if(e.key==='Escape')box.hidden=true});
-})();
+/* фото натурки — временно снято 18.12, код в архиве проекта и в истории git */
 
 }
 </script>
