@@ -80,6 +80,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .it:hover,.it[aria-pressed=true]{background:var(--card)}
 .it .ic{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:#0D4A3A}
 .it .ln{width:24px;height:4px;flex:none;border-radius:2px}
+.gd{color:var(--mut);font-size:13.5px;margin:0 0 6px}
+.it .sub{display:block;font-size:12.5px;color:var(--mut)}
+.lg{display:flex;gap:10px;font-size:13.5px;margin:6px 0}.lg i{flex:none;width:22px;height:14px;border-radius:2px;margin-top:3px}
 .det{background:var(--card);border-radius:10px;padding:10px 12px;margin:4px 0 8px;font-size:14px}
 .side .ft{border-top:1px solid var(--line);padding:12px 22px;font-size:13px;color:var(--mut);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .side .ft a{color:var(--navy);font-weight:600}
@@ -209,7 +212,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='1500f';
+const R='';const V='1500g';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советская модернистская застройка',pct:53},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'другие многоквартирные дома',pct:36},
@@ -219,15 +222,20 @@ const Z={
 };
 const K=[['old','Советская модернистская застройка','#D6A84B'],['new','Другие многоквартирные дома','#F46643'],['izs','ИЖС, сады, дачи','#034038'],['ind','Производство, склады','#6E6E6E'],['soc','Общественные, торговля','#E59BB5'],['gar','Гаражи, стоянки','#BCB3D6']];
 const KC=Object.fromEntries(K.map(k=>[k[0],k[2]])),KN=Object.fromEntries(K.map(k=>[k[0],k[1]]));
-const REG=['Внешний облик зданий','Информационные и рекламные конструкции','Архитектурно-художественная подсветка','Благоустройство и элементы городской среды'];
+const REG=['Внешний облик зданий','Информационные конструкции','Рекламные конструкции','Архитектурно-художественная подсветка','Благоустройство и элементы городской среды'];
 const MAIN=['проспект Ленина','проспект Мира','Комсомольский проспект','Пролетарский проспект','Университетская улица','улица 30 лет Победы'];
-const ENTR=['Тюменский тракт','Нефтеюганское шоссе','Нижневартовское шоссе','Аэрофлотская улица','улица Грибоедова'];
-const R2='На схеме зонирования найдите зону, к которой относится территория проектирования и откройте одноименную книгу.';
-const R3='Раздел содержит перечень приоритетных территорий (ключевых улиц и узлов) с иллюстрациями конкретных решений по приведению облика городской среды в соответствие с дизайн-кодом.';
-const R4='Раздел содержит перечень исторических районов и дополнительные рекомендации для разработки проектов в них.';
-const TXT={n:'Городские узлы. Семь городских мест притяжения',m:'Здесь проходит повседневная жизнь города, поэтому здесь самые внимательные решения по фасадам, витринам и благоустройству.',e:'Первое, что видит гость, поэтому они должны быть представительными.'};
-const GRP={n:'Городские узлы',m:'Главные улицы',e:'Въезды в город'};
-const CORE='В каждом районе выделено ядро — территория, где проекты должны транслировать уникальный образ места.';
+const ENTR=['Тюменский тракт','Нефтеюганское шоссе','Нижневартовское шоссе','Нижневартовский тракт','Аэрофлотская улица','улица Грибоедова'];
+const R2='Обязательные правила для внешнего облика городской среды собраны в <b>Книге 2</b>, состоящей из пяти разделов — для пяти зон города.';
+const R3=['Приоритетные территории — это пилотные площадки для первоочередного внедрения дизайн-кода города Сургута. Это ключевые улицы и семь городских узлов, имеющих важное значение для восприятия городской среды жителями и гостями.','Перечень приоритетных территорий сформирован с учётом планов развития города, позиции администрации Сургута, экспертных оценок и мнений жителей, полученных в ходе предпроектного исследования.','Книга содержит разбор городских узлов, иллюстрирующий, как Правила для внешнего облика городской среды (Дизайн-код. Книга 2) работают на конкретных территориях.'];
+const R4=['В разделе описаны особенности и ценность исторических районов и приведены принципы проектирования для сохранения их исторического облика и локальной идентичности. Рекомендации дополняют общегородские требования дизайн-кода, действующие в соответствии с территориальным зонированием.'];
+const R4B='Границы определены экспертно по трём признакам: территория первого поселения, сохранившееся ядро и концентрация ценных объектов.';
+const TKAN='Сложившаяся застройка, в которой сохранились отдельные исторические черты и локальные ценности.';
+const TXT={n:'Семь городских мест притяжения.',m:'Улицы повседневных маршрутов горожан. Здесь особое внимание уделяется фасадам, витринам и благоустройству.',e:'Формируют первое впечатление о Сургуте. Вдоль них важно согласовать оформление фасадов и ограждений, выделять ориентиры светом и обеспечить удобные подходы к остановкам.'};
+// списки улиц — как на слайде Книги 3 (подпись → название в prio.json)
+const STR={e:[['Тюменский тракт','Тюменский тракт'],['Нефтеюганское шоссе','Нефтеюганское шоссе'],['Нижневартовский тракт','Нижневартовский тракт'],['ул. Аэрофлотская','Аэрофлотская улица'],['ул. Грибоедова','улица Грибоедова']],m:[['пр. Ленина','проспект Ленина'],['пр. Мира','проспект Мира'],['Комсомольский пр.','Комсомольский проспект'],['Пролетарский пр.','Пролетарский проспект'],['ул. Университетская','Университетская улица'],['ул. 30 лет Победы','улица 30 лет Победы']]};
+const NSUB=['ТЦ «Магнат»','Троицкий собор','Аврора','Памятник основателям','ТЦ «Клубника»','','Чёрный мыс'];
+const GRP={n:'Городские узлы',m:'Главные улицы',e:'Приветственные улицы'};
+const CORE='Общественные пространства, воспринимаемые жителями как центр района.';
 const PAL=['#8B7A3A','#A6192E','#21335D','#6A7BA6','#B07B2C','#5E7F5A','#7D5A8C','#3E7C8C'];
 const col=i=>'#A6192E';
 const GREY='#D7D9E0';
@@ -279,8 +287,8 @@ function tips(el){el.querySelectorAll('[data-t]').forEach(p=>{p.onmousemove=e=>s
 /* раздел 2 */
 function renderZ(){
   const b=$('sbz');if(!D.balance)return;hideTip();
-  b.innerHTML=`<p class="lead">${R2}</p>${curZ?`<button class="allz" id="allz">← Все зоны</button>`:''}<div class="books">${Object.entries(Z).map(([n,z])=>`<button class="bk" data-z="${n}" aria-pressed="${n===curZ}" style="color:${z.c}"><img src="${bookImg(n)}" alt=""><span><b>Книга ${n}</b><span style="color:var(--ink)">${z.t}</span></span></button>`).join('')}</div>`+
-  (curZ?(()=>{const z=Z[curZ];return `<div class="zd"><p>${z.s}</p><h4 style="margin:12px 0 8px">Баланс застройки</h4><div class="ring">${ringSVG(curZ)}<div class="leg">${order(curZ).filter(x=>x[1]>=1).map(([k,p])=>`<span><i class="dot" style="background:${KC[k]}"></i>${KN[k]}<b>${Math.round(p)}%</b></span>`).join('')}</div></div><h4 style="margin:14px 0 4px">Что регламентирует каждая книга</h4><ul class="reg">${REG.map(r=>`<li>${r}</li>`).join('')}</ul></div>`})()
+  b.innerHTML=`<p class="lead">${R2}</p>${curZ?`<button class="allz" id="allz">← Все зоны</button>`:''}<div class="books">${Object.entries(Z).map(([n,z])=>`<button class="bk" data-z="${n}" aria-pressed="${n===curZ}" style="color:${z.c}"><img src="${bookImg(n)}" alt=""><span><b>Раздел ${n}</b><span style="color:var(--ink)">${z.t}</span></span></button>`).join('')}</div>`+
+  (curZ?(()=>{const z=Z[curZ];return `<div class="zd"><p>${z.s}</p><h4 style="margin:12px 0 8px">Баланс застройки</h4><div class="ring">${ringSVG(curZ)}<div class="leg">${order(curZ).filter(x=>x[1]>=1).map(([k,p])=>`<span><i class="dot" style="background:${KC[k]}"></i>${KN[k]}<b>${Math.round(p)}%</b></span>`).join('')}</div></div><h4 style="margin:14px 0 4px">Что регламентирует каждый раздел</h4><ul class="reg">${REG.map(r=>`<li>${r}</li>`).join('')}</ul></div>`})()
   :'');
   b.querySelectorAll('[data-z]').forEach(x=>x.onclick=()=>{const n=x.dataset.z;if(location.hash)history.replaceState(null,'',location.pathname+location.search);selZ(n===curZ?null:n)});
   if($('allz'))$('allz').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);selZ(null)};
@@ -292,7 +300,7 @@ function selZ(n){curZ=n;if(n)ON.z=true;syncSw();renderZ();if(!mapReady)return;pa
 /* раздел 3 */
 let P3=[],sel3=-1;
 function renderP(){const b=$('sbp');
-  b.innerHTML=`<p class="lead">${R3}</p>`+['n','m','e'].map(k=>`<div class="grp">${GRP[k]}</div>`+P3.map((o,x)=>o.k!==k?'':`<button class="it" data-x="${x}" aria-pressed="${x===sel3}">${k==='n'?`<span class="ic">${o.i}</span>`:`<span class="ln" style="background:${k==='m'?'#0D4A3A':'#2A5FA8'}"></span>`}<span>${esc(o.name)}</span></button>${x===sel3?`<div class="det">${TXT[k]}</div>`:''}`).join('')).join('');
+  b.innerHTML=R3.map(t=>`<p class="lead">${t}</p>`).join('')+['e','m','n'].map(k=>`<div class="grp">${GRP[k]}</div><p class="gd">${TXT[k]}</p>`+P3.map((o,x)=>o.k!==k?'':`<button class="it" data-x="${x}" aria-pressed="${x===sel3}">${k==='n'?`<span class="ic">${o.i}</span>`:`<span class="ln" style="background:${k==='m'?'#0D4A3A':'#2A5FA8'}"></span>`}<span>${esc(o.name)}${o.sub?`<small class="sub">${esc(o.sub)}</small>`:''}</span></button>`).join('')).join('');
   b.querySelectorAll('.it').forEach(x=>x.onclick=()=>pick3(+x.dataset.x===sel3?-1:+x.dataset.x))}
 function pick3(x){sel3=x;if(x>=0)layOn('p');renderP();if(!mapReady)return;const o=P3[x];
   setHL(o?o.f:null);if(o)fit(bbox(o.f.geometry),o.k==='n'?16:14.5);else home()}
@@ -300,7 +308,7 @@ function pick3(x){sel3=x;if(x>=0)layOn('p');renderP();if(!mapReady)return;const 
 /* раздел 4 */
 let P4=[],sel4=-1;
 function renderR(){const b=$('sbr');
-  b.innerHTML=`<p class="lead">${R4}</p>`+P4.map((o,x)=>`<button class="it" data-x="${x}" aria-pressed="${x===sel4}"><span class="ic" style="background:${col(o.i)}">${o.i}</span><span>${esc(o.n)}</span></button>${x===sel4&&o.core?`<div class="det"><b>Ядро района.</b> ${CORE}</div>`:''}`).join('');
+  b.innerHTML=R4.map(t=>`<p class="lead">${t}</p>`).join('')+`<div class="grp">Границы и структура районов</div><p class="gd">${R4B}</p><div class="lg"><i style="background:#F3DCE0;border:1px dashed #A6192E"></i><span><b>Ткань исторического района</b><br>${TKAN}</span></div><div class="lg"><i style="background:#A6192E"></i><span><b>Ядро исторического района</b><br>${CORE}</span></div><div class="grp">Исторические районы на карте</div>`+P4.map((o,x)=>`<button class="it" data-x="${x}" aria-pressed="${x===sel4}"><span class="ic" style="background:${col(o.i)}">${o.i}</span><span>${esc(o.n)}</span></button>`).join('');
   b.querySelectorAll('.it').forEach(x=>x.onclick=()=>pick4(+x.dataset.x===sel4?-1:+x.dataset.x))}
 function pick4(x){sel4=x;if(x>=0)layOn('r');renderR();if(!mapReady)return;const o=P4[x];setHL(o?o.f:null);if(o)fit(bbox(o.f.geometry),15);else home()}
 
@@ -387,9 +395,9 @@ let BLD=[],ADDR=[];
 map.on('load',()=>{
  Promise.all(files.map(n=>get(R+n+'.json?v='+V).then(j=>{D[n]=j}))).then(()=>{
   renderZ();
-  P3=[];D.nodes.features.forEach(f=>P3.push({k:'n',i:f.properties.i,name:f.properties.n||NODES[f.properties.i-1],f}));
-  P3.sort((a,b)=>a.i-b.i);D.prio.features.filter(f=>!f.properties.pl).forEach(f=>P3.push({k:f.properties.t,name:f.properties.name,f}));
-  P4=D.districts.features.map(f=>({i:f.properties.i,n:f.properties.n,f,core:D.cores.features.some(c=>c.properties.n&&c.properties.n.replace('ё','е')===f.properties.n.replace('ё','е'))})).sort((a,b)=>a.i-b.i);
+  P3=[];D.nodes.features.forEach(f=>P3.push({k:'n',i:f.properties.i,name:f.properties.n||NODES[f.properties.i-1],sub:NSUB[f.properties.i-1],f}));
+  P3.sort((a,b)=>a.i-b.i);['e','m'].forEach(k=>STR[k].forEach(([lab,dn])=>{const fs=D.prio.features.filter(f=>f.properties.name===dn&&!f.properties.pl);if(fs.length)P3.push({k,name:lab,f:fs.length===1?fs[0]:{type:'Feature',properties:{},geometry:{type:'MultiLineString',coordinates:fs.flatMap(f=>f.geometry.coordinates)}}})}));
+  P4=D.districts.features.map(f=>({i:f.properties.i,n:f.properties.n,f,core:D.cores.features.some(c=>c.properties.n&&c.properties.n.replace('ё','е').toLowerCase()===f.properties.n.replace('ё','е').toLowerCase())})).sort((a,b)=>a.i-b.i);
   renderP();renderR();
   const fr=D.frame;map.setMaxBounds([[fr[0]-.05,fr[1]-.02],[fr[2]+.05,fr[3]+.02]]);
   const src=(id,data)=>map.addSource(id,{type:'geojson',data});
@@ -496,7 +504,7 @@ map.on('load',()=>{
   if(pendingQ){q.dispatchEvent(new Event('input'))}
  }).catch(e=>{$('hint').textContent='Не удалось загрузить данные карты. Обновите страницу.';$('hint').style.opacity=1;console.error(e)});
 });
-const NODES=['пр. Мира — ул. Маяковского','пр. Мира — ул. Островского','пр. Ленина — ул. Магистральная','пр. Ленина — ул. Островского','пр. Мира — ул. 30 лет Победы','пр. Ленина — ул. Университетская','Черный мыс'];
+const NODES=['пр. Мира — ул. Маяковского','пр. Мира — ул. Островского','пр. Ленина — ул. Магистральная','пр. Ленина — ул. Островского','пр. Мира — ул. 30 лет Победы','пр. Ленина — ул. Университетская','набережная Олега Марчука'];
 
 /* клики */
 map.on('mouseenter','bld',()=>map.getCanvas().style.cursor='pointer');
@@ -551,11 +559,11 @@ function placeCard(pt,p,label){
   const st=p.a?p.a.replace(/,\s*[^,]*$/,''):'';const main=MAIN.includes(st),ent=ENTR.includes(st);
   const facts=[];if(p.y)facts.push({k:'y',v:Math.round(p.y)});if(p.f||p.fl||(p.l&&!p.e))facts.push(`${p.fl||Math.round(p.f||p.l)} эт.`);if(p.cs)facts.push(typeof p.cs==='string'?esc(p.cs):'строится');if(p.mt)facts.push('стены: '+esc(p.mt.toLowerCase()));if(p.s&&p.s!=='Серия не указана'){if(NOSER.includes(p.s))facts.push(esc(p.s.toLowerCase()));else facts.push({k:'s',v:p.s})}if(mk)facts.push(`мкр ${esc(mk.properties.n)}`);
   let also='';
-  if(nf||main||ent){const what=nf?`<b>Узел ${nf.properties.i}. ${esc(nf.properties.n||NODES[nf.properties.i-1])}</b>`:main?`<b>Главные улицы</b><br>${TXT.m}`:`<b>Въезды в город</b><br>${TXT.e}`;
-    also+=`<div class="also"><h4><span class="tag">Раздел 3</span>Приоритетные территории</h4><p>${what}</p></div>`}
+  if(nf||main||ent){const what=nf?`<b>Узел ${nf.properties.i}. ${esc(nf.properties.n||NODES[nf.properties.i-1])}</b>${NSUB[nf.properties.i-1]?' · '+NSUB[nf.properties.i-1]:''}`:main?`<b>Главные улицы</b><br>${TXT.m}`:`<b>Приветственные улицы</b><br>${TXT.e}`;
+    also+=`<div class="also"><h4><span class="tag">Книга 3</span>Приоритетные территории</h4><p>${what}</p></div>`}
   if(p.gb){const g=GB.find(o=>o.n===p.gb);also+=`<div class="also"><h4>Знаковый объект</h4><p><b>${esc(g.t)}</b>, ${esc(g.y)}</p></div>`}
-  if(df)also+=`<div class="also"><h4><span class="tag">Раздел 4</span>Район ${df.properties.i}. ${esc(df.properties.n)}</h4>${cf?`<p><b>Ядро района.</b> ${CORE}</p>`:''}</div>`;
-  card.innerHTML=`<button class="x" aria-label="Закрыть">×</button><div class="top"><img src="${bookImg(zn)}" alt=""><div><small style="color:${z.c}">Книга ${zn}</small><h3 style="color:${z.c}">${z.t}</h3></div></div>
+  if(df)also+=`<div class="also"><h4><span class="tag">Книга 4</span>Район ${df.properties.i}. ${esc(df.properties.n)}</h4>${cf?`<p><b>Ядро исторического района.</b> ${CORE}</p>`:`<p><b>Ткань исторического района.</b> ${TKAN}</p>`}</div>`;
+  card.innerHTML=`<button class="x" aria-label="Закрыть">×</button><div class="top"><img src="${bookImg(zn)}" alt=""><div><small style="color:${z.c}">Раздел ${zn}</small><h3 style="color:${z.c}">${z.t}</h3></div></div>
    <div class="bd">${label?`<div class="addr">${esc(label)}</div>`:''}${facts.length?`<div class="facts">${facts.map(f=>f.k?(()=>{const on=!!selS&&selS.k===f.k&&String(selS.v)===String(f.v);return `<button class="ser" aria-pressed="${on}" data-k="${f.k}" data-v="${esc(f.v)}">${esc(FL[f.k](f.v))}${on?` · ${cnt(f.k,f.v)} дом.`:''}</button>`})():`<span>${f}</span>`).join('')}</div>`:''}<a class="pano" href="${pano(pt)}" target="_blank" rel="noopener">Панорама ↗</a><p>${z.s}</p>${also}
    ${mk&&mk.properties.bal?`<div class="also"><h4>Баланс застройки микрорайона ${esc(mk.properties.n)}</h4>${mini(JSON.parse(mk.properties.bal))}</div>`:''}</div>`}
   card.hidden=false;card.scrollTop=0;tips(card);card.querySelector('.x').onclick=closeCard;
@@ -572,7 +580,7 @@ q.addEventListener('input',()=>{const t=norm(q.value);sel=-1;
   if(!ADDR.length){pendingQ=true;sg.innerHTML='<li style="cursor:default;color:var(--mut)">Загрузка адресов…</li>';return}
   const parts=t.split(' ');
   hits=ADDR.filter(a=>parts.every(p=>a.n.split(' ').some(w=>w.startsWith(p))||(/\d/.test(p)&&a.n.includes(p)))).sort((a,b)=>(a.mk?0:1)-(b.mk?0:1)||a.lab.length-b.lab.length).slice(0,8);
-  sg.innerHTML=hits.length?hits.map((h,i)=>{const z=h.mk?null:Z[h.f.properties.z];return `<li role="option" data-i="${i}" aria-selected="false"><i class="dot" style="background:${z?z.c:'#21335D'}"></i>${esc(h.lab)}<small>${z?'книга '+h.f.properties.z:'микрорайон'}</small></li>`}).join(''):'<li style="cursor:default;color:var(--mut)">Адрес не найден. Нажмите на дом на карте.</li>';
+  sg.innerHTML=hits.length?hits.map((h,i)=>{const z=h.mk?null:Z[h.f.properties.z];return `<li role="option" data-i="${i}" aria-selected="false"><i class="dot" style="background:${z?z.c:'#21335D'}"></i>${esc(h.lab)}<small>${z?'раздел '+h.f.properties.z:'микрорайон'}</small></li>`}).join(''):'<li style="cursor:default;color:var(--mut)">Адрес не найден. Нажмите на дом на карте.</li>';
   sg.querySelectorAll('li[data-i]').forEach(li=>li.onclick=()=>go(hits[+li.dataset.i]))});
 q.addEventListener('keydown',e=>{const li=sg.querySelectorAll('li[data-i]');if(e.key==='Escape')sg.innerHTML='';if(!li.length)return;
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+li.length)%li.length;li.forEach((x,i)=>x.setAttribute('aria-selected',i===sel))}
