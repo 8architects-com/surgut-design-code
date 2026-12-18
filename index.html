@@ -238,7 +238,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='1500s';
+const R='';const V='1500t';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советская модернистская застройка',pct:53},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'другие многоквартирные дома',pct:36},
@@ -549,14 +549,14 @@ function openLbx(i){const all=UZ(),o=all.find(f=>f.properties.i===i);if(!o)retur
   map.easeTo({center:o.geometry.coordinates,zoom:Math.max(map.getZoom(),16.3),pitch:0,bearing:0,padding:pad,duration:600})}
 function stepLbx(d){const all=UZ(),o=all.find(f=>f.properties.i===lbI),grp=all.filter(f=>f.properties.u===o.properties.u);openLbx(grp[(grp.indexOf(o)+d+grp.length)%grp.length].properties.i)}
 function closeLbx(){lbx.hidden=true;lbI=-1;if(map.getLayer('uzf-p')){map.setPaintProperty('uzf-p','circle-color','#fff');map.setPaintProperty('uzf-s','fill-opacity',.28)}map.easeTo({padding:{top:0,bottom:0,left:0,right:0},duration:400})}
-// масштаб картинки: колесо — к курсору, перетаскивание, двойной клик — 1×/2× (максимум 3×)
+// масштаб картинки: колесо — к курсору, перетаскивание, двойной клик — 1×/2× (максимум 3× для развёрток, 2× для остальных)
 const zw=lbx.querySelector('.zw'),zi=zw.querySelector('img');let zs=1,zx=0,zy=0,zd=null,zb=[0,0];
 function zBase(){const w=zw.clientWidth,h=zw.clientHeight,nw=zi.naturalWidth||1,nh=zi.naturalHeight||1,k=Math.min(w/nw,h/nh,1.5);zb=[nw*k,nh*k]}
 function zApply(){const w=zw.clientWidth,h=zw.clientHeight,W=zb[0]*zs,H=zb[1]*zs;
   zx=W<=w?(w-W)/2:Math.min(0,Math.max(w-W,zx));zy=H<=h?(h-H)/2:Math.min(0,Math.max(h-H,zy));
   Object.assign(zi.style,{width:W+'px',height:H+'px',left:zx+'px',top:zy+'px'});zw.classList.toggle('z',zs>1)}
 function zReset(){zs=1;zBase();zx=zy=0;zApply()}
-function zTo(ns,px,py){ns=Math.min(3,Math.max(1,ns));zx=px-(px-zx)*ns/zs;zy=py-(py-zy)*ns/zs;zs=ns;zApply()}
+function zTo(ns,px,py){ns=Math.min(zi.naturalWidth>3*zi.naturalHeight?3:2,Math.max(1,ns));zx=px-(px-zx)*ns/zs;zy=py-(py-zy)*ns/zs;zs=ns;zApply()}
 zi.addEventListener('load',zReset);addEventListener('resize',()=>{if(!lbx.hidden){zBase();zApply()}});
 zw.addEventListener('wheel',e=>{e.preventDefault();const r=zw.getBoundingClientRect();zTo(zs*Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 zw.addEventListener('dblclick',e=>{const r=zw.getBoundingClientRect();if(zs>1)zReset();else zTo(2,e.clientX-r.left,e.clientY-r.top)});
