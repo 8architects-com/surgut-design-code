@@ -180,20 +180,20 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 </style>
 <style>
 .vc{position:absolute;left:0;top:0;pointer-events:none}
-.lbx{position:fixed;top:0;right:0;bottom:0;width:var(--lw,38vw);z-index:50;background:#ECEDF0;border-left:1px solid #D5D8DF;box-shadow:-8px 0 30px rgba(20,30,60,.12);display:flex;align-items:center;justify-content:center;padding:64px 20px 24px}
+.lbx{position:fixed;top:0;right:0;bottom:0;width:var(--lw,38vw);z-index:50;background:#ECEDF0;border-left:1px solid #D5D8DF;box-shadow:-8px 0 30px rgba(20,30,60,.12);display:flex;flex-direction:column;padding:68px 16px 10px}
 .lbx[hidden]{display:none}
-.lbx figure{margin:0;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center}
-.lbx .zw{overflow:hidden;border-radius:6px;max-width:100%;cursor:zoom-in;touch-action:none}
+.lbx figure{margin:0;flex:1;min-height:0;display:flex;flex-direction:column}
+.lbx .zw{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:6px;cursor:zoom-in;touch-action:none}
 .lbx .zw.z{cursor:grab}.lbx .zw.z:active{cursor:grabbing}
-.lbx img{display:block;max-width:100%;max-height:calc(100vh - 190px);object-fit:contain;background:#DADDE3;transform-origin:0 0;user-select:none}
-.lbx figcaption{color:var(--ink,#1B2233);margin-top:10px;text-align:center;font-size:14.5px;line-height:1.35}
-.lbx figcaption b,.lbx figcaption span,.lbx figcaption small{display:block}.lbx figcaption small{color:#6B7385;font-size:12.5px;margin-top:2px}.lbx figcaption .zh{color:#9AA1B0;font-size:11.5px}
-@media (hover:none){.lbx figcaption .zh{display:none}}
+.lbx img{position:absolute;display:block;max-width:none;border-radius:6px;background:#DADDE3;user-select:none}
+.lbx figcaption{color:var(--ink,#1B2233);margin-top:12px;text-align:center;font-size:14.5px;line-height:1.35}
+.lbx figcaption b,.lbx figcaption span,.lbx figcaption small{display:block}.lbx figcaption small{color:#6B7385;font-size:12.5px;margin-top:2px}.lbx .zh{color:#9AA1B0;font-size:11.5px;text-align:center;margin-top:14px}
+@media (hover:none){.lbx .zh{display:none}}
 .lbx button{position:absolute;border:0;background:#fff;color:#1B2233;box-shadow:0 2px 8px rgba(20,30,60,.15);border-radius:50%;width:44px;height:44px;padding:0;display:grid;place-items:center;cursor:pointer}
 .lbx button:hover{background:#21335D;color:#fff}
 .lbx .lx{top:14px;right:14px}.lbx .lp{left:16px;top:12px}.lbx .ln2{left:68px;top:12px}
 .lbx button[hidden]{display:none}.lbx button svg{display:block}
-@media (max-width:820px){.lbx{left:0;right:0;top:auto;bottom:0;width:auto;max-height:66vh;border-left:0;border-top:1px solid #D5D8DF;padding:56px 8px 12px}.lbx img{max-height:calc(66vh - 130px)}.lbx .lp,.lbx .ln2{top:8px}}
+@media (max-width:820px){.lbx{left:0;right:0;top:auto;bottom:0;width:auto;height:66vh;border-left:0;border-top:1px solid #D5D8DF;padding:60px 8px 10px}.lbx .lp,.lbx .ln2{top:8px}}
 .vc .st{position:absolute;left:0;bottom:0;width:1.5px;background:#21335D;transform:translateX(-50%)}
 .vc .dt{position:absolute;left:0;bottom:-4px;width:8px;height:8px;border-radius:50%;background:#21335D;border:2px solid #fff;transform:translateX(-50%);box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .vc .lb{position:absolute;left:0;transform:translate(-50%,-100%);background:#fff;border-radius:10px;padding:6px 10px 6px 9px;box-shadow:0 4px 14px rgba(20,30,60,.18);font:600 12.5px/1.25 Inter,system-ui,sans-serif;color:#1B2233;white-space:nowrap;max-width:240px;overflow:hidden;text-overflow:ellipsis;pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:7px}
@@ -227,7 +227,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='1500n';
+const R='';const V='1500o';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советская модернистская застройка',pct:53},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'другие многоквартирные дома',pct:36},
@@ -524,14 +524,14 @@ const NODES=['пр. Мира — ул. Маяковского','пр. Мира �
 
 /* фото «после» — просмотр */
 const lbx=document.createElement('div');lbx.className='lbx';lbx.hidden=true;lbx.setAttribute('role','dialog');lbx.setAttribute('aria-modal','true');
-lbx.innerHTML='<button class="lx" aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="lp" aria-label="Предыдущее"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><figure><div class="zw"><img alt="" draggable="false"></div><figcaption></figcaption></figure><button class="ln2" aria-label="Следующее"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
+lbx.innerHTML='<button class="lx" aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="lp" aria-label="Предыдущее"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><figure><div class="zw"><img alt="" draggable="false"></div><figcaption></figcaption></figure><div class="zh">Колесо мыши — увеличить, перетаскивание — сдвинуть, двойной клик — сбросить</div><button class="ln2" aria-label="Следующее"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
 document.body.appendChild(lbx);let lbI=-1;
 const UZ=()=>D.uzf.features.filter(f=>f.properties.k==='p');
 function openLbx(i){const all=UZ(),o=all.find(f=>f.properties.i===i);if(!o)return;lbI=i;const q=o.properties,grp=all.filter(f=>f.properties.u===q.u);
-  zReset();const im=lbx.querySelector('img');im.src='img/uzly/'+q.f+'?v='+V;im.alt=q.t;
-  const head=q.u?`Узел ${q.u}. ${esc(NODES[q.u-1])}`:'Приветственные улицы';
-  lbx.querySelector('figcaption').innerHTML=`<b>${head}</b><span>${esc(q.t)}</span><small>Как может выглядеть место по правилам дизайн-кода · ${grp.indexOf(o)+1} из ${grp.length}</small><small class="zh">Колесо мыши — увеличить, перетаскивание — сдвинуть, двойной клик — сбросить</small>`;
-  lbx.querySelector('.lp').hidden=lbx.querySelector('.ln2').hidden=grp.length<2;lbx.style.setProperty('--lw',Math.round(Math.max(420,innerWidth*.38))+'px');lbx.hidden=false;lbx.querySelector('.lx').focus();
+  const im=lbx.querySelector('img');im.style.width='0';im.src='img/uzly/'+q.f+'?v='+V;im.alt=q.t;
+  const head=q.u?esc(NODES[q.u-1]):'Нефтеюганское шоссе';
+  lbx.querySelector('figcaption').innerHTML=`<b>${head}</b><small>Как может выглядеть место по правилам дизайн-кода</small>`;
+  lbx.querySelector('.lp').hidden=lbx.querySelector('.ln2').hidden=grp.length<2;lbx.style.setProperty('--lw',Math.round(Math.max(420,innerWidth*.38))+'px');lbx.hidden=false;if(im.complete&&im.naturalWidth)zReset();lbx.querySelector('.lx').focus();
   if(map.getLayer('uzf-p')){map.setPaintProperty('uzf-p','circle-color',['case',['==',['get','i'],i],'#0D4A3A','#fff']);map.setPaintProperty('uzf-s','fill-opacity',['case',['==',['get','i'],i],.6,.28])}
   const mob=matchMedia('(max-width:820px)').matches,r=lbx.getBoundingClientRect(),c=map.getContainer().getBoundingClientRect();
   const pad=mob?{top:0,bottom:Math.max(0,c.bottom-r.top),left:0,right:0}:{top:0,bottom:0,left:0,right:Math.max(0,c.right-r.left)};
@@ -539,10 +539,14 @@ function openLbx(i){const all=UZ(),o=all.find(f=>f.properties.i===i);if(!o)retur
 function stepLbx(d){const all=UZ(),o=all.find(f=>f.properties.i===lbI),grp=all.filter(f=>f.properties.u===o.properties.u);openLbx(grp[(grp.indexOf(o)+d+grp.length)%grp.length].properties.i)}
 function closeLbx(){lbx.hidden=true;lbI=-1;if(map.getLayer('uzf-p')){map.setPaintProperty('uzf-p','circle-color','#fff');map.setPaintProperty('uzf-s','fill-opacity',.28)}map.easeTo({padding:{top:0,bottom:0,left:0,right:0},duration:400})}
 // масштаб картинки: колесо — к курсору, перетаскивание, двойной клик — 1×/2.5×
-const zw=lbx.querySelector('.zw'),zi=zw.querySelector('img');let zs=1,zx=0,zy=0,zd=null;
-function zApply(){const w=zw.clientWidth,h=zw.clientHeight;zx=Math.min(0,Math.max(w-w*zs,zx));zy=Math.min(0,Math.max(h-h*zs,zy));zi.style.transform=zs===1?'':`translate(${zx}px,${zy}px) scale(${zs})`;zw.classList.toggle('z',zs>1)}
-function zReset(){zs=1;zx=zy=0;zApply()}
-function zTo(ns,px,py){ns=Math.min(6,Math.max(1,ns));zx=px-(px-zx)*ns/zs;zy=py-(py-zy)*ns/zs;zs=ns;zApply()}
+const zw=lbx.querySelector('.zw'),zi=zw.querySelector('img');let zs=1,zx=0,zy=0,zd=null,zb=[0,0];
+function zBase(){const w=zw.clientWidth,h=zw.clientHeight,nw=zi.naturalWidth||1,nh=zi.naturalHeight||1,k=Math.min(w/nw,h/nh,1.5);zb=[nw*k,nh*k]}
+function zApply(){const w=zw.clientWidth,h=zw.clientHeight,W=zb[0]*zs,H=zb[1]*zs;
+  zx=W<=w?(w-W)/2:Math.min(0,Math.max(w-W,zx));zy=H<=h?(h-H)/2:Math.min(0,Math.max(h-H,zy));
+  Object.assign(zi.style,{width:W+'px',height:H+'px',left:zx+'px',top:zy+'px'});zw.classList.toggle('z',zs>1)}
+function zReset(){zs=1;zBase();zx=zy=0;zApply()}
+function zTo(ns,px,py){ns=Math.min(8,Math.max(1,ns));zx=px-(px-zx)*ns/zs;zy=py-(py-zy)*ns/zs;zs=ns;zApply()}
+zi.addEventListener('load',zReset);addEventListener('resize',()=>{if(!lbx.hidden){zBase();zApply()}});
 zw.addEventListener('wheel',e=>{e.preventDefault();const r=zw.getBoundingClientRect();zTo(zs*Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
 zw.addEventListener('dblclick',e=>{const r=zw.getBoundingClientRect();if(zs>1)zReset();else zTo(2.5,e.clientX-r.left,e.clientY-r.top)});
 zw.addEventListener('pointerdown',e=>{if(zs===1)return;zd=[e.clientX-zx,e.clientY-zy];zw.setPointerCapture(e.pointerId)});
