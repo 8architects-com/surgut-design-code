@@ -3,11 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Дизайн-код Сургута</title>
-<link rel="icon" href="favicon.svg?v=fox2" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png?v=fox2" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=fox2">
-<meta name="description" content="Дизайн-код Сургута: найдите свой дом на карте и узнайте, какие правила к нему относятся.">
+<title>Интерактивная карта дизайн-кода Сургута</title>
+<link rel="icon" href="favicon.svg?v=fox3" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png?v=fox3" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=fox3">
+<meta name="description" content="Интерактивная карта к дизайн-коду Сургута: зоны правил, приоритетные территории и исторические районы города на одной карте.">
+<link rel="icon" href="favicon.ico?v=fox3" sizes="48x48">
+<link rel="icon" href="favicon-120.png?v=fox3" sizes="120x120" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Дизайн-код Сургута">
+<meta property="og:title" content="Интерактивная карта дизайн-кода Сургута">
+<meta property="og:description" content="Интерактивная карта к дизайн-коду Сургута: зоны правил, приоритетные территории и исторические районы города на одной карте.">
+<meta property="og:url" content="https://surgut.8architects.com/">
+<meta property="og:image" content="https://surgut.8architects.com/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="maplibre-gl.css">
@@ -227,7 +238,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
 <script src="maplibre-gl.js"></script>
 <script>
 {
-const R='';const V='1500o';
+const R='';const V='1500p';
 const Z={
  '2.1':{t:'Зона реконструкции жилой застройки',s:'Советские микрорайоны 1970–80-х. До 2050 года этот жилой фонд будет обновляться, важно сохранить характер кварталов.',c:'#D6A84B',f:'#FFE7A6',dom:'old',dl:'советская модернистская застройка',pct:53},
  '2.2':{t:'Зона нового строительства',s:'Современные и запланированные кварталы. Здесь среду ещё можно сформировать с нуля.',c:'#F46643',f:'#FFC5AC',dom:'new',dl:'другие многоквартирные дома',pct:36},
