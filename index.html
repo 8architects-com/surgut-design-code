@@ -86,6 +86,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .det{background:var(--card);border-radius:10px;padding:10px 12px;margin:4px 0 8px;font-size:14px}
 .side .ft{border-top:1px solid var(--line);padding:12px 22px;font-size:13px;color:var(--mut);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .side .ft a{color:var(--navy);font-weight:600}
+.side .ft .pg8{display:inline-flex;margin-left:auto}.side .ft .pg8 img{display:block;height:24px;width:auto}
 /* карточка дома */
 .card{position:absolute;top:14px;right:14px;width:360px;max-height:calc(100% - 28px);overflow:auto;background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(20,30,60,.25);z-index:4}
 .card[hidden]{display:none}
@@ -208,7 +209,7 @@ ul.reg{margin:4px 0 0;padding-left:18px;font-size:14px}
    <section class="sc" data-s="p"><div class="shr"><input type="checkbox" class="ck" data-l="p" aria-label="Показать на карте: Приоритетные территории"><button class="sh" aria-expanded="false"><span class="n">3</span>Приоритетные территории<span class="ch">▾</span></button></div><div class="sb" id="sbp"></div></section>
    <section class="sc" data-s="r"><div class="shr"><input type="checkbox" class="ck" data-l="r" aria-label="Показать на карте: Исторические районы"><button class="sh" aria-expanded="false"><span class="n">4</span>Рекомендации для исторических районов<span class="ch">▾</span></button></div><div class="sb" id="sbr"></div></section>
   </div>
-  <div class="ft"><a href="dokument/#vvedenie">О документе</a><span>Проектная группа 8 · 2026</span></div>
+  <div class="ft"><a href="dokument/#vvedenie">О документе</a><a class="pg8" href="https://8architects.com" target="_blank" rel="noopener" aria-label="Проектная группа 8 — сайт бюро"><img src="img/pg8.png" alt="Проектная группа 8" width="74" height="24"></a><span>2026</span></div>
  </aside>
  <div id="map" role="application" aria-label="Карта дизайн-кода">
   <div class="serchip" id="serchip" hidden></div>

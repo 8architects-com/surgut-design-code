@@ -166,6 +166,7 @@ th{font-size:13px;color:var(--mut);font-weight:500;font-style:italic}
 td:first-child{width:44%}
 footer{background:var(--navy);color:#cfd6ee;font-size:14px}
 footer b{color:#fff}
+.pg8{display:inline-flex;vertical-align:middle}.pg8 img{display:block;height:28px;width:auto}footer .pg8 img{height:32px}.pg8:hover{opacity:.8}footer .dev{display:flex;align-items:center;gap:12px}
 @media(max-width:1100px){.books{grid-template-columns:repeat(3,minmax(0,1fr))}.pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);height:auto}.mapwrap{height:64vh;min-height:420px}aside{border-left:0;border-top:1px solid var(--line)}.balgrid,.layers,.chal,.legal,.three,.probs,.maphead .wrap,.rule{grid-template-columns:minmax(0,1fr)}.chal .ph{position:static}.cover{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.books{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rows .r{grid-template-columns:minmax(0,1fr)}.hint{display:none}.prob{grid-template-columns:34px minmax(0,1fr)}.pillars{grid-template-columns:minmax(0,1fr)}.sec{grid-template-columns:minmax(0,1fr)}.vol{min-height:0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:block;border:0;padding:3px 0;width:auto}.stack td:first-child{font-weight:600}.search{right:14px;top:64px}.stamp{left:14px;right:14px;max-width:none;top:10px}}
@@ -263,7 +264,7 @@ body.oncover nav.top{transform:translateY(130%);opacity:0;pointer-events:none}
     <h1>Дизайн<br>код<br>Сургута</h1>
     <p class="sub">Дизайн-код Сургута — это документ, который позволяет сформировать собственное архитектурное лицо Сургута</p>
     <button class="menubtn" id="menubtn" aria-haspopup="dialog"><svg class="bars" aria-hidden="true" width="22" height="16" viewBox="0 0 22 16" shape-rendering="crispEdges"><rect y="0" width="22" height="2" fill="currentColor"/><rect y="7" width="22" height="2" fill="currentColor"/><rect y="14" width="22" height="2" fill="currentColor"/></svg>Меню</button>
-    <div class="meta"><span>г. Сургут, ХМАО</span><span>2026</span><span>Проектная группа 8</span></div>
+    <div class="meta"><span>г. Сургут, ХМАО</span><span>2026</span><a class="pg8" href="https://8architects.com" target="_blank" rel="noopener"><img src="../img/pg8w.png" alt="Проектная группа 8" width="87" height="28"></a></div>
   </div>
   <div class="r"></div>
 <svg class="drifts" aria-hidden="true" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 52 C120 40 220 44 330 50 S560 60 700 50 S960 38 1100 46 S1340 58 1440 48 V90 H0Z" fill="#c9d2e6" opacity=".55"/><path d="M0 62 C160 54 300 58 420 60 S680 66 820 58 S1080 50 1240 58 S1400 64 1440 60 V90 H0Z" fill="#eef2f9"/></svg>
@@ -385,7 +386,7 @@ body.oncover nav.top{transform:translateY(130%);opacity:0;pointer-events:none}
 <footer class="band">
   <div class="wrap">
     <p><b>Дизайн-код Сургута</b> · г. Сургут, ХМАО · 2026.</p>
-    <p>Разработчик: Проектная группа 8.</p>
+    <p class="dev">Разработчик: <a class="pg8" href="https://8architects.com" target="_blank" rel="noopener"><img src="../img/pg8w.png" alt="Проектная группа 8" width="99" height="32"></a></p>
   </div>
 </footer>
 <div class="tip" id="tip"></div>
